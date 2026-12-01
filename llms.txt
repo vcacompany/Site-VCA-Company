@@ -25,6 +25,7 @@
 - E-mail: vcacompanyofficial@gmail.com
 
 ## Blog
+- [Ferramenta gratuita reúne 11 mudanças tributárias para MEI e pequenas empresas](https://www.vcacompany.com/blog/ferramenta-gratuita-reune-11-mudancas): Plataforma organiza medidas da reforma tributária e do Prospera MEI: teto do MEI pode subir a R$ 140 mil, dívidas federais têm perdão e há aporte de até R$ 5 mil.
 - [WhatsApp lança agendamento nativo de mensagens no Brasil: o que muda para pequenos negócios](https://www.vcacompany.com/blog/whatsapp-agendamento-mensagens-brasil-2026): WhatsApp libera agendamento nativo de mensagens no Brasil. Entenda como funciona, os limites de 10 minutos a 14 dias e por que não substitui automação comercial.
 - [Pix em 2027: pagamento offline, boleto híbrido, alerta de fraude e conta-salário](https://www.vcacompany.com/blog/pix-2027-offline-boleto-hibrido-e-conta-salario): Quatro mudanças no Pix até julho de 2027: pagamento offline por NFC, boleto com QR Code, aviso de marcação por fraude e Pix Automático em conta-salário.
 - [Meta começa a cobrar mensagens de serviço na API do WhatsApp Business: o que muda para empresas](https://www.vcacompany.com/blog/meta-cobra-mensagens-servico-whatsapp-business-api): Entenda a nova cobrança da Meta nas mensagens de serviço da API do WhatsApp Business, a franquia de 1.000 mensagens grátis e como preparar seu atendimento.
