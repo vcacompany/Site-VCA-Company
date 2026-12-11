@@ -283,7 +283,7 @@ function caixaCta(final, nichoSlug) {
     <span class="post-cta-tag">Diagnóstico gratuito</span>
     <p class="post-cta-tit">${final ? (n ? `Quer ver o sistema funcionando em ${esc(n.curto)}?` : "Quer ver isso funcionando na sua empresa?") : "Quer saber o que dá para automatizar na sua empresa?"}</p>
     <p>Em 30 minutos, por vídeo, olhamos a sua operação e mostramos onde a automação traz mais resultado. Sem compromisso.</p>
-    <div class="post-cta-botoes"><a class="btn btn-primary" href="${linkDiag(n)}" data-cta="diagnostico">Agendar diagnóstico gratuito</a>${n ? `<a class="post-cta-link" href="/${n.slug}">Conhecer o sistema para ${esc(n.curto)} →</a>` : ""}</div>
+    <div class="post-cta-botoes"><a class="btn btn-primary" href="${linkDiag(n)}" data-cta="diagnostico">Agendar diagnóstico gratuito</a>${n ? `<a class="post-cta-link" href="/${n.slug}">Conhecer o sistema para ${esc(n.curto)} →</a>` : ""}<a class="post-cta-link" href="https://wa.me/5512974030135?text=${encodeURIComponent("Olá! Li um artigo no blog da VCA e queria tirar uma dúvida" + (n ? " sobre o sistema para " + n.curto : "") + ".")}" target="_blank" rel="noopener" data-cta="whatsapp">Prefere conversar no WhatsApp? →</a></div>
 </aside>`;
 }
 
