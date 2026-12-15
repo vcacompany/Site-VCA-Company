@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.dockerignore
+.vercelignore
+Dockerfile
+vercel.json
+vercel.jason
+*.md
+_blog
+_rmbg.js
+metadata.json
