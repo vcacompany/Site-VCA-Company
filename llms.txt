@@ -16,6 +16,9 @@
 - [Sistema para escritório de advocacia](https://www.vcacompany.com/sistema-para-advocacia): Sistema para escritório de advocacia: processos, prazos e audiências, honorários com cobrança automática, triagem de novos casos e cliente informado.
 - [Sistema para casa de eventos e buffet](https://www.vcacompany.com/sistema-para-casa-de-eventos): Sistema para casa de eventos e buffet: pedidos do Instagram e WhatsApp no funil, orçamento rápido, contrato, parcelas e calendário de datas sem conflito.
 
+## Sobre a empresa
+- [Sobre a VCA Company](https://www.vcacompany.com/sobre-nos): quem somos, o método (Visão, Clareza, Ação) e os nichos atendidos
+
 ## Programa de revenda
 - [Seja revendedor](https://www.vcacompany.com/revendedores): Seja parceiro comercial da VCA: prospecte e feche empresas e ganhe 20% da mensalidade de cada cliente ativo, todo mês. Cadastro grátis, contrato e painel próprio.
 

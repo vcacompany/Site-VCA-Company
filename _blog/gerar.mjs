@@ -4,7 +4,10 @@
      blog/index.html    → www.vcacompany.com/blog
      blog/feed.xml      → RSS
      404.html, sitemap.xml e llms.txt na raiz
-     index.html         → os 3 artigos mais novos entre <!-- BLOG:INICIO --> e <!-- BLOG:FIM -->
+     index.html         → os 3 artigos mais novos entre <!-- BLOG:INICIO --> e <!-- BLOG:FIM -->; e o topo, a seção da IA
+                          com as integrações e o rodapé, entre os marcadores TOPO, IA e RODAPE (textos em _blog/inicio.mjs)
+     sobre-nos.html     → www.vcacompany.com/sobre-nos
+   node _blog/gerar.mjs --campos   mostra a lista dos textos que o painel da VCA deixa editar (SITE_CAMPOS no app.jsx do painel)
    Uso: node _blog/gerar.mjs   (rodar na raiz do repositório ou em qualquer pasta; os caminhos saem deste arquivo) */
 import fs from "node:fs";
 import path from "node:path";
@@ -12,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { NICHOS } from "./nichos.mjs";
 import { REVENDA } from "./revenda.mjs";
 import { TERMOS, PRIVACIDADE, EMAIL_CONTATO } from "./legais.mjs";
+import { CAMPOS, blocoTopo, blocoIa, rodapeNovo, mioloSobre } from "./inicio.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.vcacompany.com";
@@ -189,7 +193,7 @@ ${extra}
 }
 
 function topo(ativo, nicho) {
-  const links = [["/solucoes", "Soluções"], ["/#metodo", "Método"], ["/#depoimentos", "Depoimentos"], ["/blog", "Blog"], ["/#agendar", "Agendar"], ["/#faq", "Dúvidas"]];
+  const links = [["/solucoes", "Soluções"], ["/sobre-nos", "Sobre nós"], ["/#metodo", "Método"], ["/#depoimentos", "Depoimentos"], ["/blog", "Blog"], ["/#agendar", "Agendar"], ["/#faq", "Dúvidas"]];
   const lk = (cls) => links.map(([h, t]) => `<a href="${h}" class="${cls}${t === ativo ? " is-active" : ""}"${t === ativo ? ' aria-current="page"' : ""}>${t}</a>`).join("\n                ");
   // "Seja revendedor" logo depois do Diagnóstico Gratuito (02/11, o João: "quero um seja revendedor depois de diagnóstico gratuito")
   const rev = (estilo) => `<a href="/revendedores" class="btn btn-outline nav-revenda${ativo === "Revenda" ? " is-active" : ""}"${ativo === "Revenda" ? ' aria-current="page"' : ""} style="${estilo}">Seja revendedor</a>`;
@@ -226,48 +230,14 @@ function topo(ativo, nicho) {
     </div>`;
 }
 
-function rodape() {
+/* rodapé novo (18/12/2026), o mesmo em todas as páginas: bloco dourado com logo, frase e botão, colunas de links, a frase
+   grande e a faixa das redes. O desenho está no fim do style.css (RODAPÉ NOVO); os textos, em _blog/inicio.mjs.
+   inicio.js troca os textos pelos que o João editou no painel (data-ed). */
+function rodape(extraJs = "") {
   return `
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <img src="/imagens/logo-vca.webp" alt="VCA Company" class="footer-logo" width="123" height="42" loading="lazy">
-                    <p class="footer-slogan">Sistemas, automação e CRM com inteligência artificial que colocam o atendimento e as vendas da sua empresa no automático.</p>
-                    <div class="footer-social">
-                        <a href="https://www.instagram.com/vcacompany_/" aria-label="Instagram" target="_blank" rel="noopener">${ICONE.insta}</a>
-                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." aria-label="WhatsApp" target="_blank" rel="noopener">${ICONE.conversa}</a>
-                        <a href="mailto:vcacompanyofficial@gmail.com" aria-label="E-mail">${ICONE.email}</a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <p class="footer-heading">Navegação</p>
-                    <a href="/solucoes" class="footer-nav-link">Soluções</a>
-                    <a href="/#metodo" class="footer-nav-link">Método VCA</a>
-                    <a href="/blog" class="footer-nav-link">Blog</a>
-                    <a href="/revendedores" class="footer-nav-link">Seja revendedor</a>
-                    <a href="/#agendar" class="footer-nav-link">Agendar</a>
-                    <a href="/#faq" class="footer-nav-link">Dúvidas</a>
-                </div>
-                <div class="footer-col">
-                    <p class="footer-heading">Sistemas por nicho</p>
-                    ${NICHOS.map((n) => `<a href="/${n.slug}" class="footer-nav-link">${esc(n.nome)}</a>`).join("\n                    ")}
-                </div>
-                <div class="footer-col footer-contact">
-                    <p class="footer-heading">Fale conosco</p>
-                    <a href="mailto:vcacompanyofficial@gmail.com" class="footer-contact-line">${ICONE.email} vcacompanyofficial@gmail.com</a>
-                    <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." class="footer-contact-line">${ICONE.fone} (12) 97403-0135</a>
-                    <span class="footer-contact-line">${ICONE.pino} Caraguatatuba e Litoral Norte de SP</span>
-                    <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." class="btn btn-primary footer-cta-btn">Fale com nossos especialistas</a>
-                </div>
-            </div>
-            <div class="footer-base">
-                <span class="footer-copyright">© <span id="year">${new Date().getFullYear()}</span> VCA Company. Todos os direitos reservados. <span class="footer-legal">· <a href="/termos">Termos</a> · <a href="/privacidade">Privacidade</a></span></span>
-                <span class="footer-cnpj">CNPJ: 65.431.552/0001-08</span>
-            </div>
-        </div>
-    </footer>
+    ${rodapeNovo(NICHOS, "/").split("\n").join("\n    ")}
     <script src="/blog/blog.js" defer></script>
+    <script src="/inicio.js" defer></script>${extraJs}
 </body>
 </html>
 `;
@@ -708,6 +678,22 @@ ${rodape()}`;
 const legalTexto = (s) => esc(s)
   .replace(EMAIL_CONTATO, `<a href="mailto:${EMAIL_CONTATO}">${EMAIL_CONTATO}</a>`)
   .replace("Política de Privacidade", '<a href="/privacidade">Política de Privacidade</a>');
+/* ---------- Sobre nós (18/12/2026) ---------- */
+function paginaSobre() {
+  const url = SITE + "/sobre-nos";
+  const titulo = "Sobre a VCA Company: quem somos e como trabalhamos";
+  const descricao = "A VCA Company monta sistemas sob medida com CRM, agenda, financeiro e IA no WhatsApp. Fica em Caraguatatuba (SP) e atende empresas de todo o Brasil.";
+  const extra = [
+    jsonLd({ "@context": "https://schema.org", "@type": "AboutPage", name: "Sobre a VCA Company", url, description: descricao, inLanguage: "pt-BR", about: { "@id": SITE + "/#organizacao" } }),
+    migalha("Sobre nós", url),
+    '<link rel="stylesheet" href="/inicio.css">',
+  ].map((x) => "    " + x).join("\n");
+  return cabecaComum({ titulo, descricao, url, imagem: OG_PADRAO, extra }) + `
+<body>${topo("Sobre nós")}
+    ${mioloSobre(NICHOS, dataBR(new Date().toISOString().slice(0, 10))).split("\n").join("\n    ")}
+${rodape()}`;
+}
+
 function paginaLegal(d) {
   const url = `${SITE}/${d.slug}`;
   const ld = [
@@ -772,6 +758,7 @@ function sitemap(posts) {
   const urls = [
     [SITE + "/", hoje, "1.0"],
     [SITE + "/solucoes", hoje, "0.9"],
+    [SITE + "/sobre-nos", hoje, "0.8"],
     ...NICHOS.map((n) => [`${SITE}/${n.slug}`, hoje, "0.9"]),
     [SITE + "/revendedores", hoje, "0.8"],
     [SITE + "/termos", TERMOS.atualizado, "0.3"],
@@ -800,6 +787,9 @@ function llms(posts) {
 ## Sistemas por nicho
 ${NICHOS.map((n) => `- [${n.h1}](${SITE}/${n.slug}): ${n.descricao}`).join("\n")}
 
+## Sobre a empresa
+- [Sobre a VCA Company](${SITE}/sobre-nos): quem somos, o método (Visão, Clareza, Ação) e os nichos atendidos
+
 ## Programa de revenda
 - [Seja revendedor](${SITE}/revendedores): ${REVENDA.descricao}
 
@@ -824,7 +814,29 @@ function blocoInicio(posts) {
   fs.writeFileSync(idx, html.slice(0, a + ini.length) + nl + miolo + nl + "                    " + html.slice(b), "utf8");
 }
 
+/* o topo, a seção da IA com as integrações e o rodapé da página inicial: entram entre os marcadores do index.html */
+function blocosDoInicio() {
+  const idx = path.join(RAIZ, "index.html");
+  let html = fs.readFileSync(idx, "utf8");
+  const nl = html.includes("\r\n") ? "\r\n" : "\n";
+  const poe = (nome, miolo, recuo) => {
+    const ini = "<!-- " + nome + ":INICIO -->", fim = "<!-- " + nome + ":FIM -->";
+    const a = html.indexOf(ini), b = html.indexOf(fim);
+    if (a < 0 || b < 0) { console.warn("aviso: index.html sem os marcadores " + nome + "; esse bloco não foi atualizado"); return; }
+    const txt = miolo.split("\n").map((l) => (l ? recuo + l : l)).join(nl);
+    html = html.slice(0, a + ini.length) + nl + txt + nl + recuo + html.slice(b);
+  };
+  poe("TOPO", blocoTopo(), "        ");
+  poe("IA", blocoIa(), "        ");
+  poe("RODAPE", rodapeNovo(NICHOS, ""), "    ");
+  fs.writeFileSync(idx, html, "utf8");
+}
+
 /* ---------- roda ---------- */
+if (process.argv.includes("--campos")) {   // a lista que o painel mostra em Site > Editar o site
+  console.log(JSON.stringify(CAMPOS.map((c) => ({ g: c.g, k: c.k, r: c.r, t: c.t || "texto", p: c.p }))));
+  process.exit(0);
+}
 const pasta = path.join(RAIZ, "_blog/posts");
 const posts = fs.readdirSync(pasta).filter((f) => f.endsWith(".md")).map((f) => lerPost(path.join(pasta, f)))
   .sort((a, b) => b.data.localeCompare(a.data) || a.titulo.localeCompare(b.titulo, "pt-BR"));
@@ -840,12 +852,14 @@ escreve("blog/feed.xml", feed(posts));
 for (const n of NICHOS) escreve(`${n.slug}.html`, paginaNicho(n, posts));
 escreve("solucoes.html", paginaSolucoes(posts));
 escreve("revendedores.html", paginaRevenda());
+escreve("sobre-nos.html", paginaSobre());
 escreve("termos.html", paginaLegal(TERMOS));
 escreve("privacidade.html", paginaLegal(PRIVACIDADE));
 escreve("404.html", pagina404(posts));
 escreve("sitemap.xml", sitemap(posts));
 escreve("llms.txt", llms(posts));
 blocoInicio(posts);
+blocosDoInicio();
 console.log(`ok — ${posts.length} artigos:`);
 for (const p of posts) console.log(`  /blog/${p.slug}  (${p.palavras} palavras, ${p.minutos} min, ${p.faq.length} perguntas${p.nicho ? ", nicho " + p.nicho : ""})`);
 console.log(`ok — ${NICHOS.length} páginas de nicho + /solucoes:`);

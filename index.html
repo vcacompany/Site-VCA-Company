@@ -47,6 +47,7 @@
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"></noscript>
     <script>/* modo claro é o padrão; só fica escuro quem escolheu escuro no botão */(function(){var t=null;try{t=localStorage.getItem('vca-theme');}catch(e){}if(t!=='dark'){document.documentElement.setAttribute('data-theme','light');}})();</script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="inicio.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -263,6 +264,7 @@
 
             <div class="nav-links">
                 <a href="/solucoes" class="nav-link">Soluções</a>
+                <a href="/sobre-nos" class="nav-link">Sobre nós</a>
                 <a href="#metodo" class="nav-link">Método</a>
                 <a href="#depoimentos" class="nav-link">Depoimentos</a>
                 <a href="/blog" class="nav-link">Blog</a>
@@ -303,6 +305,7 @@
         </div>
         <div class="mobile-menu-links">
             <a href="/solucoes" class="mobile-nav-link">Soluções</a>
+            <a href="/sobre-nos" class="mobile-nav-link">Sobre nós</a>
             <a href="#metodo" class="mobile-nav-link">Método</a>
             <a href="#depoimentos" class="mobile-nav-link">Depoimentos</a>
             <a href="/blog" class="mobile-nav-link">Blog</a>
@@ -315,29 +318,87 @@
     </div>
 
     <main>
-        <!-- Hero Section -->
-        <section class="hero" id="home">
+        <!-- Topo novo (18/12/2026): texto, botão do especialista e a tela do sistema navegando sozinha.
+             O miolo vem de _blog/inicio.mjs (node _blog/gerar.mjs); não edite aqui dentro. -->
+        <!-- TOPO:INICIO -->
+        <section class="hero hero-v2" id="home">
             <div class="hero-glow"></div>
             <div class="container">
                 <div class="hero-content hero-animate">
-                    <span class="hero-badge" id="heroBadge" data-text="Visão · Clareza · Ação"></span>
-                    <h1 class="hero-title">
-                        Seu negócio rodando<br>
-                        no <span class="premium-gradient italic">automático.</span>
-                    </h1>
-                    <p class="hero-subtitle">
-                        Implementamos sistemas sob medida e automações com inteligência artificial para empresas de qualquer nicho. Processos, atendimento e gestão trabalhando 24h por você
-                    </p>
+                    <span class="hv-selo" data-ed="hero.selo">Sistemas sob medida com inteligência artificial</span>
+                    <h1 class="hero-title"><span data-ed="hero.titulo">O sistema que atende, agenda e vende</span> <span class="premium-gradient" data-ed="hero.destaque">pela sua empresa.</span></h1>
+                    <p class="hero-subtitle" data-ed="hero.subtitulo">A VCA monta o sistema da sua empresa sob medida: CRM, agenda, financeiro e uma IA que responde os seus clientes no WhatsApp, 24 horas por dia.</p>
                     <div class="hero-cta">
-                        <a href="#agendar" class="btn btn-primary">Agendar diagnóstico gratuito</a>
-                        <a href="#sistema" class="hero-secondary-cta">
-                            Ver como funciona
-                        </a>
+                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." class="btn btn-primary" target="_blank" rel="noopener" data-cta="whatsapp" data-ed-href="hero.botao_link"><span data-ed="hero.botao">Falar com o especialista</span></a>
+                        <a href="#agendar" class="hero-secondary-cta" data-cta="diagnostico" data-ed="hero.botao2">Agendar diagnóstico gratuito</a>
                     </div>
-
                 </div>
+                <div class="pt" id="produtoTour" role="img" aria-label="Demonstração do sistema da VCA: visão geral, CRM, agenda, WhatsApp com IA e financeiro">
+                    <div class="pt-palco" aria-hidden="true">
+                        <div class="pt-janela">
+                            <div class="pt-menu">
+                                <div class="pt-marca"><i><img src="/favicon-96.png" alt="" width="22" height="22"></i><b>VCA Company</b></div>
+                                <span class="pt-item on" data-pg="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Visão geral</span>
+                                <span class="pt-item" data-pg="crm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>CRM</span>
+                                <span class="pt-item" data-pg="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Agenda</span>
+                                <span class="pt-item" data-pg="whats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp<em>3</em></span>
+                                <span class="pt-item" data-pg="fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Financeiro</span>
+                                <div class="pt-menu-pe"><span class="pt-ava">SE</span><span>Sua empresa<small>Painel do dono</small></span></div>
+                            </div>
+                            <div class="pt-tela">
+                                <div class="pt-pg on" data-pg="inicio">
+                                    <div class="pt-cab"><div><b>Visão geral</b><small>Tudo o que acontece na empresa, em um lugar</small></div><span class="pt-chip ia">IA atendendo agora</span></div>
+                                    <div class="pt-kpis"><div class="pt-kpi"><small>Faturamento do mês</small><b>R$ 48.720</b><em>+18%</em></div><div class="pt-kpi"><small>Novos contatos</small><b>128</b><em>+24%</em></div><div class="pt-kpi"><small>Agendamentos</small><b>64</b><em>+12%</em></div><div class="pt-kpi"><small>Respondidos pela IA</small><b>92%</b><em>24 horas por dia</em></div></div>
+                                    <div class="pt-duo">
+                                        <div class="pt-card"><span class="pt-ct">Funil de vendas</span><div class="pt-funil"><i style="--w:100%">Contatos<span>128</span></i><i style="--w:78%">Em conversa<span>74</span></i><i style="--w:57%">Propostas<span>41</span></i><i style="--w:40%">Fechados<span>23</span></i></div></div>
+                                        <div class="pt-card"><span class="pt-ct">Faturamento por semana</span><svg class="pt-graf" viewBox="0 0 480 340" preserveAspectRatio="none"><defs><linearGradient id="ptGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2952F" stop-opacity=".28"/><stop offset="1" stop-color="#C2952F" stop-opacity="0"/></linearGradient></defs><path class="a" d="M0,280 C50,262 80,230 130,236 S200,170 250,180 S330,96 380,110 S440,40 480,30 L480,340 L0,340 Z"/><path class="l" d="M0,280 C50,262 80,230 130,236 S200,170 250,180 S330,96 380,110 S440,40 480,30"/></svg></div>
+                                    </div>
+                                </div>
+                                <div class="pt-pg" data-pg="crm">
+                                    <div class="pt-cab"><div><b>CRM</b><small>Cada contato na etapa certa do funil</small></div><span class="pt-chip">7 negócios em aberto</span></div>
+                                    <div class="pt-kanban">
+                                        <div class="pt-col"><b>Novo contato<span>2</span></b><div class="pt-lead">Marina Costa<small>Veio pelo Instagram</small><em>IA respondeu</em></div><div class="pt-lead">Paulo Reis<small>Veio pelo site</small><em>IA respondeu</em></div></div>
+                                        <div class="pt-col"><b>Em conversa<span>2</span></b><div class="pt-lead">Bruno Lima<small>Pediu orçamento</small><em>R$ 2.900</em></div><div class="pt-lead">Lívia Souza<small>Tirando dúvidas</small><em>R$ 1.200</em></div></div>
+                                        <div class="pt-col"><b>Proposta<span>2</span></b><div class="pt-lead">Diego Alves<small>Proposta enviada</small><em>R$ 2.400</em></div><div class="pt-lead vai">Rafaela Nunes<small>Proposta enviada</small><em>R$ 1.850</em></div></div>
+                                        <div class="pt-col"><b>Fechado<span>1</span></b><div class="pt-lead">Ana Prado<small>Pagamento confirmado</small><em class="ok">R$ 3.200</em></div></div>
+                                    </div>
+                                </div>
+                                <div class="pt-pg" data-pg="agenda">
+                                    <div class="pt-cab"><div><b>Agenda</b><small>Horários marcados pela equipe e pela IA</small></div><span class="pt-chip">Esta semana</span></div>
+                                    <div class="pt-agenda"><span></span><span>Seg</span><span>Ter</span><span>Qua</span><span class="x">Qui</span><span class="x">Sex</span><span class="h">09:00</span><i><span class="pt-ev">Marina Costa<small>Atendimento</small></span></i><i></i><i><span class="pt-ev vd">Bruno Lima<small>Reunião</small></span></i><i class="x"></i><i class="x"><span class="pt-ev az">Diego Alves<small>Atendimento</small></span></i><span class="h">10:00</span><i></i><i><span class="pt-ev d2">Carla Dias<small>Visita, 2 horas</small></span></i><i></i><i class="x"><span class="pt-ev">Lívia Souza<small>Retorno</small></span></i><i class="x"></i><span class="h">11:00</span><i><span class="pt-ev az">Paulo Reis<small>Retorno</small></span></i><i></i><i></i><i class="x"></i><i class="x"><span class="pt-ev">Ana Prado<small>Reunião</small></span></i><span class="h">14:00</span><i></i><i></i><i><span class="pt-ev vd novo">Rafaela Nunes<small>Marcado pela IA</small></span></i><i class="x"></i><i class="x"></i><span class="h">15:00</span><i></i><i></i><i></i><i class="x"></i><i class="x"></i><span class="h">16:00</span><i></i><i></i><i></i><i class="x"></i><i class="x"></i></div>
+                                </div>
+                                <div class="pt-pg" data-pg="whats">
+                                    <div class="pt-cab"><div><b>WhatsApp</b><small>A IA responde e a equipe acompanha</small></div><span class="pt-chip ia">IA respondendo</span></div>
+                                    <div class="pt-whats">
+                                        <div class="pt-card pt-conv"><div class="on"><span class="pt-ava">RN</span><span>Rafaela Nunes<small>Às 14h</small></span></div><div><span class="pt-ava b">PR</span><span>Paulo Reis<small>Obrigado!</small></span></div><div><span class="pt-ava c">CD</span><span>Carla Dias<small>Qual o valor?</small></span></div><div><span class="pt-ava d">BL</span><span>Bruno Lima<small>Pode ser amanhã?</small></span></div></div>
+                                        <div class="pt-card pt-chat"><div class="pt-bal">Oi! Vocês têm horário para quarta?</div><div class="pt-bal eu">Oi, Rafaela! Temos às 14h ou às 16h. Qual prefere?</div><div class="pt-bal">Às 14h</div><div class="pt-bal eu">Pronto, marquei quarta às 14h.</div></div>
+                                        <div class="pt-card pt-contato"><b><span class="pt-ava">RN</span>Rafaela Nunes</b><span>Atendimento<em class="ia">IA</em></span><span>Etapa do funil<em>Agendado</em></span><span>Origem<em>Instagram</em></span></div>
+                                    </div>
+                                </div>
+                                <div class="pt-pg" data-pg="fin">
+                                    <div class="pt-cab"><div><b>Financeiro</b><small>O que entrou, o que falta e o que venceu</small></div><span class="pt-chip">Dezembro</span></div>
+                                    <div class="pt-kpis"><div class="pt-kpi"><small>Recebido no mês</small><b>R$ 48.720</b><em>+18%</em></div><div class="pt-kpi"><small>A receber</small><b>R$ 12.300</b><em>14 cobranças</em></div><div class="pt-kpi"><small>Cobranças enviadas</small><b>86</b><em>automáticas</em></div><div class="pt-kpi"><small>Pagas em dia</small><b>94%</b><em>+6%</em></div></div>
+                                    <div class="pt-fin">
+                                        <div class="pt-card"><span class="pt-ct">Entradas e saídas</span><div class="pt-barras"><span><i style="--h:46%"></i><i style="--h:30%"></i></span><span><i style="--h:58%"></i><i style="--h:34%"></i></span><span><i style="--h:52%"></i><i style="--h:40%"></i></span><span><i style="--h:70%"></i><i style="--h:38%"></i></span><span><i style="--h:82%"></i><i style="--h:44%"></i></span><span><i style="--h:96%"></i><i style="--h:48%"></i></span></div></div>
+                                        <div class="pt-card"><span class="pt-ct">Cobranças</span><div class="pt-cobs"><div><span>Rafaela Nunes<small>Pix, hoje</small></span><em>Pago</em></div><div><span>Diego Alves<small>Boleto, vence amanhã</small></span><em class="ab">Aguardando</em></div></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="pt-num">1</span>
+                        <span class="pt-cursor"></span>
+                        <div class="pt-ia">
+                            <span class="pt-num">2</span>
+                            <div class="pt-ia-topo"><i><img src="/favicon-96.png" alt="" width="22" height="22"></i><div>Assistente da VCA<small>Responde com os dados do sistema</small></div><em>IA</em></div>
+                            <div class="pt-ia-corpo"><div class="pt-ia-p"></div><div class="pt-ia-r"></div></div>
+                            <div class="pt-ia-campo">Pergunte sobre o seu negócio</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="pt-nota" data-ed="hero.nota">Demonstração do sistema da VCA com dados de exemplo.</p>
             </div>
         </section>
+        <!-- TOPO:FIM -->
 
         <!-- Problems Section -->
         <section id="problemas" class="problems">
@@ -431,6 +492,63 @@ mostraSom();pinta(pos,0);
 })();</script>
             </div>
         </section>
+
+        <!-- IA no WhatsApp e integrações (18/12/2026): o miolo vem de _blog/inicio.mjs -->
+        <!-- IA:INICIO -->
+        <section id="ia" class="ia-zap">
+            <div class="container">
+                <div class="ia-zap-g">
+                    <div class="ia-zap-palco" data-animate>
+                        <span class="zf-selo">IA respondendo agora</span>
+                        <div class="zf" role="img" aria-label="Conversa no WhatsApp da VCA em que a IA responde e marca um horário">
+                            <div class="zf-tela" aria-hidden="true">
+                                <div class="zf-topo"><i><img src="/favicon-96.png" alt="" width="25" height="25" loading="lazy"></i><div>VCA Company<small>conta comercial</small></div></div>
+                                <div class="zf-msgs"></div>
+                                <div class="zf-campo">Mensagem</div>
+                            </div>
+                        </div>
+                        <span class="zf-selo b">Horário marcado na agenda</span>
+                    </div>
+                    <div class="ia-zap-txt" data-animate>
+                        <span class="hv-selo" data-ed="ia.selo">Inteligência artificial</span>
+                        <h2 class="section-title" data-ed="ia.titulo">Uma IA que responde os seus clientes no WhatsApp</h2>
+                        <p data-ed="ia.texto">Ela atende na hora, tira dúvidas, marca horário e chama a sua equipe quando o cliente precisa de uma pessoa. Tudo fica registrado no sistema.</p>
+                        <ul class="ia-zap-lista">
+                            <li data-ed="ia.item1">Responde em segundos, de dia, de noite e no fim de semana</li>
+                            <li data-ed="ia.item2">Marca, remarca e confirma horários direto na agenda</li>
+                            <li data-ed="ia.item3">Usa o WhatsApp oficial, pela API da Meta</li>
+                        </ul>
+                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." class="btn btn-primary" target="_blank" rel="noopener" data-cta="whatsapp"><span data-ed="ia.botao">Quero a IA no meu WhatsApp</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="integracoes" class="integra">
+            <div class="container">
+                <div class="section-heading" data-animate>
+                    <span class="hv-selo" data-ed="integra.selo">Integrações</span>
+                    <h2 class="section-title" data-ed="integra.titulo">Conectado às plataformas que você já usa</h2>
+                    <p class="section-subtitle" data-ed="integra.texto">O sistema conversa com as ferramentas do seu dia a dia. Você não precisa trocar o que já funciona.</p>
+                </div>
+                <div class="integra-g" data-animate>
+                    <div class="integra-c"><i style="--c:#25D366"><img src="https://cdn.simpleicons.org/whatsapp" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="W" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>WhatsApp Business</div>
+                    <div class="integra-c"><i style="--c:#E4405F"><img src="https://cdn.simpleicons.org/instagram" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="I" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Instagram</div>
+                    <div class="integra-c"><i style="--c:#0467DF"><img src="https://cdn.simpleicons.org/meta" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="M" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Meta Ads</div>
+                    <div class="integra-c"><i style="--c:#4285F4"><img src="https://cdn.simpleicons.org/googleads" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Google Ads</div>
+                    <div class="integra-c"><i style="--c:#4285F4"><img src="https://cdn.simpleicons.org/googlecalendar" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Google Agenda</div>
+                    <div class="integra-c"><i style="--c:#EA4335"><img src="https://cdn.simpleicons.org/gmail" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Gmail</div>
+                    <div class="integra-c"><i style="--c:#4285F4"><img src="https://cdn.simpleicons.org/googledrive" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Google Drive</div>
+                    <div class="integra-c"><i style="--c:#34A853"><img src="https://cdn.simpleicons.org/googlesheets" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="P" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Planilhas Google</div>
+                    <div class="integra-c"><i class="letra" style="--c:#0030B9">A</i>Asaas</div>
+                    <div class="integra-c"><i style="--c:#32BCAD"><img src="https://cdn.simpleicons.org/pix" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="P" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Pix</div>
+                    <div class="integra-c"><i style="--c:#EA4B71"><img src="https://cdn.simpleicons.org/n8n" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="n" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>n8n</div>
+                    <div class="integra-c"><i class="letra" style="--c:#B8892B"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></i>Seu site</div>
+                </div>
+                <p class="integra-nota" data-ed="integra.nota">Usa outra ferramenta? No diagnóstico gratuito a gente avalia a integração.</p>
+            </div>
+        </section>
+        <!-- IA:FIM -->
 
         <!-- Process Section -->
         <section id="processo" class="steps-section">
@@ -868,83 +986,71 @@ mostraSom();pinta(pos,0);
 
     </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <!-- Brand -->
-                <div class="footer-brand" data-animate>
-                    <img src="imagens/logo-vca.webp" alt="VCA Company" class="footer-logo" width="123" height="42" loading="lazy">
-                    <p class="footer-slogan">Sistemas, automação e CRM com inteligência artificial que colocam o atendimento
-                        e as vendas da sua empresa no automático.</p>
-                    <div class="footer-social">
-                        <a href="https://www.instagram.com/vcacompany_/" aria-label="Instagram" target="_blank"
-                            rel="noopener">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                            </svg>
-                        </a>
-                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." aria-label="WhatsApp" target="_blank" rel="noopener">
-                            <i data-lucide="message-circle"></i>
-                        </a>
-                        <a href="mailto:vcacompanyofficial@gmail.com" aria-label="E-mail">
-                            <i data-lucide="mail"></i>
-                        </a>
+    <!-- Rodapé novo (18/12/2026), o mesmo das outras páginas: o miolo vem de _blog/inicio.mjs -->
+    <!-- RODAPE:INICIO -->
+    <footer class="site-footer rodape2">
+        <div class="rd-bloco">
+            <div class="container">
+                <div class="rd-topo">
+                    <div class="rd-marca">
+                        <span class="rd-logo"><img src="/imagens/logo-vca.webp" alt="VCA Company" width="123" height="42" loading="lazy"></span>
+                        <p class="rd-frase" data-ed="rodape.frase">Sistemas, automação e CRM com inteligência artificial que colocam o atendimento e as vendas da sua empresa no automático.</p>
+                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." class="rd-cta" target="_blank" rel="noopener" data-cta="whatsapp"><span data-ed="rodape.botao">Falar com o especialista</span></a>
                     </div>
+                    <nav class="rd-col" aria-label="Navegação do rodapé">
+                        <p>Navegação</p>
+                        <a href="/sobre-nos">Sobre nós</a>
+                        <a href="/solucoes">Soluções</a>
+                        <a href="#metodo">Método VCA</a>
+                        <a href="#depoimentos">Depoimentos</a>
+                        <a href="/blog">Blog</a>
+                        <a href="#agendar">Agendar</a>
+                        <a href="#faq">Dúvidas</a>
+                    </nav>
+                    <nav class="rd-col" aria-label="Sistemas por nicho">
+                        <p>Sistemas por nicho</p>
+                        <a href="/sistema-para-clinicas">Clínicas e consultórios</a>
+                        <a href="/sistema-para-clinicas-de-estetica">Estética e beleza</a>
+                        <a href="/sistema-para-restaurantes">Restaurantes e bares</a>
+                        <a href="/sistema-para-contabilidade">Contabilidade</a>
+                        <a href="/sistema-para-advocacia">Advocacia</a>
+                        <a href="/sistema-para-casa-de-eventos">Eventos e buffets</a>
+                    </nav>
+                    <div class="rd-col">
+                        <p>Fale conosco</p>
+                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." target="_blank" rel="noopener" data-cta="whatsapp">(12) 97403-0135</a>
+                        <a href="mailto:vcacompanyofficial@gmail.com">vcacompanyofficial@gmail.com</a>
+                        <a href="/revendedores">Seja revendedor</a>
+                    </div>
+                    <nav class="rd-col" aria-label="Legal">
+                        <p>Legal</p>
+                        <a href="/termos">Termos de uso</a>
+                        <a href="/privacidade">Privacidade</a>
+                    </nav>
                 </div>
-
-                <!-- Navegação -->
-                <div class="footer-col" data-animate>
-                    <p class="footer-heading">Navegação</p>
-                    <a href="/solucoes" class="footer-nav-link">Soluções</a>
-                    <a href="#metodo" class="footer-nav-link">Método VCA</a>
-                    <a href="#depoimentos" class="footer-nav-link">Depoimentos</a>
-                    <a href="/blog" class="footer-nav-link">Blog</a>
-                    <a href="/revendedores" class="footer-nav-link">Seja revendedor</a>
-                    <a href="#agendar" class="footer-nav-link">Agendar</a>
-                    <a href="#faq" class="footer-nav-link">Dúvidas</a>
-                </div>
-
-                <!-- Soluções -->
-                <div class="footer-col" data-animate>
-                    <p class="footer-heading">Sistemas por nicho</p>
-                    <a href="/sistema-para-clinicas" class="footer-nav-link">Clínicas e consultórios</a>
-                    <a href="/sistema-para-clinicas-de-estetica" class="footer-nav-link">Estética e beleza</a>
-                    <a href="/sistema-para-restaurantes" class="footer-nav-link">Restaurantes e bares</a>
-                    <a href="/sistema-para-contabilidade" class="footer-nav-link">Contabilidade</a>
-                    <a href="/sistema-para-advocacia" class="footer-nav-link">Advocacia</a>
-                    <a href="/sistema-para-casa-de-eventos" class="footer-nav-link">Eventos e buffets</a>
-                </div>
-
-                <!-- Contato -->
-                <div class="footer-col footer-contact" data-animate>
-                    <p class="footer-heading">Fale conosco</p>
-                    <a href="mailto:vcacompanyofficial@gmail.com" class="footer-contact-line">
-                        <i data-lucide="mail"></i> vcacompanyofficial@gmail.com
-                    </a>
-                    <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." class="footer-contact-line">
-                        <i data-lucide="phone"></i> (12) 97403-0135
-                    </a>
-                    <span class="footer-contact-line">
-                        <i data-lucide="map-pin"></i> Caraguatatuba e Litoral Norte de SP
-                    </span>
-                    <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." class="btn btn-primary footer-cta-btn">Fale com nossos
-                        especialistas</a>
+                <p class="rd-lema" data-ed="rodape.lema">Visão. Clareza. Ação.</p>
+                <div class="rd-legal">
+                    <span>VCA Company · CNPJ: 65.431.552/0001-08</span>
+                    <span>Caraguatatuba e Litoral Norte de SP</span>
+                    <span>© <span id="year">2026</span> VCA Company. Todos os direitos reservados.</span>
                 </div>
             </div>
-
-            <div class="footer-base">
-                <span class="footer-copyright">© <span id="year">2026</span> VCA Company. Todos os direitos
-                    reservados. <span class="footer-legal">· <a href="/termos">Termos</a> · <a href="/privacidade">Privacidade</a></span></span>
-                <span class="footer-cnpj">CNPJ: 65.431.552/0001-08</span>
+        </div>
+        <div class="rd-redes">
+            <div class="container">
+                <p data-ed="rodape.redes">Siga a VCA nas redes sociais</p>
+                <div class="rd-redes-l">
+                    <a href="https://www.instagram.com/vcacompany_/" aria-label="Instagram" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
+                    <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." aria-label="WhatsApp" target="_blank" rel="noopener" data-cta="whatsapp"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></a>
+                    <a href="mailto:vcacompanyofficial@gmail.com" aria-label="E-mail"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
+                </div>
             </div>
         </div>
     </footer>
+    <!-- RODAPE:FIM -->
 
     <script src="script.js"></script>
+    <script src="inicio.js" defer></script>
 </body>
 
 </html>
