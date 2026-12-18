@@ -145,17 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 4. (Removido) Efeito Tilt 3D — substituído por hover/elevação suave via CSS
 
-    // 5. Navbar Background Transition
-    const navbar = document.querySelector('.navbar');
-    const handleNavbar = () => {
-        if (window.scrollY > 50) {
-            navbar.classList.add('navbar-scrolled');
-        } else {
-            navbar.classList.remove('navbar-scrolled');
-        }
-    };
-    window.addEventListener('scroll', handleNavbar, { passive: true });
-    handleNavbar(); // Initial check
+    // 5. (Removido em 18/12/2026) A barra do topo não muda mais ao rolar: é a mesma do começo ao fim da página.
 
     // 6. Smooth Scroll
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {

@@ -91,10 +91,7 @@
         tela.remove();
     }
 
-    var barra = document.querySelector('.navbar');
-    var rolou = function () { if (barra) barra.classList.toggle('navbar-scrolled', window.scrollY > 50); };
-    window.addEventListener('scroll', rolou, { passive: true });
-    rolou();
+    // 18/12/2026: a barra do topo não muda mais ao rolar (é a mesma do começo ao fim da página)
 
     var menu = document.getElementById('mobileMenu');
     var abre = function (sim) {
