@@ -8,24 +8,19 @@
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import pt from "./textos/pt.mjs";
+import { fichaDoMp4, codecDoWebm } from "./video.mjs";
 
 const campo = (g, k, r, p, t) => ({ g, k, r, ...(t ? { t } : {}), p });
 export const CAMPOS = [
   campo("Início", "hero.titulo", "Título", pt.hero.titulo),
   campo("Início", "hero.destaque", "Segunda linha do título", pt.hero.destaque),
   campo("Início", "hero.subtitulo", "Texto abaixo do título", pt.hero.subtitulo, "longo"),
-  campo("Início", "hero.botao", "Botão principal (abre a conversa com o Vico)", pt.hero.botao),
+  campo("Início", "hero.botao", "Botão principal (abre a conversa com o assistente)", pt.hero.botao),
   campo("Início", "hero.botao2", "Segundo botão", pt.hero.botao2),
   campo("Início", "videos.texto", "Linha abaixo do vídeo do sistema", pt.videos.texto),
 
   campo("Automações", "automacoes.titulo", "Título", pt.automSec.titulo),
   campo("Automações", "automacoes.texto", "Texto", pt.automSec.texto, "longo"),
-
-  campo("Sistema", "sistema.titulo", "Título", pt.sistema.titulo),
-  campo("Sistema", "sistema.item1", "Ponto 1", pt.sistema.itens[0]),
-  campo("Sistema", "sistema.item2", "Ponto 2", pt.sistema.itens[1]),
-  campo("Sistema", "sistema.item3", "Ponto 3", pt.sistema.itens[2]),
-  campo("Sistema", "sistema.botao", "Botão", pt.sistema.botao),
 
   campo("Integrações", "integra.titulo", "Título", pt.integra.titulo),
   campo("Integrações", "integra.texto", "Texto", pt.integra.texto, "longo"),
@@ -91,19 +86,29 @@ export const linkNicho = (T, d) => T.cod === "pt" && d.slug ? "/" + d.slug : T.r
 
 /* ---------- os vídeos em motion: "geral" no início e um por nicho ----------
    Feitos em _blog/filme (Remotion) com as telas do sistema de verdade, empresas e dados inventados. Em /midia, cada um tem
-   <id> (1920x1080, computador) e <id>-alto (1080x1350, celular), em .webm, .mp4 e o cartaz .webp. O cartaz é o primeiro
-   quadro e fica embaixo do vídeo, que só baixa e toca quando aparece na tela.
+   <id> (deitado, computador) e <id>-alto (em pé, celular), em .webm, .mp4 e o cartaz .webp, e a versão em 4K ao lado, com
+   <id>-4k.webm (AV1) e <id>-4k.mp4 (H.264). O cartaz é o primeiro quadro e fica embaixo do vídeo.
+   O 4K é o normal. O vca.js escolhe uma vez, pouco antes de o filme aparecer: só fica com a menor quando a pessoa economiza
+   dados, está em 2g ou 3g, ou o aparelho responde que não toca 4K liso. Sem o par -4k completo na pasta, vale o arquivo de hoje.
    cedo: já aparece na abertura da página. gira: entra inclinado e endireita conforme a pessoa desce. */
 const arqMidia = (id, ext) => new URL(id + "." + ext, MIDIA);
 /* o endereço leva um código do conteúdo: mudou o vídeo, o navegador busca o arquivo novo */
 const endMidia = (id, ext) => `/midia/${id}.${ext}?v=${createHash("md5").update(fs.readFileSync(arqMidia(id, ext))).digest("hex").slice(0, 8)}`;
 const PAUSA = linhaFina('<path class="i-pausa" d="M9 5v14M15 5v14"/><path class="i-toca" d="M8 5v14l11-7z"/>');
+/* [deitado, em pé], cada um com n (o arquivo normal) e, se o par existir inteiro, k: largura, altura, quadros por segundo e os arquivos
+   em 4K com o codec (t) e o peso por segundo (b), que é o que o navegador pede para dizer se toca liso */
+export const em4k = new Set();
+function fontesDoFilme(id) {
+  const normal = { n: ["webm", "mp4"].map((e) => ({ u: endMidia(id, e), t: "video/" + e })) }, k = id + "-4k", [w, m] = ["webm", "mp4"].map((e) => arqMidia(k, e));
+  if (!fs.existsSync(w) || !fs.existsSync(m)) return normal;
+  const f = fichaDoMp4(m), c = codecDoWebm(w); if (!f || !c) return normal;
+  em4k.add(id); return { ...normal, k: { w: f.w, h: f.h, q: f.fps, f: [{ u: endMidia(k, "webm"), t: `video/webm; codecs="${c}"`, b: Math.round(fs.statSync(w).size * 8 / f.dur) }, { u: endMidia(k, "mp4"), t: `video/mp4; codecs="${f.codec}"`, b: f.bps }] } };
+}
 export function filme(id, T, { cedo = false, gira = false, nome } = {}) {
-  const alto = id + "-alto", cel = ' media="(max-width: 720px)"';
-  const fontes = [[alto, cel], [id, ""]].flatMap(([i, m]) => ["webm", "mp4"].map((e) => `<source src="${endMidia(i, e)}" type="video/${e}"${m}>`)).join("");
+  const alto = id + "-alto", cel = ' media="(max-width: 720px)"', fontes = [fontesDoFilme(id), fontesDoFilme(alto)];
   return `<div class="filme${gira ? " gira" : ""}" data-pausar="${esc(T.geral.pausar)}" data-tocar="${esc(T.geral.tocar)}"><div class="filme-q">
     <picture><source${cel} srcset="${endMidia(alto, "webp")}" width="1080" height="1350"><img src="${endMidia(id, "webp")}" alt="${esc(nome)}" width="1920" height="1080"${cedo ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>
-    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">${fontes}</video>
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-fontes="${esc(JSON.stringify(fontes))}"></video>
     <button type="button" class="filme-pausa" aria-label="${esc(T.geral.pausar)}">${PAUSA}</button>
 </div></div>`;
 }

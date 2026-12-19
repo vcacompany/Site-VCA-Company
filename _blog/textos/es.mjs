@@ -8,7 +8,7 @@ export default {
   geral: {
     pular: "Ir al contenido", inicio: "Inicio", voceEsta: "Estás en", abrirMenu: "Abrir el menú", fecharMenu: "Cerrar el menú",
     tema: "Cambiar entre claro y oscuro", lingua: "Elegir el idioma", login: "Login", breve: "Próximamente", exemplo: "Ejemplo",
-    falar: "Contáctanos", especialista: "Hablar con un especialista", falarCom: "Habla con Vico", verAutomacao: "Ver cómo funciona", verTodas: "Ver todas",
+    falar: "Contáctanos", especialista: "Hablar con un especialista", falarCom: "Habla con VCA", boneco: "El asistente de VCA, un personaje sonriente, saludando", verAutomacao: "Ver cómo funciona", verTodas: "Ver todas",
     anterior: "Anterior", proximo: "Siguiente", ferramentas: "Herramientas", telaReal: "Pantalla real del sistema de VCA, con empresa y datos de ejemplo. La interfaz está en portugués.",
     whatsapp: "Prefiero hablar por WhatsApp", soPt: "en portugués", linkedin: "Compartir en LinkedIn", pausar: "Pausar el video", tocar: "Reproducir el video",
   },
@@ -35,12 +35,7 @@ export default {
   automSec: {
     titulo: "Lo que deja de hacerse a mano", texto: "Cada automatización se ocupa de una parte de la empresa. Todas usan los mismos datos, dentro del mismo sistema.",
   },
-  sistema: {
-    titulo: "Todo en un solo sistema, con la imagen de tu empresa",
-    itens: ["Tu logo, tus colores y las páginas con los nombres de tu sector", "Se abre en el navegador y se instala como aplicación en el celular del equipo", "Los números del mes en una pantalla, sin armar planillas"],
-    botao: "Lo quiero en mi negocio", alt: "Vista general del sistema en la computadora, con facturación, contactos, citas y embudo de ventas", altCelular: "El mismo sistema abierto en el celular",
-  },
-  videos: { texto: "Las pantallas son del sistema real, con empresas y datos de ejemplo." },
+  videos: { texto: "Las pantallas son del sistema real, con empresas y datos de ejemplo.", alt: "Vista general del sistema en la computadora, con facturación, contactos, citas y embudo de ventas" },
   metodo: {
     selo: "El método VCA", titulo: "Más que una agencia. Un", destaque: "sistema de escala.", texto: "VCA desarrolla los sistemas y la automatización de tu negocio sobre tres pilares que se complementan y que son también su nombre: Visão, Clareza, Ação.",
     passos: [
@@ -91,7 +86,7 @@ export default {
       ["¿Sirve para mi tipo de negocio?", "Sí. Tenemos modelos listos para clínicas, estética, restaurantes, contabilidad, abogados, eventos y tiendas. Para otros sectores, el sistema se arma con las mismas piezas."],
     ],
   },
-  final: { titulo: "Pon tu empresa en automático", texto: "Conversa con Vico, elige un horario y mira el sistema funcionando en tu sector.", botao: "Hablar con un especialista" },
+  final: { titulo: "Pon tu empresa en automático", texto: "Conversa con nuestro asistente, elige un horario y mira el sistema funcionando en tu sector.", botao: "Hablar con un especialista" },
   rodape: {
     frase: "Sistemas, automatización y CRM con inteligencia artificial que ponen la atención y las ventas de tu empresa en automático.",
     empresa: "Empresa", automacoes: "Automatizaciones", nichos: "Sistemas por sector", contato: "Contacto", legal: "Legal",
@@ -235,13 +230,15 @@ export default {
   erro404: { titulo: "Esta página no existe", texto: "La dirección puede haber cambiado.", voltar: "Volver al inicio" },
 
   chat: {
-    nome: "Vico", papel: "Asistente de VCA", hoje: "Hoy", fechar: "Cerrar la conversación", enviar: "Enviar", recomecar: "Empezar de nuevo", duvida: "Tengo una duda", digitando: "Vico está escribiendo",
-    ola: ["¡Hola! Soy Vico, de VCA. Voy a entender tu negocio con unas preguntas rápidas.", "Al final eliges un horario y conversas por video con nuestro equipo. Son 30 minutos y no cuesta nada. ¿Cómo te llamas?"],
-    olaAutomacao: "¡Hola! Soy Vico, de VCA. Vi que quieres saber más sobre {automacao}. Te hago unas preguntas rápidas y, al final, eliges un horario para verlo funcionando. ¿Cómo te llamas?",
-    olaPlano: "¡Hola! Soy Vico, de VCA. Elegiste hablar sobre el plan {plano}. Unas preguntas rápidas y la conversación empieza en el punto justo. ¿Cómo te llamas?",
+    nome: "Asistente de VCA", papel: "Responde dudas y agenda la reunión", hoje: "Hoy", fechar: "Cerrar la conversación", enviar: "Enviar", recomecar: "Empezar de nuevo", duvida: "Tengo una duda", digitando: "El asistente está escribiendo",
+    ola: ["¡Hola! Soy el asistente de VCA. Voy a entender tu negocio con unas preguntas rápidas.", "Al final eliges un horario y conversas por video con nuestro equipo. Son 30 minutos y no cuesta nada. ¿Cómo te llamas?"],
+    olaAutomacao: "¡Hola! Soy el asistente de VCA. Vi que quieres saber más sobre {automacao}. Te hago unas preguntas rápidas y, al final, eliges un horario para verlo funcionando. ¿Cómo te llamas?",
+    olaPlano: "¡Hola! Soy el asistente de VCA. Elegiste hablar sobre el plan {plano}. Unas preguntas rápidas y la conversación empieza en el punto justo. ¿Cómo te llamas?",
     nome_rot: "Tu nombre", nome_ph: "Escribe tu nombre...", nome_erro: "Escribe tu nombre, por favor.",
-    empresa_p: "¡Mucho gusto, {nome}! ¿Cómo se llama tu empresa?", empresa_rot: "Nombre de la empresa", empresa_ph: "Escribe el nombre de la empresa...", empresa_erro: "Escribe el nombre de la empresa.",
-    nicho_p: "¿Y a qué se dedica {empresa}?", nicho_rot: "Sector", nicho_ph: "O escribe tu sector...", nicho_erro: "Elige una opción o escribe tu sector.", nicho_sabido: "Y {empresa} es del sector {nicho}, ¿verdad?", sim: "Así es", outro: "Es otro sector",
+    insta_p: "¡Mucho gusto, {nome}! ¿Cuál es el @ de tu empresa en Instagram?", insta_rot: "Instagram de la empresa", insta_ph: "@tuempresa", insta_erro: "Revisa el @, sin espacios. Si prefieres, escribe el nombre de la empresa.",
+    insta_nome: "Escribir el nombre de la empresa", insta_nao: "No tengo Instagram", insta_usar: "Usar el @ de Instagram", insta_conf: "Lo anoté así. ¿Es este el Instagram de la empresa?", insta_sim: "Sí, es este", insta_outro: "No, quiero corregirlo",
+    empresa_p: "¡No hay problema! ¿Cómo se llama la empresa?", empresa_rot: "Nombre de la empresa", empresa_ph: "Escribe el nombre de la empresa...", empresa_erro: "Escribe el nombre de la empresa.",
+    nicho_p: "¿Y a qué se dedica {empresa}?", nicho_rot: "Sector", nicho_ph: "O escribe tu sector...", nicho_erro: "Elige una opción o escribe tu sector.", nicho_sabido: "Creo que {empresa} es de este sector. ¿Acerté?", seg_rot: "Sector sugerido", sim: "Confirmar y continuar", outro: "Elegir otro sector",
     nichos: [["Clínica / consultório", "Clínica"], ["Estética / beleza", "Estética"], ["Restaurante / bar", "Restaurante"], ["Contabilidade", "Contabilidad"], ["Advocacia", "Abogados"], ["Eventos / casa de festas", "Eventos"], ["Comércio / loja", "Tienda"], ["Imobiliária", "Inmobiliaria"], ["Serviços", "Servicios"], ["Infoproduto / agência", "Agencia"]],
     clientes_p: "¿A cuántos clientes atienden hoy, más o menos?", clientes_rot: "Número de clientes",
     clientes: [["Ainda não tenho clientes", "Todavía no tengo"], ["Até 20", "Hasta 20"], ["21 a 50", "21 a 50"], ["51 a 200", "51 a 200"], ["201 a 500", "201 a 500"], ["Mais de 500", "Más de 500"]],
@@ -265,7 +262,7 @@ export default {
     conf_priv: "Al confirmar, VCA recibe estos datos para agendar la reunión y hablar contigo sobre ella.", conf_priv_link: "Privacidad (en portugués)", conf_sim: "Confirmar la reunión", conf_hora: "Cambiar el horario", conf_dados: "Corregir mis datos", marcando: "Agendando...",
     ok_p: "¡Listo, {nome}! Tu conversación con VCA quedó agendada para el {dia} a las {hora}, hora de Brasilia.", ok_meet: "La invitación llegó a tu correo. Si necesitas cambiarla, basta con responderla.", ok_sem: "Te enviaremos el enlace de la reunión por WhatsApp. Si necesitas cambiarla, escríbenos.", ok_abrir: "Abrir el enlace de la reunión",
     marcar_falha: "No pude agendar ahora. Es posible que ese horario se haya ocupado.", depois: "Mientras tanto, ¿quieres ver las automatizaciones?", ver_automacoes: "Ver las automatizaciones",
-    livre_rot: "Escríbele a Vico", livre_ph: "Escribe tu duda...", nao_sei: "Esa prefiero que la responda el equipo con calma. Puedes preguntarla en la reunión o escribir por WhatsApp.", whats_bt: "Escribir por WhatsApp",
+    livre_rot: "Escríbele al asistente", livre_ph: "Escribe tu duda...", nao_sei: "Esa prefiero que la responda el equipo con calma. Puedes preguntarla en la reunión o escribir por WhatsApp.", whats_bt: "Escribir por WhatsApp",
     duvidas_p: "¡Claro! ¿Sobre qué es?", voltar_p: "Volviendo: ", mais: "Otra duda", seguir: "Continuar",
     duvidas: [
       ["¿Cuánto cuesta?", "precio|valor|cuesta|cuanto(?! tiempo)|mensualidad|caro\\b|presupuesto|\\bplan", "Depende de lo que tu empresa necesita, por eso no hay tabla en el sitio. En la conversación de 30 minutos el equipo entiende la operación y después envía la propuesta, con el valor y lo que incluye. El diagnóstico es gratuito."],

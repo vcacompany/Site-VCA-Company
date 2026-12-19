@@ -8,7 +8,7 @@ export default {
   geral: {
     pular: "Skip to content", inicio: "Home", voceEsta: "You are here", abrirMenu: "Open menu", fecharMenu: "Close menu",
     tema: "Switch between light and dark", lingua: "Choose the language", login: "Login", breve: "Coming soon", exemplo: "Example",
-    falar: "Talk to us", especialista: "Talk to a specialist", falarCom: "Talk to Vico", verAutomacao: "See how it works", verTodas: "See all",
+    falar: "Talk to us", especialista: "Talk to a specialist", falarCom: "Talk to VCA", boneco: "The VCA assistant, a smiling character, waving", verAutomacao: "See how it works", verTodas: "See all",
     anterior: "Previous", proximo: "Next", ferramentas: "Tools", telaReal: "Real VCA system screen, with a sample company and sample data. The interface is in Portuguese.",
     whatsapp: "I'd rather use WhatsApp", soPt: "in Portuguese", linkedin: "Share on LinkedIn", pausar: "Pause the video", tocar: "Play the video",
   },
@@ -35,12 +35,7 @@ export default {
   automSec: {
     titulo: "What you stop doing by hand", texto: "Each automation takes care of a part of the company. They all share the same data, inside the same system.",
   },
-  sistema: {
-    titulo: "Everything in one system, with your company's look",
-    itens: ["Your logo, your colors and pages named the way your industry speaks", "Opens in the browser and installs as an app on your team's phones", "The month's numbers on one screen, with no spreadsheet to build"],
-    botao: "I want this in my business", alt: "System overview on a computer, with revenue, contacts, bookings and the sales funnel", altCelular: "The same system open on a phone",
-  },
-  videos: { texto: "The screens are from the real system, with sample companies and data." },
+  videos: { texto: "The screens are from the real system, with sample companies and data.", alt: "System overview on a computer, with revenue, contacts, bookings and the sales funnel" },
   metodo: {
     selo: "The VCA method", titulo: "More than an agency. A", destaque: "system that scales.", texto: "VCA builds your company's systems and automation on three pillars that complete each other, and that give VCA its name: Visão, Clareza, Ação.",
     passos: [
@@ -91,7 +86,7 @@ export default {
       ["Does it fit my type of business?", "Yes. We have ready models for clinics, beauty, restaurants, accounting, law firms, event venues and stores. For other industries, the system is built from the same parts."],
     ],
   },
-  final: { titulo: "Put your company on autopilot", texto: "Chat with Vico, pick a time and see the system working in your industry.", botao: "Talk to a specialist" },
+  final: { titulo: "Put your company on autopilot", texto: "Chat with our assistant, pick a time and see the system working in your industry.", botao: "Talk to a specialist" },
   rodape: {
     frase: "Systems, automation and CRM with artificial intelligence that put your company's customer service and sales on autopilot.",
     empresa: "Company", automacoes: "Automations", nichos: "Systems by industry", contato: "Contact", legal: "Legal",
@@ -235,13 +230,15 @@ export default {
   erro404: { titulo: "This page doesn't exist", texto: "The address may have changed.", voltar: "Back to the home page" },
 
   chat: {
-    nome: "Vico", papel: "VCA assistant", hoje: "Today", fechar: "Close the chat", enviar: "Send", recomecar: "Start over", duvida: "I have a question", digitando: "Vico is typing",
-    ola: ["Hi! I'm Vico, from VCA. I'll get to know your business with a few quick questions.", "At the end you pick a time and talk to our team by video. It takes 30 minutes and it's free. What's your name?"],
-    olaAutomacao: "Hi! I'm Vico, from VCA. I see you'd like to know more about {automacao}. I'll ask a few quick questions and, at the end, you pick a time to see it working. What's your name?",
-    olaPlano: "Hi! I'm Vico, from VCA. You chose to talk about the {plano} plan. A few quick questions and our conversation will start at the right point. What's your name?",
+    nome: "VCA assistant", papel: "Answers questions and books the meeting", hoje: "Today", fechar: "Close the chat", enviar: "Send", recomecar: "Start over", duvida: "I have a question", digitando: "The assistant is typing",
+    ola: ["Hi! I'm the VCA assistant. I'll get to know your business with a few quick questions.", "At the end you pick a time and talk to our team by video. It takes 30 minutes and it's free. What's your name?"],
+    olaAutomacao: "Hi! I'm the VCA assistant. I see you'd like to know more about {automacao}. I'll ask a few quick questions and, at the end, you pick a time to see it working. What's your name?",
+    olaPlano: "Hi! I'm the VCA assistant. You chose to talk about the {plano} plan. A few quick questions and our conversation will start at the right point. What's your name?",
     nome_rot: "Your name", nome_ph: "Type your name...", nome_erro: "Please type your name.",
-    empresa_p: "Nice to meet you, {nome}! What's your company called?", empresa_rot: "Company name", empresa_ph: "Type the company name...", empresa_erro: "Please type the company name.",
-    nicho_p: "And what industry is {empresa} in?", nicho_rot: "Industry", nicho_ph: "Or type your industry...", nicho_erro: "Choose an option or type your industry.", nicho_sabido: "And {empresa} is in this industry: {nicho}. Is that right?", sim: "That's right", outro: "Another industry",
+    insta_p: "Nice to meet you, {nome}! What's your company's Instagram handle?", insta_rot: "Company Instagram", insta_ph: "@yourcompany", insta_erro: "Check the handle, with no spaces. You can also type the company name.",
+    insta_nome: "Type the company name", insta_nao: "I don't have Instagram", insta_usar: "Use the Instagram handle", insta_conf: "Here's what I wrote down. Is this your company's Instagram?", insta_sim: "Yes, that's it", insta_outro: "No, let me fix it",
+    empresa_p: "No problem! What's your company called?", empresa_rot: "Company name", empresa_ph: "Type the company name...", empresa_erro: "Please type the company name.",
+    nicho_p: "And what industry is {empresa} in?", nicho_rot: "Industry", nicho_ph: "Or type your industry...", nicho_erro: "Choose an option or type your industry.", nicho_sabido: "I think {empresa} is in this industry. Did I get it right?", seg_rot: "Suggested industry", sim: "Confirm and continue", outro: "Choose another industry",
     nichos: [["Clínica / consultório", "Clinic"], ["Estética / beleza", "Beauty"], ["Restaurante / bar", "Restaurant"], ["Contabilidade", "Accounting"], ["Advocacia", "Law firm"], ["Eventos / casa de festas", "Events"], ["Comércio / loja", "Store"], ["Imobiliária", "Real estate"], ["Serviços", "Services"], ["Infoproduto / agência", "Agency"]],
     clientes_p: "Roughly how many clients do you serve today?", clientes_rot: "Number of clients",
     clientes: [["Ainda não tenho clientes", "None yet"], ["Até 20", "Up to 20"], ["21 a 50", "21 to 50"], ["51 a 200", "51 to 200"], ["201 a 500", "201 to 500"], ["Mais de 500", "More than 500"]],
@@ -265,7 +262,7 @@ export default {
     conf_priv: "When you confirm, VCA receives these details to book the meeting and talk to you about it.", conf_priv_link: "Privacy (in Portuguese)", conf_sim: "Confirm the meeting", conf_hora: "Change the time", conf_dados: "Edit my details", marcando: "Booking...",
     ok_p: "All set, {nome}! Your conversation with VCA is booked for {dia} at {hora}, Brasília time.", ok_meet: "The invitation is in your email. If you need to reschedule, just reply to it.", ok_sem: "We'll send the meeting link by WhatsApp. If you need to reschedule, just message us.", ok_abrir: "Open the meeting link",
     marcar_falha: "I couldn't book it right now. That time may have just been taken.", depois: "In the meantime, would you like to see the automations?", ver_automacoes: "See the automations",
-    livre_rot: "Write to Vico", livre_ph: "Type your question...", nao_sei: "I'd rather have the team answer that one properly. You can ask in the meeting or message us on WhatsApp.", whats_bt: "Message on WhatsApp",
+    livre_rot: "Write to the assistant", livre_ph: "Type your question...", nao_sei: "I'd rather have the team answer that one properly. You can ask in the meeting or message us on WhatsApp.", whats_bt: "Message on WhatsApp",
     duvidas_p: "Sure! What is it about?", voltar_p: "Back to it: ", mais: "Another question", seguir: "Continue",
     duvidas: [
       ["How much does it cost?", "price|cost|how much|\\bfees?\\b|expensive|quote|\\bplans?\\b|\\bpay", "It depends on what your company needs, which is why there is no price list here. In the 30-minute conversation the team understands your operation and then sends the proposal, with the price and what is included. The assessment is free."],

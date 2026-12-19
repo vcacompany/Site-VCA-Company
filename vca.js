@@ -1,5 +1,5 @@
 /* Comportamento de todas as páginas do site da VCA (19/12/2026). Sem biblioteca. O site funciona sem este arquivo:
-   os links continuam links e os botões principais levam ao WhatsApp. A conversa com o Vico está em /agente.js e só é
+   os links continuam links e os botões principais levam ao WhatsApp. A conversa com o assistente está em /agente.js e só é
    carregada quando alguém clica. */
 (function () {
   'use strict';
@@ -135,17 +135,36 @@
     if ('IntersectionObserver' in w) new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; liga(); }).observe(pontos.parentNode); else { vendo = true; liga(); }
   })();
 
-  /* ---------- os filmes: o vídeo só baixa e toca quando aparece na tela ---------- */
+  /* ---------- os filmes: o vídeo só baixa quando está perto de aparecer e só toca na tela ----------
+     A fonte é escolhida uma vez por filme e não muda mais. 4K é o normal; a menor entra só com economia de dados, conexão 2g ou 3g,
+     ou quando o aparelho responde que não toca 4K liso. Entre AV1 e H.264, vale a que o aparelho toca sem esforço. */
+  function fontes(v) {
+    var g = JSON.parse(v.getAttribute('data-fontes'))[w.matchMedia && matchMedia('(max-width: 720px)').matches ? 1 : 0], mc = navigator.mediaCapabilities;
+    if (!g.k || economia || /2g|3g/.test((navigator.connection || {}).effectiveType || '')) return Promise.resolve(g.n);
+    if (!mc || !mc.decodingInfo) return Promise.resolve(g.k.f.concat(g.n));
+    return Promise.all(g.k.f.map(function (x) { try { return mc.decodingInfo({ type: 'file', video: { contentType: x.t, width: g.k.w, height: g.k.h, bitrate: x.b, framerate: g.k.q } }).catch(function () { return null; }); } catch (e) { return null; } })).then(function (l) {
+      if (!l.some(Boolean)) return g.k.f.concat(g.n);   // o navegador não soube responder: 4K, com a menor de reserva
+      var liso = g.k.f.filter(function (x, i) { return l[i] && l[i].supported && l[i].smooth; }), leve = g.k.f.filter(function (x, i) { return l[i] && l[i].smooth && l[i].powerEfficient; });
+      return liso.length ? leve.concat(liso.filter(function (x) { return leve.indexOf(x) < 0; }), g.n) : g.n;
+    });
+  }
   todos('.filme').forEach(function (f) {
-    var v = um('video', f), b = um('.filme-pausa', f), vendo = false, quer = !parado && !economia;
+    var v = um('video', f), b = um('.filme-pausa', f), vendo = false, quer = !parado && !economia, posta = null;
     function estado() { b.classList.toggle('parado', !quer); b.setAttribute('aria-label', f.getAttribute(quer ? 'data-pausar' : 'data-tocar')); }
-    function toca() { if (vendo && quer) { var p = v.play(); if (p) p.catch(function () { }); } else v.pause(); }
+    function prepara() {
+      if (!posta) posta = fontes(v).then(function (l) { l.forEach(function (x) { var s = d.createElement('source'); s.src = x.u; s.type = x.t; v.appendChild(s); }); v.preload = 'metadata'; v.load(); });
+      return posta;
+    }
+    function toca() { if (vendo && quer) prepara().then(function () { if (!vendo || !quer) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
     v.addEventListener('playing', function () { f.classList.add('tocou'); });   // até aqui quem aparece é o cartaz, igual ao primeiro quadro
     b.addEventListener('click', function () { quer = !quer; estado(); if (quer) vendo = true; toca(); });
     estado();
     if (!('IntersectionObserver' in w)) return;
     /* começa depois que a página terminou de abrir, para não atrasar o resto */
-    var olha = function () { new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; toca(); }, { threshold: .2 }).observe(f); };
+    var olha = function () {
+      var perto = new IntersectionObserver(function (l) { if (l[l.length - 1].isIntersecting && quer) { perto.disconnect(); prepara(); } }, { rootMargin: '50% 0px' }); perto.observe(f);
+      new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; toca(); }, { threshold: .2 }).observe(f);
+    };
     if (d.readyState === 'complete') olha(); else w.addEventListener('load', olha);
   });
   /* o filme grande entra inclinado para trás e endireita conforme a pessoa desce */
@@ -243,8 +262,32 @@
   if (!('IntersectionObserver' in w) || parado) rvs.forEach(function (e) { e.classList.add('viu'); });
   else { var olho = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('viu'); olho.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }); rvs.forEach(function (e) { olho.observe(e); }); }
 
-  /* ---------- a conversa com o Vico ----------
-     Abre por qualquer [data-vico], por link para #agendar e por /?nicho=clinica#agendar (endereço usado em anúncios e e-mails).
+  /* ---------- o boneco: pisca de vez em quando e acena quando a pessoa chega ou passa o mouse ----------
+     As duas poses extras só são buscadas depois que a página abre. Com movimento reduzido ou economia de dados, ele fica parado. */
+  function vive(b, chega) {
+    var quadro = um('span', b), hora = 0, faltam = 2;
+    ['pisca', 'ola'].forEach(function (k) { var i = new Image(), pronta = function () { if (!--faltam) { b.classList.add('vivo'); if (chega) chega(acena); } }; i.alt = ''; i.className = k; i.decoding = 'async'; i.width = um('img', b).width; i.height = um('img', b).height; i.src = b.getAttribute('data-' + k); quadro.appendChild(i); i.decode ? i.decode().then(pronta, function () { }) : (i.onload = pronta); });
+    function acena() { if (faltam > 0 || b.classList.contains('acena')) return; b.classList.add('acena'); clearTimeout(hora); hora = setTimeout(function () { b.classList.remove('acena'); }, 2400); }
+    return acena;
+  }
+  (function () {
+    var bt = um('.assistente'), convite = um('.fim-b');
+    if (bt && convite && 'IntersectionObserver' in w) new IntersectionObserver(function (l) { bt.classList.toggle('recolhe', l[l.length - 1].isIntersecting); }, { threshold: .4 }).observe(convite);
+  })();
+  if (!parado && !economia) w.addEventListener('load', function () {
+    var bt = um('.assistente'), grande = um('.bon-g');
+    if (bt) {
+      var acena = vive(um('.bon', bt), function (acena) { if (!guarda.ler('vca_acenou', sessionStorage)) { guarda.por('vca_acenou', '1', sessionStorage); setTimeout(acena, 700); } });
+      bt.addEventListener('mouseenter', acena); bt.addEventListener('focus', acena);
+    }
+    if (grande && 'IntersectionObserver' in w) {
+      var perto = new IntersectionObserver(function (l) { if (!l[l.length - 1].isIntersecting) return; perto.disconnect(); vive(grande, function (acena) { new IntersectionObserver(function (l, o) { if (l[l.length - 1].isIntersecting) { o.disconnect(); setTimeout(acena, 350); } }, { threshold: .6 }).observe(grande); }); }, { rootMargin: '60% 0px' });
+      perto.observe(grande);
+    }
+  });
+
+  /* ---------- a conversa com o assistente ----------
+     Abre por qualquer [data-conversa], por link para #agendar e por /?nicho=clinica#agendar (endereço usado em anúncios e e-mails).
      Se o arquivo não carregar, o clique segue para o WhatsApp. */
   var carregando = null;
   function carrega() {
@@ -255,18 +298,18 @@
     }).catch(function (e) { carregando = null; throw e; });
     return carregando;
   }
-  function abreVico(dados, falhou) { return carrega().then(function (a) { return a.abrir(dados); }).catch(falhou || function () { }); }
+  function abreConversa(dados, falhou) { return carrega().then(function (a) { return a.abrir(dados); }).catch(falhou || function () { }); }
   d.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-vico], a[href*="#agendar"]');
+    var a = e.target.closest('a[data-conversa], a[href*="#agendar"]');
     if (!a) return;
     if (a.matches('[data-cta="diagnostico"], [href*="#agendar"]')) conta('clique_diagnostico', { pagina: location.pathname });
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.button || !w.HTMLDialogElement || !w.Promise) return;
     e.preventDefault();
     var n = /[?&]nicho=([a-z-]+)/.exec(a.getAttribute('href') || ''), veio = a.closest('#gaveta') ? abridor : a;
     a.setAttribute('aria-busy', 'true');
-    abreVico({ automacao: a.dataset.automacao, plano: a.dataset.plano, nicho: a.dataset.nicho || (n && n[1]), de: veio }, function () { location.href = a.hasAttribute('data-vico') ? a.href : 'https://wa.me/5512974030135'; }).then(function () { a.removeAttribute('aria-busy'); });
+    abreConversa({ automacao: a.dataset.automacao, plano: a.dataset.plano, nicho: a.dataset.nicho || (n && n[1]), de: veio }, function () { location.href = a.hasAttribute('data-conversa') ? a.href : 'https://wa.me/5512974030135'; }).then(function () { a.removeAttribute('aria-busy'); });
   });
-  todos('[data-vico]').forEach(function (a) { a.removeAttribute('target'); a.setAttribute('role', 'button'); a.setAttribute('aria-haspopup', 'dialog'); a.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); a.click(); } }); });
+  todos('[data-conversa]').forEach(function (a) { a.removeAttribute('target'); a.setAttribute('role', 'button'); a.setAttribute('aria-haspopup', 'dialog'); a.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); a.click(); } }); });
   var pedido = /[?&]nicho=([a-z-]+)/.exec(location.search);
-  if (location.hash === '#agendar') abreVico({ nicho: pedido && pedido[1] });
+  if (location.hash === '#agendar') abreConversa({ nicho: pedido && pedido[1] });
 })();

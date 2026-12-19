@@ -4,19 +4,20 @@
      blog/<slug>.html   → www.vcacompany.com/blog/<slug>   (artigos de _blog/posts/*.md, só em português)
      blog/index.html    → www.vcacompany.com/blog
      sistema-para-*.html, revendedores, termos, privacidade   só em português
-     chat/<língua>.json → os textos da conversa com o Vico
+     chat/<língua>.json → os textos da conversa com o assistente
      blog/feed.xml, 404.html, sitemap.xml e llms.txt
    node _blog/gerar.mjs --campos   mostra a lista dos textos que o painel da VCA deixa editar (SITE_CAMPOS no app.jsx do painel)
    Uso: node _blog/gerar.mjs   (rodar na raiz do repositório ou em qualquer pasta; os caminhos saem deste arquivo) */
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { NICHOS } from "./nichos.mjs";
 import { REVENDA } from "./revenda.mjs";
 import { TERMOS, PRIVACIDADE, EMAIL_CONTATO } from "./legais.mjs";
-import { CAMPOS, MARCAS, usados, filme, integraNicho, logoMarca } from "./inicio.mjs";
+import { CAMPOS, MARCAS, usados, em4k, filme, integraNicho, logoMarca } from "./inicio.mjs";
 import { ic } from "./icones.mjs";
-import { SITE, OG_PADRAO, ORG, LINGUAS, esc, jsonLd, tamanhoImg, comVersao, cabeca, topo, rodape, btVico, btGrande, BOLA, migalhas, faqLd, secFaq, secFinal, cartaoAutomacao, larguraBloco, paginasDasLinguas, arquivoChat, waDe, COMPARTILHA_LI, destaque } from "./modelo.mjs";
+import { SITE, OG_PADRAO, ORG, LINGUAS, esc, jsonLd, tamanhoImg, comVersao, cabeca, topo, rodape, btConversa, btGrande, BOLA, migalhas, faqLd, secFaq, secFinal, cartaoAutomacao, larguraBloco, paginasDasLinguas, arquivoChat, waDe, COMPARTILHA_LI, destaque } from "./modelo.mjs";
 import pt from "./textos/pt.mjs";
 
 if (process.argv.includes("--campos")) {   // a lista que o painel mostra em Site > Editar o site
@@ -119,15 +120,15 @@ function mdParaHtml(md, meta) {
 }
 
 /* ---------- pedaços das páginas só em português ---------- */
-/* o documento inteiro: cabeçalho, menu, miolo e rodapé. nicho = id do nicho: a conversa com o Vico já começa sabendo */
-function documento({ corpo, ativo = "", versoes = null, nicho = "", vico = true, classe = "", ...cab }) {
+/* o documento inteiro: cabeçalho, menu, miolo e rodapé. nicho = id do nicho: a conversa com o assistente já começa sabendo */
+function documento({ corpo, ativo = "", versoes = null, nicho = "", conversa = true, classe = "", ...cab }) {
   return cabeca(pt, { ...cab, conteudo: true }) + `
 <body${classe ? ` class="${classe}"` : ""}>
 ${topo(pt, { ativo, versoes })}
 <main id="conteudo">
 ${corpo}
 </main>
-${rodape(pt, { nicho, vico })}`;
+${rodape(pt, { nicho, conversa })}`;
 }
 const trilha = (itens) => `<nav class="trilha" aria-label="${pt.geral.voceEsta}"><a href="/">Início</a>${itens.map(([t, h]) => `<span aria-hidden="true">/</span>${h ? `<a href="${h}">${esc(t)}</a>` : `<span>${esc(t)}</span>`}`).join("")}</nav>`;
 const nichoDe = (slug) => slug ? NICHOS.find((n) => n.slug === slug) : null;
@@ -138,8 +139,8 @@ function caixaCta(final, nichoSlug) {
   return `<aside class="post-cta${final ? " post-cta-final" : ""}">
     ${BOLA}
     <p class="post-cta-tit">${final ? (n ? `Quer ver o sistema funcionando em ${esc(n.curto)}?` : "Quer ver isso funcionando na sua empresa?") : "Quer saber o que dá para automatizar na sua empresa?"}</p>
-    <p>Converse com o Vico, escolha um horário e fale por vídeo com a nossa equipe. São 30 minutos, de graça e sem compromisso.</p>
-    <div class="post-cta-botoes">${btVico(pt, "Falar com o especialista", { nicho: n ? n.id : "" })}${n ? `<a class="seta" href="/${n.slug}">Conhecer o sistema para ${esc(n.curto)}${ic("seta")}</a>` : ""}</div>
+    <p>Converse com o nosso assistente, escolha um horário e fale por vídeo com a nossa equipe. São 30 minutos, de graça e sem compromisso.</p>
+    <div class="post-cta-botoes">${btConversa(pt, "Falar com o especialista", { nicho: n ? n.id : "" })}${n ? `<a class="seta" href="/${n.slug}">Conhecer o sistema para ${esc(n.curto)}${ic("seta")}</a>` : ""}</div>
 </aside>`;
 }
 
@@ -161,12 +162,12 @@ function cartao(p, nivel = "h3", escondido = false) {   // escondido: já está 
 
 /* ---------- página do artigo ----------
    Em cima, a data e o título ao lado da foto. Embaixo, a coluna que acompanha a leitura (índice com o quanto já foi lido,
-   quem escreveu, a conversa com o Vico e os botões de compartilhar) e o texto. */
+   quem escreveu, a conversa com o assistente e os botões de compartilhar) e o texto. */
 function lateral(p, url) {
   const u = encodeURIComponent(SITE + url), fora = ' target="_blank" rel="noopener"';
   return `${p.toc.length > 1 ? `<details class="indice" open><summary>Neste artigo${ic("baixo")}</summary><ol>${p.toc.map((t) => `<li><a href="#${t.id}">${esc(textoPuro(t.texto))}</a></li>`).join("")}</ol></details>` : ""}
         <div class="art-autor">${BOLA}<p><b>Equipe VCA Company</b><span>Quem implanta esses sistemas</span></p></div>
-        <div class="art-cta"><p><b>Quer isso na sua empresa?</b> O Vico marca uma conversa de 30 minutos, de graça.</p>${btVico(pt, "Falar com o Vico", { nicho: (nichoDe(p.nicho) || {}).id || "" })}</div>
+        <div class="art-cta"><p><b>Quer isso na sua empresa?</b> O nosso assistente marca uma conversa de 30 minutos, de graça.</p>${btConversa(pt, "Fale com a VCA", { nicho: (nichoDe(p.nicho) || {}).id || "" })}</div>
         <div class="partilha"><span>Compartilhar</span><a href="https://wa.me/?text=${encodeURIComponent(p.titulo + " ")}${u}"${fora} aria-label="Compartilhar no WhatsApp">${logoMarca(MARCAS.whatsapp)}</a><a href="${COMPARTILHA_LI}${u}"${fora} aria-label="Compartilhar no LinkedIn">${logoMarca(MARCAS.linkedin)}</a><button type="button" class="copia-link" hidden>${ic("elo")}<span aria-live="polite">Copiar link</span></button></div>`;
 }
 function paginaPost(p, todos) {
@@ -327,7 +328,7 @@ function paginaRevenda() {
   const R = REVENDA, url = "/" + R.slug;
   const papel = (k) => { const P = R.papeis[k]; return `<div class="rv-papel ${k}"><p class="mono">${esc(P.rotulo)}</p><h3>${esc(P.tit)}</h3><ul>${P.itens.map(([t, d]) => `<li>${ic("certo")}<span><b>${esc(t)}:</b> ${esc(d)}</span></li>`).join("")}</ul></div>`; };
   return documento({
-    titulo: `${R.titulo_seo} | VCA Company`, descricao: R.descricao, url, vico: false,
+    titulo: `${R.titulo_seo} | VCA Company`, descricao: R.descricao, url, conversa: false,
     extra: [
       jsonLd({ "@context": "https://schema.org", "@type": "WebPage", name: R.h1.join(" "), url: SITE + url, description: R.descricao, inLanguage: "pt-BR", about: { "@id": SITE + "/#organizacao" } }),
       migalhas(pt, [["Seja revendedor", url]]),
@@ -487,5 +488,7 @@ escreve("404.html", pagina404(posts));
 escreve("sitemap.xml", sitemap(posts, paginas));
 escreve("llms.txt", llms(posts));
 console.log(`ok: ${paginas.length} páginas em ${LINGUAS.length} línguas, ${NICHOS.length} páginas de nicho, ${CAMPOS.length} campos editáveis`);
+console.log(`vídeos em 4K: ${em4k.size ? [...em4k].join(", ") : "nenhum ainda, vale o arquivo de hoje"}`);
+{ const l = path.join(RAIZ, "_blog/mascote-provisorio.json"), p = fs.existsSync(l) ? Object.entries(JSON.parse(fs.readFileSync(l, "utf8"))).filter(([k, h]) => createHash("md5").update(fs.readFileSync(path.join(RAIZ, "imagens/mascote", k + ".webp"))).digest("hex") === h).map(([k]) => k) : []; if (p.length) console.log("ATENÇÃO: boneco provisório (silhueta) em " + p.join(", ") + ". Não publique assim."); }
 console.log(`ok: ${posts.length} artigos:`);
 for (const p of posts) console.log(`  /blog/${p.slug}  (${p.palavras} palavras, ${p.minutos} min, ${p.faq.length} perguntas${p.nicho ? ", nicho " + p.nicho : ""})`);

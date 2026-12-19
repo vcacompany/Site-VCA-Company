@@ -1,6 +1,6 @@
 /* O desenho das páginas do site (19/12/2026), em português, inglês e espanhol. Cada função recebe os textos da língua (T,
    de _blog/textos) e devolve HTML. O visual está em /vca.css; o blog, as páginas de nicho, a revenda e as legais usam também
-   /conteudo.css. O comportamento está em /vca.js e a conversa com o Vico em /agente.js (aberta por qualquer [data-vico]). */
+   /conteudo.css. O comportamento está em /vca.js e a conversa com o assistente em /agente.js (aberta por qualquer [data-conversa]). */
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { ic } from "./icones.mjs";
@@ -73,7 +73,7 @@ export function tamanhoImg(src) {
 /* as telas do painel são refeitas com o mesmo nome: a versão no endereço evita que quem já visitou veja a antiga (o navegador guarda por 7 dias) */
 const versoes = new Map();
 export function comVersao(src) {
-  if (!/^\/imagens\/(painel|nichos)\//.test(src)) return src;
+  if (!/^\/imagens\/(painel|nichos|mascote)\//.test(src)) return src;
   if (!versoes.has(src)) versoes.set(src, createHash("md5").update(fs.readFileSync(new URL(src.slice(1), RAIZ))).digest("hex").slice(0, 8));
   return `${src}?v=${versoes.get(src)}`;
 }
@@ -83,16 +83,23 @@ export function img(src, alt, { classe = "", cedo = false, escala = 1 } = {}) {
   if (!t) throw new Error("imagem não encontrada: " + src);
   return `<img src="${esc(comVersao(src))}" alt="${esc(alt)}"${classe ? ` class="${classe}"` : ""} width="${Math.round(t.w / escala)}" height="${Math.round(t.h / escala)}"${cedo ? "" : ' loading="lazy"'} decoding="async">`;
 }
-/* o logo em um círculo branco: a "foto" do assistente do site */
+/* o logo em um círculo branco: quem assina os artigos */
 export const BOLA = '<span class="vca-bola"><img src="/imagens/logo-vca.webp" alt="" width="99" height="34"></span>';
 
+/* ---------- o boneco: o assistente da VCA ----------
+   As poses estão em /imagens/mascote (ver _blog/gravador/ferramentas/mascote.cjs). Na página ele já vem sorrindo e parado; o vca.js
+   busca as outras duas depois que a página abre, e aí ele pisca de vez em quando e acena. As da conversa vão no /chat/<língua>.json. */
+export const POSES = ["ola", "feliz", "piscando", "pensando", "falando", "apontando"];
+const pose = (k, grande) => comVersao(`/imagens/mascote/${k}${grande ? "" : "-p"}.webp`);
+const boneco = (alt = "", grande = false) => `<span class="bon${grande ? " bon-g" : ""}" data-ola="${pose("ola", grande)}" data-pisca="${pose("piscando", grande)}"><span><img class="on" src="${pose("feliz", grande)}" alt="${esc(alt)}" width="${grande ? 800 : 240}" height="${grande ? 1000 : 300}"${grande ? ' loading="lazy"' : ""} decoding="async"></span></span>`;
+
 /* ---------- botões ----------
-   O botão principal abre a conversa com o Vico. Sem JavaScript, é um link para o WhatsApp da VCA. */
-export function btVico(T, texto, { classe = "bt bt-p", automacao = "", plano = "", nicho = "", k = "", antes = "", depois = "" } = {}) {
-  return `<a class="${classe}" href="${esc(waDe(T))}" target="_blank" rel="noopener" data-vico data-cta="diagnostico"${automacao ? ` data-automacao="${automacao}"` : ""}${plano ? ` data-plano="${plano}"` : ""}${nicho ? ` data-nicho="${nicho}"` : ""}>${antes}<span${k ? ed(T, k, texto) : ""}>${esc(texto)}</span>${depois}</a>`;
+   O botão principal abre a conversa com o assistente. Sem JavaScript, é um link para o WhatsApp da VCA. */
+export function btConversa(T, texto, { classe = "bt bt-p", automacao = "", plano = "", nicho = "", k = "", antes = "", depois = "" } = {}) {
+  return `<a class="${classe}" href="${esc(waDe(T))}" target="_blank" rel="noopener" data-conversa data-cta="diagnostico"${automacao ? ` data-automacao="${automacao}"` : ""}${plano ? ` data-plano="${plano}"` : ""}${nicho ? ` data-nicho="${nicho}"` : ""}>${antes}<span${k ? ed(T, k, texto) : ""}>${esc(texto)}</span>${depois}</a>`;
 }
 /* o botão principal, um por dobra: liso, com a seta */
-export const btGrande = (T, texto, o = {}) => btVico(T, texto, { ...o, classe: "bt bt-p bt-g", depois: ic("seta") });
+export const btGrande = (T, texto, o = {}) => btConversa(T, texto, { ...o, classe: "bt bt-p bt-g", depois: ic("seta") });
 const setas = (T, alvo) => `<div class="setas" data-setas="${alvo}"><button type="button" aria-label="${esc(T.geral.anterior)}">${ic("volta")}</button><button type="button" aria-label="${esc(T.geral.proximo)}">${ic("seta")}</button></div>`;
 
 /* ---------- cabeçalho do documento ----------
@@ -163,7 +170,7 @@ export function topo(T, { ativo = "", versoes = null, automacao = "" } = {}) {
             <button class="bt-ic tema" type="button" aria-label="${esc(T.geral.tema)}">${ic("sol", "i-sol")}${ic("lua", "i-lua")}</button>
             <div class="mn mn-lingua"><button type="button" aria-expanded="false" aria-label="${esc(T.geral.lingua)}">${ic("globo")}${T.sigla}${ic("baixo")}</button><div class="mn-caixa">${linguas}</div></div>
             <a class="topo-entrar" href="${LOGIN}">${esc(T.geral.login)}</a>
-            ${btVico(T, T.geral.falar, { classe: "bt bt-p bt-m" })}
+            ${btConversa(T, T.geral.falar, { classe: "bt bt-p bt-m" })}
             <button class="bt-ic abre-menu" type="button" aria-label="${esc(T.geral.abrirMenu)}" aria-expanded="false" aria-controls="gaveta">${ic("menu")}</button>
         </div>
     </div>
@@ -172,7 +179,7 @@ export function topo(T, { ativo = "", versoes = null, automacao = "" } = {}) {
     <div class="gaveta-topo">${logo}<button class="bt-ic fecha-menu" type="button" aria-label="${esc(T.geral.fecharMenu)}">${ic("x")}</button></div>
     <nav><details><summary>${esc(M.automacoes)}${ic("baixo")}</summary>${itens}</details>${lk.join("")}</nav>
     <div class="gaveta-linguas" role="group" aria-label="${esc(T.geral.lingua)}">${linguas}</div>
-    <div class="gaveta-bts">${btVico(T, T.geral.especialista)}<a class="bt bt-s" href="${LOGIN}">${esc(T.geral.login)}</a><button class="seta tema" type="button">${ic("sol", "i-sol")}${ic("lua", "i-lua")}${esc(T.geral.tema)}</button></div>
+    <div class="gaveta-bts">${btConversa(T, T.geral.especialista)}<a class="bt bt-s" href="${LOGIN}">${esc(T.geral.login)}</a><button class="seta tema" type="button">${ic("sol", "i-sol")}${ic("lua", "i-lua")}${esc(T.geral.tema)}</button></div>
 </div>`;
 }
 
@@ -180,7 +187,7 @@ export function topo(T, { ativo = "", versoes = null, automacao = "" } = {}) {
    Os logos oficiais do WhatsApp, do Instagram e do LinkedIn. Enquanto o link da página da VCA no LinkedIn não é preenchido no
    painel (rodape.linkedin), o logo dele compartilha o site; com o link, o vca.js troca o endereço. */
 export const COMPARTILHA_LI = "https://www.linkedin.com/sharing/share-offsite/?url=";
-export function rodape(T, { vico = true, nicho = "" } = {}) {
+export function rodape(T, { conversa = true, nicho = "" } = {}) {
   const R = T.rodape, M = T.menu, so = T.geral.soPt ? ` <small>(${esc(T.geral.soPt)})</small>` : "", a = (h, t, x = "") => `<a href="${h}"${x}>${t}</a>`, fora = ' target="_blank" rel="noopener"';
   const col = (tit, links) => `<nav class="pe-col" aria-label="${esc(tit)}"><p>${esc(tit)}</p>${links.join("")}</nav>`;
   return `<footer class="pe">
@@ -196,8 +203,8 @@ export function rodape(T, { vico = true, nicho = "" } = {}) {
         </div>
         <div class="pe-fim"><span>© ${new Date().getFullYear()} VCA Company. ${esc(R.direitos)}.</span><span>CNPJ: 65.431.552/0001-08</span><span>Caraguatatuba, SP</span></div>
     </div>
-</footer>${vico ? `
-${btVico(T, T.geral.falarCom, { classe: "vico", nicho, antes: BOLA })}` : ""}
+</footer>${conversa ? `
+${btConversa(T, T.geral.falarCom, { classe: "assistente", nicho, antes: boneco() })}` : ""}
 </body>
 </html>
 `;
@@ -215,9 +222,11 @@ export function cartaoAutomacao(T, id, nivel = "h3") {
 export const larguraBloco = (i, n) => !i || (i === n - 1 && n % 2 === 0) ? " largo" : "";
 const pergunta = ([q, r], aberta) => `<details${aberta ? " open" : ""}><summary><h3>${esc(q)}</h3>${ic("baixo")}</summary><p>${esc(r)}</p></details>`;
 export const secFaq = (T, titulo, itens) => `<section class="sec" id="faq"><div class="cx faq-l"><h2 class="h2">${esc(titulo)}</h2><div class="faq">${itens.map((x, i) => pergunta(x, !i)).join("\n")}</div></div></section>`;
-export function secFinal(T, { nicho = "", automacao = "" } = {}) {
+/* comBoneco: só no início, para ele aparecer grande uma vez no site */
+export function secFinal(T, { nicho = "", automacao = "", comBoneco = false } = {}) {
   const F = T.final;
-  return `<section class="sec" id="agendar"><div class="cx"><div class="fim"><h2 class="h2"${ed(T, "final.titulo", F.titulo)}>${esc(F.titulo)}</h2><p class="sub"${ed(T, "final.texto", F.texto)}>${esc(F.texto)}</p>${btGrande(T, F.botao, { k: "final.botao", nicho, automacao })}</div></div></section>`;
+  const txt = `<h2 class="h2"${ed(T, "final.titulo", F.titulo)}>${esc(F.titulo)}</h2><p class="sub"${ed(T, "final.texto", F.texto)}>${esc(F.texto)}</p>${btGrande(T, F.botao, { k: "final.botao", nicho, automacao })}`;
+  return `<section class="sec" id="agendar"><div class="cx"><div class="fim${comBoneco ? " fim-b" : ""}">${comBoneco ? `<div class="fim-txt">${txt}</div>${boneco(T.geral.boneco, true)}` : txt}</div></div></section>`;
 }
 const ESCUDO = "M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.200-2.700a1.200 1.200 0 0 1 1.500 0C14.500 3.800 17 5 19 5a1 1 0 0 1 1 1z";
 function secSeguranca(T) {
@@ -230,7 +239,7 @@ function secPlanos(T, sozinha) {
   const P = T.planos, H = sozinha ? "h1" : "h2", h = sozinha ? "h2" : "h3";
   const item = ([t, tem]) => `<li${tem ? "" : ' class="nao"'}>${ic(tem ? "certo" : "x")}<span>${esc(t)}</span></li>`;
   const cartao = (p) => `<article class="pl${p.forte ? " forte" : ""}" id="plano-${p.id}">${p.forte ? `<span class="pl-tag">${esc(P.destaque)}</span>` : ""}<${h} class="pl-nome">${esc(p.nome)}</${h}><p>${esc(p.texto)}</p><span class="pl-valor">${esc(P.valor)}</span>
-${btVico(T, p.botao, { classe: "bt " + (p.forte ? "bt-p" : "bt-s"), plano: p.id })}
+${btConversa(T, p.botao, { classe: "bt " + (p.forte ? "bt-p" : "bt-s"), plano: p.id })}
 <ul>${p.itens.map(item).join("")}</ul></article>`;
   return `<section class="${sozinha ? "pag" : "sec"}" id="planos"><div class="cx"><div class="${sozinha ? "pag-cab" : "sec-cab centro"}"><${H} class="${sozinha ? "h1" : "h2"}"${ed(T, "planos.titulo", P.titulo)}>${esc(P.titulo)}</${H}><p class="sub"${ed(T, "planos.texto", P.texto)}>${esc(P.texto)}</p></div>
 <div class="pls">${P.lista.map(cartao).join("\n")}</div>
@@ -283,7 +292,7 @@ const ORG_COMPLETA = {
 /* um artigo em destaque (início e lista do blog): o primeiro é grande, os outros dois ficam ao lado */
 export const destaque = (T, p) => { const so = T.cod === "pt" ? "" : ' hreflang="pt-BR" lang="pt-BR"'; return `<a class="pt-c" href="/blog/${p.slug}"${so}><span class="pt-img">${p.capa ? img(p.capa, "") : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span><span class="pt-d"><span class="etiqueta">${esc(p.categoria)}</span><time datetime="${p.data}" lang="${T.lang}">${esc(dataLonga(T, p.data))}</time></span><b>${esc(p.titulo)}</b></a>`; };
 export function paginaInicio(T, posts) {
-  const H = T.hero, A = T.automSec, S = T.sistema, V = T.videos, I = T.integra, M = T.metodo;
+  const H = T.hero, A = T.automSec, V = T.videos, I = T.integra, M = T.metodo;
   const ld = [jsonLd({ "@context": "https://schema.org", "@graph": [
     ...(T.cod === "pt" ? [ORG_COMPLETA, { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "VCA Company", inLanguage: LINGUAS.map((L) => L.lang), publisher: { "@id": SITE + "/#organizacao" } }]
       : [{ "@type": "WebPage", url: absoluto(T.rotas.inicio), name: T.seo.inicio[0], description: T.seo.inicio[1], inLanguage: T.lang, isPartOf: { "@id": SITE + "/#site" }, about: { "@id": SITE + "/#organizacao" } }]),
@@ -297,7 +306,7 @@ export function paginaInicio(T, posts) {
         <p class="sub"${ed(T, "hero.subtitulo", H.subtitulo)}>${esc(H.subtitulo)}</p>
         <div class="hero-bts">${btGrande(T, H.botao, { k: "hero.botao" })}<a class="seta" href="${rota(T, "automacoes")}"><span${ed(T, "hero.botao2", H.botao2)}>${esc(H.botao2)}</span>${ic("seta")}</a></div>
     </div>
-    ${filme("geral", T, { cedo: true, gira: true, nome: S.alt })}
+    ${filme("geral", T, { cedo: true, gira: true, nome: V.alt })}
     <p class="tela-nota"${ed(T, "videos.texto", V.texto)}>${esc(V.texto)}</p>
 </section>
 
@@ -309,10 +318,6 @@ export function paginaInicio(T, posts) {
 
 <section class="sec" id="automacoes"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "automacoes.titulo", A.titulo)}>${esc(A.titulo)}</h2><p class="sub"${ed(T, "automacoes.texto", A.texto)}>${esc(A.texto)}</p></div>
 <ul class="au">${IDS.map(automacao).join("\n")}</ul></div></section>
-
-<section class="sec" id="sistema"><div class="cx"><div class="sis-cab"><h2 class="h2"${ed(T, "sistema.titulo", S.titulo)}>${esc(S.titulo)}</h2>${btVico(T, S.botao, { k: "sistema.botao" })}</div>
-<div class="aparelhos rv"><div class="ap-pc">${img("/imagens/painel/visao.webp", S.alt)}</div><div class="ap-cel">${img("/imagens/painel/celular.webp", S.altCelular)}</div></div>
-<ul class="sis-pontos">${S.itens.map((t, i) => `<li${ed(T, "sistema.item" + (i + 1), t)}>${esc(t)}</li>`).join("")}</ul></div></section>
 
 <section class="sec" id="integracoes"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "integra.titulo", I.titulo)}>${esc(I.titulo)}</h2><p class="sub"${ed(T, "integra.texto", I.texto)}>${esc(I.texto)}</p></div></div>
 ${filaDeMarcas(T)}
@@ -329,7 +334,7 @@ ${secPlanos(T)}
 
 ${secFaq(T, T.faq.titulo, T.faq.itens)}
 
-${secFinal(T)}`;
+${secFinal(T, { comBoneco: true })}`;
   return pagina(T, { chave: "inicio", seo: T.seo.inicio, corpo, ld, ativo: "" });
 }
 
@@ -381,13 +386,13 @@ export function paginaSolucoes(T) {
   const ld = [jsonLd({ "@context": "https://schema.org", "@type": "CollectionPage", name: S.titulo, url: absoluto(url), description: T.seo.solucoes[1], inLanguage: T.lang, mainEntity: { "@type": "ItemList", itemListElement: DEMOS.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: S.nichos[d.id].titulo, url: absoluto(linkNicho(T, d)) })) } }), migalhas(T, [[T.menu.solucoes, url]])];
   const um = (d) => {
     const n = S.nichos[d.id];
-    return `<section class="sol" id="${d.id}"><div class="sol-txt"><h2>${esc(n.titulo)}</h2><p>${esc(n.texto)}</p><ul class="lista-c">${n.pontos.map((t) => `<li>${ic("certo")}<span>${esc(t)}</span></li>`).join("")}</ul><div class="sol-bts">${btVico(T, S.falar, { nicho: d.id })}${T.cod === "pt" && d.slug ? `<a class="seta" href="/${d.slug}">${esc(S.ver)}${ic("seta")}</a>` : ""}</div></div>
+    return `<section class="sol" id="${d.id}"><div class="sol-txt"><h2>${esc(n.titulo)}</h2><p>${esc(n.texto)}</p><ul class="lista-c">${n.pontos.map((t) => `<li>${ic("certo")}<span>${esc(t)}</span></li>`).join("")}</ul><div class="sol-bts">${btConversa(T, S.falar, { nicho: d.id })}${T.cod === "pt" && d.slug ? `<a class="seta" href="/${d.slug}">${esc(S.ver)}${ic("seta")}</a>` : ""}</div></div>
 ${filme(d.id, T, { nome: n.titulo + ": " + n.frase })}</section>`;
   };
   const corpo = `<div class="pag"><div class="cx"><div class="pag-cab"><h1 class="h1">${esc(S.titulo)}</h1><p class="sub">${esc(S.texto)}</p></div>
 ${DEMOS.map(um).join("\n")}
 <p class="tela-nota">${esc(T.videos.texto)}</p>
-<aside class="outro-nicho"><h2>${esc(S.outro[0])}</h2><p>${esc(S.outro[1])}</p>${btVico(T, S.falar, { classe: "bt bt-s" })}</aside></div></div>
+<aside class="outro-nicho"><h2>${esc(S.outro[0])}</h2><p>${esc(S.outro[1])}</p>${btConversa(T, S.falar, { classe: "bt bt-s" })}</aside></div></div>
 ${secFinal(T)}`;
   return pagina(T, { chave: "solucoes", seo: T.seo.solucoes, corpo, ld, ativo: "solucoes" });
 }
@@ -417,7 +422,7 @@ ${secFinal(T)}`;
 export function arquivoChat(T) {
   const A = T.automacoes;
   return JSON.stringify({
-    lang: T.lang, cod: T.cod, automacoes: rota(T, "automacoes"), link: waDe(T), ...T.chat,
+    lang: T.lang, cod: T.cod, automacoes: rota(T, "automacoes"), link: waDe(T), insta_logo: MARCAS.instagram.img, bonecos: Object.fromEntries(POSES.map((k) => [k, pose(k)])), ...T.chat,
     nomes: Object.fromEntries(IDS.map((id) => [id, A.falada.replace("{nome}", A.lista[id].nome.toLowerCase())])),
     planos: Object.fromEntries(T.planos.lista.map((p) => [p.id, p.nome])),
   });

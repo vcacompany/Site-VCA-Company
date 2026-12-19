@@ -8,16 +8,30 @@ Esta pasta `_blog` fica no GitHub, mas não vai para o servidor.
 
 | O que | Onde |
 | --- | --- |
-| Textos do início, automações, soluções, planos, sobre nós, rodapé e conversa com o Vico | `textos/pt.mjs`, `textos/en.mjs` e `textos/es.mjs` (os três têm os mesmos campos; se faltar um, o gerador para) |
+| Textos do início, automações, soluções, planos, sobre nós, rodapé e conversa com o assistente | `textos/pt.mjs`, `textos/en.mjs` e `textos/es.mjs` (os três têm os mesmos campos; se faltar um, o gerador para) |
 | Desenho dessas páginas | `modelo.mjs` e `../vca.css` |
 | Depoimentos | `depoimentos.mjs` |
 | Páginas de nicho, revenda, termos e privacidade | `nichos.mjs`, `revenda.mjs`, `legais.mjs` (estilo em `../conteudo.css`) |
 | Comportamento (menus, vídeos, tema) | `../vca.js` |
-| A conversa com o Vico | `../agente.js` e `../agente.css`; perguntas e respostas em `chat` dentro de `textos/*.mjs` |
+| A conversa com o assistente | `../agente.js` e `../agente.css`; perguntas e respostas em `chat` dentro de `textos/*.mjs` |
 | Textos que o João edita no painel | `CAMPOS` em `inicio.mjs`. `node _blog/gerar.mjs --campos` mostra a lista para o `SITE_CAMPOS` do painel |
 
 O site tem português, inglês (`/en`) e espanhol (`/es`). Blog, páginas de nicho, revenda, termos e privacidade são só em português.
 Nenhum preço entra no site: o valor sai depois do diagnóstico.
+
+## O boneco do assistente
+
+Quem conversa no site é "o assistente da VCA", sem outro nome, e a chamada é "Fale com a VCA". As seis poses ficam em `../imagens/mascote/`:
+`ola`, `feliz`, `piscando`, `pensando`, `falando` e `apontando`, em `.webp` com fundo transparente, 800x1000.
+
+1. Troque o arquivo e rode `node _blog/gravador/ferramentas/mascote.cjs`. Ele faz as versões pequenas (`-p`, 240x300) e avisa se o tamanho,
+   a transparência ou o lugar da cabeça estiverem errados. O encaixe certo está no começo desse arquivo.
+2. Rode `node _blog/gerar.mjs`. Se ainda houver silhueta provisória, ele avisa: não publique assim.
+
+## Os vídeos em 4K
+
+Em `../midia/`, ponha `NOME-4k.webm` (AV1) e `NOME-4k.mp4` (H.264) ao lado dos de hoje, também nos `-alto`, e rode `node _blog/gerar.mjs`.
+O gerador só usa o par completo e mostra quais filmes já estão em 4K. A escolha de cada aparelho está em `../vca.js` (função `fontes`).
 
 ## Trocar um depoimento de exemplo por um vídeo de verdade
 
@@ -141,5 +155,5 @@ texto. O espaço entre letras aperta pouco e só no que é grande; texto corrido
 
 Largura da linha: até 36em no apoio e 720px nos artigos. Para mudar o aperto das letras no site todo, mexa só nas variáveis `--ap-*` no
 começo do `vca.css`.
- No site se fala em automações, não em agentes; o Vico é só o nome de quem conversa e marca a reunião.
+ No site se fala em automações, não em agentes; o assistente da VCA é quem conversa e marca a reunião.
 Os endereços antigos (`/agentes` e as páginas de cada um) são redirecionados em `servidor.conf`.

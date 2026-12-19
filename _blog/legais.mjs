@@ -96,7 +96,7 @@ export const PRIVACIDADE = {
       "A VCA Company desenvolve sistemas, CRM com inteligência artificial e automações para empresas de todo o Brasil. Para os dados de quem visita o site e fala com a gente, a VCA é a controladora. Para os dados que os nossos clientes colocam nos sistemas, a VCA é operadora e segue as instruções de cada cliente.",
     ], []],
     ["2. Dados que coletamos", [], [
-      "Conversa com o Vico, o assistente do site: nome, empresa, ramo, quantidade de clientes, o que mais atrapalha hoje, WhatsApp e e-mail. Ele responde por regras prontas, sem inteligência artificial de terceiros, e os dados só são enviados para a VCA quando você confirma a reunião.",
+      "Conversa com o assistente do site: nome, empresa ou @ do Instagram dela, segmento, quantidade de clientes, o que mais atrapalha hoje, WhatsApp e e-mail. Ele responde por regras prontas, sem inteligência artificial de terceiros, e os dados só são enviados para a VCA quando você confirma a reunião.",
       "Conversas: o que você escreve para a VCA no WhatsApp ou por e-mail.",
       "Navegação no site: páginas vistas, de onde a visita veio e tipo de aparelho, por uma medição própria, sem cookies de publicidade.",
       "Clientes e revendedores: dados de cadastro, contrato e cobrança.",
