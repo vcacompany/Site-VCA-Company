@@ -1,9 +1,7 @@
-/* Início novo (18/12/2026): a tela do sistema que navega sozinha, a conversa da IA no WhatsApp,
-   o vídeo da página Sobre nós e os textos editáveis pelo painel da VCA (Site > Editar o site). */
+/* Início novo (18/12/2026): a demonstração do sistema por nicho (início e páginas de nicho), o vídeo da página Sobre nós e os textos editáveis pelo painel da VCA (Site > Editar o site). */
 (function () {
   'use strict';
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var espera = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
   /* ---------- textos editáveis pelo painel ----------
      O HTML já traz o texto padrão. O que foi mudado no painel chega por aqui e troca o texto de quem tem data-ed. */
@@ -42,110 +40,50 @@
     }).catch(function () {});
   }
 
-  /* ---------- a tela do sistema ---------- */
-  var pt = document.getElementById('produtoTour');
-  if (pt) {
-    var palco = pt.querySelector('.pt-palco'), cursor = pt.querySelector('.pt-cursor');
-    var itens = [].slice.call(pt.querySelectorAll('.pt-item')), pgs = [].slice.call(pt.querySelectorAll('.pt-pg'));
-    var visivel = false, vez = 0;
-    /* a tela é desenhada em tamanho fixo (1120 de largura; 460 no celular e no tablet) e encolhe para caber.
-       A medida é a do contêiner, e não a da própria tela, que muda de largura quando troca de desenho. */
-    var caixa = pt.parentElement;
-    var medir = function () {
-      var cs = getComputedStyle(caixa);
-      var livre = caixa.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (!(livre > 0)) return;
-      var cel = livre < 760, base = cel ? 460 : 1120;
-      pt.classList.toggle('pt-cel', cel);
-      pt.style.setProperty('--s', Math.min(1, livre / base).toFixed(4));
+  /* ---------- a demonstração: o painel gravado, um vídeo por nicho ----------
+     Toca só o nicho aberto, só com a janela à vista e a aba do navegador na frente. Quem pediu menos movimento no
+     aparelho (ou está economizando dados) vê o cartaz parado e toca se quiser. */
+  [].forEach.call(document.querySelectorAll('.demo'), function (demo) {
+    var videos = [].slice.call(demo.querySelectorAll('video')), abas = [].slice.call(demo.querySelectorAll('[role="tab"]'));
+    var botao = demo.querySelector('.demo-pausa'), janela = demo.querySelector('.demo-janela'), frase = demo.querySelector('.demo-frase');
+    var naTela = false, parado = calmo || !!(navigator.connection && navigator.connection.saveData);
+    var atual = function () { return demo.querySelector('video.on'); };
+    var conferir = function () {
+      var v = atual(), pode = naTela && !document.hidden && !parado;
+      videos.forEach(function (x) { if (x !== v || !pode) x.pause(); });
+      if (pode && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      botao.classList.toggle('parado', parado);
+      botao.setAttribute('aria-label', parado ? 'Tocar o vídeo' : 'Pausar o vídeo');
     };
-    medir();
-    if (window.ResizeObserver) new ResizeObserver(medir).observe(caixa); else window.addEventListener('resize', medir);
-
-    var abrir = function (nome) {
-      itens.forEach(function (i) { i.classList.toggle('on', i.getAttribute('data-pg') === nome); });
-      pgs.forEach(function (p) {
-        var on = p.getAttribute('data-pg') === nome;
-        if (on && !p.classList.contains('on')) { p.querySelectorAll('.pt-bal').forEach(function (b) { b.classList.remove('v'); }); }
-        p.classList.toggle('on', on);
+    var abrir = function (aba, foco) {
+      var id = aba.getAttribute('data-nicho');
+      abas.forEach(function (a) { var on = a === aba; a.setAttribute('aria-selected', on ? 'true' : 'false'); a.tabIndex = on ? 0 : -1; });
+      videos.forEach(function (v) {
+        var on = v.getAttribute('data-nicho') === id;
+        if (on && v.hasAttribute('data-poster')) { v.poster = v.getAttribute('data-poster'); v.removeAttribute('data-poster'); }
+        if (on && !v.classList.contains('on') && v.readyState > 0) v.currentTime = 0;
+        v.classList.toggle('on', on);
       });
+      janela.setAttribute('aria-labelledby', aba.id);
+      if (frase) { frase.querySelector('span').textContent = aba.getAttribute('data-frase'); frase.querySelector('a').setAttribute('href', aba.getAttribute('data-link')); }
+      var fila = aba.parentNode;   // no celular a fileira rola de lado: a aba escolhida vai para o meio (sem mexer na página)
+      fila.scrollTo({ left: aba.offsetLeft - (fila.clientWidth - aba.offsetWidth) / 2, behavior: calmo ? 'auto' : 'smooth' });
+      if (foco) aba.focus({ preventScroll: true });
+      conferir();
     };
-    var ate = function (item) {   // leva o cursor até o item do menu e clica
-      if (!cursor || !item || pt.classList.contains('pt-cel')) return Promise.resolve();
-      cursor.style.transform = 'translate(' + (item.offsetLeft + 96) + 'px,' + (item.offsetTop + 20) + 'px)';
-      return espera(950).then(function () { cursor.classList.remove('clique'); void cursor.offsetWidth; cursor.classList.add('clique'); return espera(180); });
-    };
-    var conversa = function (pg, minha) {   // as mensagens da página WhatsApp aparecem uma a uma
-      var bs = [].slice.call(pg.querySelectorAll('.pt-bal'));
-      return bs.reduce(function (p, b, k) { return p.then(function () { return minha !== vez ? null : espera(k ? 1050 : 500).then(function () { b.classList.add('v'); }); }); }, Promise.resolve());
-    };
-    var ORDEM = [['inicio', 4600], ['crm', 6200], ['agenda', 4400], ['whats', 2600], ['fin', 4400]];
-    var rodar = function () {
-      // continua da página seguinte à que está aberta (ao voltar para a aba, não recomeça do zero)
-      var aberta = pgs.filter(function (x) { return x.classList.contains('on'); })[0];
-      var onde = ORDEM.map(function (o) { return o[0]; }).indexOf(aberta ? aberta.getAttribute('data-pg') : 'inicio');
-      var minha = ++vez, k = onde + 1;
-      var passo = function () {
-        if (minha !== vez || !visivel) return;
-        var p = ORDEM[k % ORDEM.length], item = itens.filter(function (i) { return i.getAttribute('data-pg') === p[0]; })[0];
-        ate(item).then(function () {
-          if (minha !== vez) return;
-          abrir(p[0]);
-          var pg = pgs.filter(function (x) { return x.getAttribute('data-pg') === p[0]; })[0];
-          return (p[0] === 'whats' ? conversa(pg, minha) : Promise.resolve()).then(function () { return espera(p[1]); });
-        }).then(function () { k++; passo(); });
-      };
-      espera(2600).then(passo);
-    };
-
-    /* o assistente: pergunta e a resposta sendo escrita */
-    var per = pt.querySelector('.pt-ia-p'), res = pt.querySelector('.pt-ia-r');
-    var FALAS = [
-      ['Quanto entrou este mês?', 'Entraram R$ 48.720 neste mês, 18% a mais que no mês passado. O melhor dia foi sexta.'],
-      ['Quem está esperando resposta?', 'Três contatos esperam retorno. O Bruno pediu orçamento há 20 minutos. Quer que eu responda?'],
-      ['Como está a agenda de amanhã?', 'Amanhã são 11 horários marcados e 2 livres, às 10h e às 15h30.']
-    ];
-    var falar = function () {
-      if (!per || !res) return;
-      var minha = vez, n = 0;
-      var uma = function () {
-        if (minha !== vez || !visivel) return;
-        var f = FALAS[n % FALAS.length]; n++;
-        per.textContent = ''; res.textContent = ''; res.classList.remove('dig');
-        espera(700).then(function () {
-          per.textContent = f[0];
-          return espera(900);
-        }).then(function () {
-          res.classList.add('dig');
-          var i = 0;
-          return new Promise(function (ok) {
-            var t = setInterval(function () {
-              if (minha !== vez) { clearInterval(t); return ok(); }
-              i += 2; res.textContent = f[1].slice(0, i);
-              if (i >= f[1].length) { clearInterval(t); res.classList.remove('dig'); ok(); }
-            }, 34);
-          });
-        }).then(function () { return espera(3600); }).then(uma);
-      };
-      uma();
-    };
-
-    if (calmo) {
-      abrir('inicio');
-      if (per && res) { per.textContent = FALAS[0][0]; res.textContent = FALAS[0][1]; }
-    } else if (window.IntersectionObserver) {
-      // só roda com a tela à vista e a aba aberta; para quando some e volta quando reaparece
-      var naTela = false;
-      var conferir = function () {
-        var agora = naTela && !document.hidden;
-        if (agora === visivel) return;
-        visivel = agora;
-        if (visivel) { rodar(); falar(); } else vez++;
-      };
-      new IntersectionObserver(function (es) { naTela = es[es.length - 1].isIntersecting; conferir(); }, { threshold: 0.15 }).observe(pt);
-      document.addEventListener('visibilitychange', conferir);
-    } else { visivel = true; rodar(); falar(); }
-  }
+    abas.forEach(function (aba, i) {
+      aba.addEventListener('click', function () { abrir(aba); });
+      aba.addEventListener('keydown', function (e) {
+        var para = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 }[e.key];
+        if (para === undefined) return;
+        e.preventDefault(); abrir(abas[(para + abas.length) % abas.length], true);
+      });
+    });
+    botao.addEventListener('click', function () { parado = !parado; conferir(); });
+    document.addEventListener('visibilitychange', conferir);
+    if (window.IntersectionObserver) new IntersectionObserver(function (es) { naTela = es[es.length - 1].isIntersecting; conferir(); }, { threshold: 0.2 }).observe(janela);
+    else { naTela = true; conferir(); }
+  });
 
   /* ---------- vídeo da página Sobre nós ---------- */
   var sv = document.querySelector('.sobre-video');

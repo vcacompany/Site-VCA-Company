@@ -1,15 +1,17 @@
 /* Início novo, rodapé novo e página Sobre nós (18/12/2026).
    Pedido do João, com o site da Honorfy de referência: "um texto logo em cima falando o que eu faço, fale com o
-   especialista e uma tela mostrando por dentro do sistema, navegando por todas as páginas, mostrando a IA";
-   a IA no WhatsApp "com o logo da VCA"; "a integração com as plataformas que você já usa"; "um rodapé parecido";
+   especialista e uma tela mostrando por dentro do sistema, navegando por todas as páginas, mostrando a IA"
+   (no mesmo dia ele trocou a maquete pela gravação do painel de verdade, uma por nicho); "a integração com as plataformas que você já usa"; "um rodapé parecido";
    "a parte de quem somos também"; e "eu quero que esse site seja editável dentro do meu sistema".
 
    Tudo que tem data-ed pode ser trocado no painel da VCA (Site > Editar o site). O texto daqui é o padrão: é o que
    aparece enquanto nada foi mudado lá, e o que o Google lê. A lista CAMPOS é a mesma que o painel mostra
    (SITE_CAMPOS no app.jsx do painel): mudou aqui, rode `node _blog/gerar.mjs --campos` e cole lá. */
 
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+
 export const WA = "https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema.";
-const MARCA = "/favicon-96.png";   // o VCA dourado no fundo branco: vai dentro do círculo branco
 
 export const CAMPOS = [
   { g: "Início", k: "hero.selo", r: "Selo acima do título", p: "Sistemas sob medida com inteligência artificial" },
@@ -19,7 +21,7 @@ export const CAMPOS = [
   { g: "Início", k: "hero.botao", r: "Botão principal", p: "Falar com o especialista" },
   { g: "Início", k: "hero.botao_link", r: "Link do botão principal", t: "link", p: WA },
   { g: "Início", k: "hero.botao2", r: "Segundo botão", p: "Agendar diagnóstico gratuito" },
-  { g: "Início", k: "hero.nota", r: "Legenda da tela do sistema", p: "Demonstração do sistema da VCA com dados de exemplo." },
+  { g: "Início", k: "hero.nota", r: "Legenda do vídeo do sistema", p: "Gravação do sistema da VCA, com empresas e dados de exemplo." },
 
   { g: "Integrações", k: "integra.selo", r: "Selo", p: "Integrações" },
   { g: "Integrações", k: "integra.titulo", r: "Título", p: "Conectado às plataformas que você já usa" },
@@ -46,15 +48,6 @@ const tx = (k) => { if (!(k in P)) throw new Error("campo sem padrão: " + k); r
 /* <tag data-ed="chave">texto padrão</tag> */
 const ed = (tag, k, atr = "") => `<${tag}${atr ? " " + atr : ""} data-ed="${k}">${tx(k)}</${tag}>`;
 
-const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const IC = {
-  inicio: svg('<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>'),
-  crm: svg('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'),
-  agenda: svg('<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>'),
-  whats: svg('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
-  fin: svg('<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>'),
-  globo: svg('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'),
-};
 const TRACO = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 const REDE = {
   insta: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" ${TRACO} aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>`,
@@ -62,88 +55,50 @@ const REDE = {
   email: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" ${TRACO} aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>`,
 };
 
-/* ---------- a tela do sistema (dados de exemplo) ---------- */
-function telaDoSistema() {
-  const item = (pg, nome, extra = "") => `<span class="pt-item${pg === "inicio" ? " on" : ""}" data-pg="${pg}">${IC[pg]}${nome}${extra}</span>`;
-  const kpi = (r, v, e) => `<div class="pt-kpi"><small>${r}</small><b>${v}</b><em>${e}</em></div>`;
-  const lead = (n, s, v, cls = "", ok = false) => `<div class="pt-lead${cls}">${n}<small>${s}</small><em${ok ? ' class="ok"' : ""}>${v}</em></div>`;
-  const col = (t, n, ...ls) => `<div class="pt-col"><b>${t}<span>${n}</span></b>${ls.join("")}</div>`;
-  const ev = (t, s, cls = "") => `<span class="pt-ev${cls}">${t}<small>${s}</small></span>`;
-  // agenda: 6 horários x 5 dias; quinta e sexta somem no celular (classe x)
-  const HORAS = ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00"];
-  const EVS = {
-    "0-0": ev("Marina Costa", "Atendimento"), "2-0": ev("Paulo Reis", "Retorno", " az"),
-    "1-1": ev("Carla Dias", "Visita, 2 horas", " d2"),
-    "0-2": ev("Bruno Lima", "Reunião", " vd"), "3-2": ev("Rafaela Nunes", "Marcado pela IA", " vd novo"),
-    "1-3": ev("Lívia Souza", "Retorno"), "0-4": ev("Diego Alves", "Atendimento", " az"), "2-4": ev("Ana Prado", "Reunião"),
-  };
-  const agenda = `<span></span>` + ["Seg", "Ter", "Qua", "Qui", "Sex"].map((d, i) => `<span${i > 2 ? ' class="x"' : ""}>${d}</span>`).join("") +
-    HORAS.map((h, l) => `<span class="h">${h}</span>` + [0, 1, 2, 3, 4].map((c) => `<i${c > 2 ? ' class="x"' : ""}>${EVS[l + "-" + c] || ""}</i>`).join("")).join("");
-  const conv = (cls, ini, n, m, on = false) => `<div${on ? ' class="on"' : ""}><span class="pt-ava${cls}">${ini}</span><span>${n}<small>${m}</small></span></div>`;
-  const barras = [[46, 30], [58, 34], [52, 40], [70, 38], [82, 44], [96, 48]].map(([a, b]) => `<span><i style="--h:${a}%"></i><i style="--h:${b}%"></i></span>`).join("");
-  const cob = (n, s, e, ab = false) => `<div><span>${n}<small>${s}</small></span><em${ab ? ' class="ab"' : ""}>${e}</em></div>`;
+/* ---------- a demonstração: o painel de verdade, gravado, um vídeo por nicho ----------
+   Os arquivos ficam em /midia (<id>.mp4, <id>.webm e o cartaz <id>.webp, 1280x800, sem som) e são do sistema real com
+   empresas e dados inventados. Nicho sem gravação não entra na fileira: basta o arquivo existir para ele aparecer. */
+const MIDIA = new URL("../midia/", import.meta.url);
+const linhaFina = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+export const DEMOS = [
+  { id: "clinicas", aba: "Clínicas", slug: "sistema-para-clinicas", frase: "Visão geral, CRM, agenda, a IA respondendo um paciente e o assistente.",
+    ic: '<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>' },
+  { id: "restaurantes", aba: "Restaurantes", slug: "sistema-para-restaurantes", frase: "O QR Code da mesa, o pedido na cozinha, as mesas e o caixa.",
+    ic: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
+  { id: "advocacia", aba: "Advocacia", slug: "sistema-para-advocacia", frase: "Processos, próximos prazos, agenda e a triagem pelo WhatsApp.",
+    ic: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>' },
+  { id: "contabilidade", aba: "Contabilidade", slug: "sistema-para-contabilidade", frase: "Impostos, certidões, documentos e os clientes do escritório.",
+    ic: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01"/><path d="M12 11h.01"/><path d="M16 11h.01"/><path d="M8 15h.01"/><path d="M12 15h.01"/><path d="M16 15v3"/><path d="M8 18h4"/>' },
+  { id: "estetica", aba: "Estética", slug: "sistema-para-clinicas-de-estetica", frase: "Agenda por profissional, CRM e a IA marcando o horário.",
+    ic: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>' },
+  { id: "eventos", aba: "Eventos", slug: "sistema-para-casa-de-eventos", frase: "Orçamentos no CRM, visitas marcadas pela IA e o financeiro.",
+    ic: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>' },
+  { id: "lojas", aba: "Lojas", slug: "", frase: "Venda no balcão, estoque por tamanho e cor e o caixa do dia.",
+    ic: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+];
+const arqDemo = (id, ext) => new URL(id + "." + ext, MIDIA);
+const temDemo = (id) => fs.existsSync(arqDemo(id, "mp4")) && fs.existsSync(arqDemo(id, "webp"));
+/* o endereço leva um código do conteúdo: gravou de novo, o navegador busca o arquivo novo */
+const endDemo = (id, ext) => `/midia/${id}.${ext}?v=${createHash("md5").update(fs.readFileSync(arqDemo(id, ext))).digest("hex").slice(0, 8)}`;
+const PAUSA = linhaFina('<path class="i-pausa" d="M9 5v14M15 5v14"/><path class="i-toca" d="M8 5v14l11-7z"/>');
 
-  return `<div class="pt" id="produtoTour" role="img" aria-label="Demonstração do sistema da VCA: visão geral, CRM, agenda, WhatsApp com IA e financeiro">
-    <div class="pt-palco" aria-hidden="true">
-        <div class="pt-janela">
-            <div class="pt-menu">
-                <div class="pt-marca"><i><img src="${MARCA}" alt="" width="22" height="22"></i><b>VCA Company</b></div>
-                ${item("inicio", "Visão geral")}
-                ${item("crm", "CRM")}
-                ${item("agenda", "Agenda")}
-                ${item("whats", "WhatsApp", "<em>3</em>")}
-                ${item("fin", "Financeiro")}
-                <div class="pt-menu-pe"><span class="pt-ava">SE</span><span>Sua empresa<small>Painel do dono</small></span></div>
-            </div>
-            <div class="pt-tela">
-                <div class="pt-pg on" data-pg="inicio">
-                    <div class="pt-cab"><div><b>Visão geral</b><small>Tudo o que acontece na empresa, em um lugar</small></div><span class="pt-chip ia">IA atendendo agora</span></div>
-                    <div class="pt-kpis">${kpi("Faturamento do mês", "R$ 48.720", "+18%")}${kpi("Novos contatos", "128", "+24%")}${kpi("Agendamentos", "64", "+12%")}${kpi("Respondidos pela IA", "92%", "24 horas por dia")}</div>
-                    <div class="pt-duo">
-                        <div class="pt-card"><span class="pt-ct">Funil de vendas</span><div class="pt-funil"><i style="--w:100%">Contatos<span>128</span></i><i style="--w:78%">Em conversa<span>74</span></i><i style="--w:57%">Propostas<span>41</span></i><i style="--w:40%">Fechados<span>23</span></i></div></div>
-                        <div class="pt-card"><span class="pt-ct">Faturamento por semana</span><svg class="pt-graf" viewBox="0 0 480 340" preserveAspectRatio="none"><defs><linearGradient id="ptGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2952F" stop-opacity=".28"/><stop offset="1" stop-color="#C2952F" stop-opacity="0"/></linearGradient></defs><path class="a" d="M0,280 C50,262 80,230 130,236 S200,170 250,180 S330,96 380,110 S440,40 480,30 L480,340 L0,340 Z"/><path class="l" d="M0,280 C50,262 80,230 130,236 S200,170 250,180 S330,96 380,110 S440,40 480,30"/></svg></div>
-                    </div>
-                </div>
-                <div class="pt-pg" data-pg="crm">
-                    <div class="pt-cab"><div><b>CRM</b><small>Cada contato na etapa certa do funil</small></div><span class="pt-chip">7 negócios em aberto</span></div>
-                    <div class="pt-kanban">
-                        ${col("Novo contato", 2, lead("Marina Costa", "Veio pelo Instagram", "IA respondeu"), lead("Paulo Reis", "Veio pelo site", "IA respondeu"))}
-                        ${col("Em conversa", 2, lead("Bruno Lima", "Pediu orçamento", "R$ 2.900"), lead("Lívia Souza", "Tirando dúvidas", "R$ 1.200"))}
-                        ${col("Proposta", 2, lead("Diego Alves", "Proposta enviada", "R$ 2.400"), lead("Rafaela Nunes", "Proposta enviada", "R$ 1.850", " vai"))}
-                        ${col("Fechado", 1, lead("Ana Prado", "Pagamento confirmado", "R$ 3.200", "", true))}
-                    </div>
-                </div>
-                <div class="pt-pg" data-pg="agenda">
-                    <div class="pt-cab"><div><b>Agenda</b><small>Horários marcados pela equipe e pela IA</small></div><span class="pt-chip">Esta semana</span></div>
-                    <div class="pt-agenda">${agenda}</div>
-                </div>
-                <div class="pt-pg" data-pg="whats">
-                    <div class="pt-cab"><div><b>WhatsApp</b><small>A IA responde e a equipe acompanha</small></div><span class="pt-chip ia">IA respondendo</span></div>
-                    <div class="pt-whats">
-                        <div class="pt-card pt-conv">${conv("", "RN", "Rafaela Nunes", "Às 14h", true)}${conv(" b", "PR", "Paulo Reis", "Obrigado!")}${conv(" c", "CD", "Carla Dias", "Qual o valor?")}${conv(" d", "BL", "Bruno Lima", "Pode ser amanhã?")}</div>
-                        <div class="pt-card pt-chat"><div class="pt-bal">Oi! Vocês têm horário para quarta?</div><div class="pt-bal eu">Oi, Rafaela! Temos às 14h ou às 16h. Qual prefere?</div><div class="pt-bal">Às 14h</div><div class="pt-bal eu">Pronto, marquei quarta às 14h.</div></div>
-                        <div class="pt-card pt-contato"><b><span class="pt-ava">RN</span>Rafaela Nunes</b><span>Atendimento<em class="ia">IA</em></span><span>Etapa do funil<em>Agendado</em></span><span>Origem<em>Instagram</em></span></div>
-                    </div>
-                </div>
-                <div class="pt-pg" data-pg="fin">
-                    <div class="pt-cab"><div><b>Financeiro</b><small>O que entrou, o que falta e o que venceu</small></div><span class="pt-chip">Dezembro</span></div>
-                    <div class="pt-kpis">${kpi("Recebido no mês", "R$ 48.720", "+18%")}${kpi("A receber", "R$ 12.300", "14 cobranças")}${kpi("Cobranças enviadas", "86", "automáticas")}${kpi("Pagas em dia", "94%", "+6%")}</div>
-                    <div class="pt-fin">
-                        <div class="pt-card"><span class="pt-ct">Entradas e saídas</span><div class="pt-barras">${barras}</div></div>
-                        <div class="pt-card"><span class="pt-ct">Cobranças</span><div class="pt-cobs">${cob("Rafaela Nunes", "Pix, hoje", "Pago")}${cob("Diego Alves", "Boleto, vence amanhã", "Aguardando", true)}</div></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <span class="pt-num">1</span>
-        <span class="pt-cursor"></span>
-        <div class="pt-ia">
-            <span class="pt-num">2</span>
-            <div class="pt-ia-topo"><i><img src="${MARCA}" alt="" width="22" height="22"></i><div>Assistente da VCA<small>Responde com os dados do sistema</small></div><em>IA</em></div>
-            <div class="pt-ia-corpo"><div class="pt-ia-p"></div><div class="pt-ia-r"></div></div>
-            <div class="pt-ia-campo">Pergunte sobre o seu negócio</div>
-        </div>
+/* a moldura com o vídeo. Com mais de um nicho, a fileira de cima troca o vídeo; só o nicho aberto é baixado. */
+export function demonstracao(ids) {
+  const lista = DEMOS.filter((d) => ids.includes(d.id) && temDemo(d.id));
+  if (!lista.length) return "";
+  const varios = lista.length > 1;
+  const video = (d, i) => `<video class="${i ? "" : "on"}" data-nicho="${d.id}" width="1280" height="800" muted loop playsinline preload="none" ${i ? "data-poster" : "poster"}="${endDemo(d.id, "webp")}" aria-label="Gravação do sistema da VCA para ${esc(d.aba.toLowerCase())}: ${esc(d.frase)}">${fs.existsSync(arqDemo(d.id, "webm")) ? `<source src="${endDemo(d.id, "webm")}" type="video/webm">` : ""}<source src="${endDemo(d.id, "mp4")}" type="video/mp4"></video>`;
+  return `<div class="demo"${varios ? "" : " data-um"}>
+    ${varios ? `<div class="demo-abas" role="tablist" aria-label="Veja o sistema no seu nicho">
+        ${lista.map((d, i) => `<button type="button" role="tab" id="demo-aba-${d.id}" aria-controls="demo-janela" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""} data-nicho="${d.id}" data-frase="${esc(d.frase)}" data-link="${d.slug ? "/" + d.slug : "/solucoes"}">${linhaFina(d.ic)}${esc(d.aba)}</button>`).join("\n        ")}
     </div>
+    ` : ""}<div class="demo-janela" id="demo-janela"${varios ? ` role="tabpanel" aria-labelledby="demo-aba-${lista[0].id}"` : ""}>
+        <div class="demo-barra"><i></i><i></i><i></i><button type="button" class="demo-pausa" aria-label="Pausar o vídeo">${PAUSA}</button></div>
+        <div class="demo-tela">
+            ${lista.map(video).join("\n            ")}
+        </div>
+    </div>${varios ? `
+    <p class="demo-frase"><span>${esc(lista[0].frase)}</span> <a href="${lista[0].slug ? "/" + lista[0].slug : "/solucoes"}">Conhecer o sistema desse nicho</a></p>` : ""}
 </div>`;
 }
 
@@ -166,8 +121,7 @@ export function blocoTopo() {
                 ${ed("a", "hero.botao2", 'href="#agendar" class="hero-secondary-cta" data-cta="diagnostico"')}
             </div>
         </div>
-        ${telaDoSistema().split("\n").join("\n        ")}
-        ${ed("p", "hero.nota", 'class="pt-nota"')}
+        ${[demonstracao(DEMOS.map((d) => d.id)), ed("p", "hero.nota", 'class="demo-nota"')].filter(Boolean).join("\n").split("\n").join("\n        ")}
     </div>
 </section>`;
 }
@@ -194,6 +148,23 @@ export const MARCAS = {
   ifood: { nome: "iFood", img: SI + "ifood.svg", cor: "#EA1D2C" },
   site: { nome: "Seu site", ic: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>' },
 };
+/* integrações que não são de uma marca só (ou sem logo público): ícone de linha fina no dourado */
+const LINHAS = {
+  noventaenove: { nome: "99Food", ic: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
+  maquininha: { nome: "Maquininha de cartão", ic: '<rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/>' },
+  nota: { nome: "Nota fiscal", ic: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 8h8"/><path d="M8 12h8"/><path d="M8 16h5"/>' },
+  impressora: { nome: "Impressora térmica", ic: '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect width="12" height="8" x="6" y="14" rx="1"/>' },
+  avaliacao: { nome: "Avaliações no Google", ic: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2L5.800 21 7 14.200 2 9.300l6.900-1Z"/>' },
+  diario: { nome: "Diário de justiça", ic: '<path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><circle cx="6" cy="15" r="3"/><path d="m9 18 1.500 1.500"/>' },
+  contabil: { nome: "Sistema contábil", ic: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01"/><path d="M12 11h.01"/><path d="M16 11h.01"/><path d="M8 15h.01"/><path d="M12 15h.01"/><path d="M16 15v3"/><path d="M8 18h4"/>' },
+};
+/* a seção "Integrações que podemos fazer no seu projeto" das páginas de nicho. itens: [marca, texto, nome (opcional)] */
+export const integraNicho = (itens) => itens.map(([k, texto, nome]) => {
+  const m = MARCAS[k] || LINHAS[k];
+  if (!m) throw new Error("integração sem desenho: " + k);
+  return `<li>${logoMarca(m)}<div><h3>${esc(nome || m.nome)}</h3><p>${esc(texto)}</p></div></li>`;
+}).join("\n                ");
+
 /* o desenho de uma marca: sem caixa nem fundo ao redor */
 export function logoMarca(m, nome = m.nome) {
   if (!m.img) return `<span class="marca linha"><svg viewBox="0 0 24 24" aria-hidden="true">${m.ic}</svg></span>`;

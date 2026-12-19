@@ -2,6 +2,9 @@
    O gerador (_blog/gerar.mjs) monta cada página com este conteúdo e liga a ela os artigos da mesma categoria do blog.
    - id/sel: o nicho já vem escolhido no formulário do diagnóstico (/?nicho=<id>#agendar)
    - imagens: telas reais do sistema com dados de exemplo (nunca marca ou dado de cliente)
+   - demo: a gravação do topo (DEMOS em inicio.mjs, arquivos em /midia). Sem o arquivo, fica a imagem do hero
+   - integra: integrações que a VCA pode fazer no projeto (marca em inicio.mjs, texto, nome se for outro). São possíveis,
+     não prometa como pronto o que ainda depende de avaliar
    - passos: os mesmos do "Escolha o seu negócio" da página inicial (nichos.js) */
 export const NICHOS = [
   {
@@ -31,7 +34,15 @@ export const NICHOS = [
       ["Financeiro e relatórios da clínica", "Recebimentos por Pix, cartão ou boleto com baixa automática, despesas, resultado do mês e os canais que trazem os pacientes que mais fecham.",
         "/imagens/nichos/clinica-financeiro.webp", "Financeiro da clínica com saldo, entradas, saídas e resultado do mês"],
     ],
-    conexoes: ["WhatsApp oficial (Meta)", "Google Agenda", "Pix, boleto e cartão", "Instagram e Meta Ads", "Google Drive"],
+    demo: "clinicas",
+    integra: [
+      ["whatsapp", "O número que a clínica já usa, com confirmação, lembrete e resposta da IA."],
+      ["agenda", "As consultas de cada profissional na agenda do Google."],
+      ["instagram", "Mensagens e contatos do perfil entrando no CRM com a origem marcada."],
+      ["meta", "Quanto cada anúncio trouxe de pacientes."],
+      ["pix", "Cobrança por Pix, cartão ou boleto com baixa no financeiro.", "Pix, cartão e boleto"],
+      ["drive", "Arquivos e documentos guardados na pasta certa."],
+    ],
     faq: [
       ["O sistema serve para consultório com um profissional só?", "Sim. Em consultórios pequenos, normalmente uma pessoa cuida da recepção, da agenda e da cobrança. É ali que os lembretes e as respostas automáticas mais economizam tempo."],
       ["Dá para usar o número de WhatsApp que a clínica já tem?", "Sim. O número atual é ligado ao sistema pela API oficial do WhatsApp Business, e os pacientes continuam falando com o mesmo contato de sempre."],
@@ -67,7 +78,15 @@ export const NICHOS = [
       ["Pacotes, sessões e cobrança", "Cada pacote mostra o que já foi feito e o que falta. A cobrança sai por Pix ou cartão, com baixa automática, e o financeiro fica sempre atualizado.",
         "/imagens/nichos/clinica-financeiro.webp", "Financeiro com entradas, saídas e resultado do mês"],
     ],
-    conexoes: ["Instagram e Meta Ads", "WhatsApp oficial (Meta)", "Google Agenda", "Pix e cartão", "Avaliações no Google"],
+    demo: "estetica",
+    integra: [
+      ["instagram", "Os pedidos do direct entrando no funil com o procedimento."],
+      ["whatsapp", "Lembrete antes do horário e resposta da IA para as dúvidas mais comuns."],
+      ["agenda", "Os horários de cada profissional também na agenda do Google."],
+      ["meta", "Qual campanha trouxe cada cliente."],
+      ["pix", "Cobrança do pacote ou da sessão com baixa no financeiro.", "Pix e cartão"],
+      ["avaliacao", "Pedido de avaliação enviado depois do atendimento."],
+    ],
     faq: [
       ["Dá para controlar pacotes de várias sessões?", "Sim. Cada pacote mostra as sessões usadas e as que faltam, e o sistema avisa quando está na hora da próxima."],
       ["O sistema manda lembrete antes do atendimento?", "Sim. A cliente recebe a confirmação no WhatsApp antes do horário, e quem não confirma aparece em destaque para a recepção."],
@@ -103,7 +122,15 @@ export const NICHOS = [
       ["Clientes a prazo e fiado sob controle", "Lojistas, empresas e clientes da casa com limite, dia do acerto e extrato. A cobrança sai pelo WhatsApp, e só o gerente libera venda a prazo.",
         "/imagens/nichos/restaurante-a-prazo.webp", "Contas a prazo em aberto com limite, data do acerto e botões de receber e cobrar"],
     ],
-    conexoes: ["Impressora térmica", "Pix e cartão", "WhatsApp (cobrança)", "Celular do garçom", "Planilhas"],
+    demo: "restaurantes",
+    integra: [
+      ["ifood", "Os pedidos do iFood entrando na mesma tela das mesas e da cozinha."],
+      ["noventaenove", "Avaliamos a conexão para os pedidos do 99Food chegarem junto com os outros."],
+      ["maquininha", "Pix e cartão registrados na conta da mesa e conferidos no caixa.", "Maquininha e Pix"],
+      ["nota", "Ligação com o emissor fiscal da casa e leitura da nota de compra para dar entrada no estoque."],
+      ["whatsapp", "Cobrança de clientes a prazo e avisos para a equipe."],
+      ["impressora", "Conta e pedidos saindo na impressora da casa, mesmo sem internet."],
+    ],
     faq: [
       ["O sistema funciona sem internet?", "Sim. Ele fica instalado no computador do caixa e guarda os lançamentos no aparelho enquanto a rede está fora. Quando a internet volta, tudo sobe sozinho, na ordem certa."],
       ["Preciso de computador para usar?", "Para o caixa e a impressão, sim: um computador com o sistema instalado é o mais estável. Os garçons podem usar o próprio celular."],
@@ -138,7 +165,15 @@ export const NICHOS = [
         "/blog/img/sistema-para-escritorio-de-contabilidade/certidoes.webp", "Controle de certidões dos clientes com as pendentes em vermelho"],
       ["Documentos direto do Google Drive", "O escritório continua salvando nas pastas de sempre. O sistema lê o Google Drive e organiza os arquivos no portal de cada empresa.", "", ""],
     ],
-    conexoes: ["Gmail", "Google Drive", "WhatsApp oficial (Meta)", "Planilhas Google"],
+    demo: "contabilidade",
+    integra: [
+      ["drive", "As pastas que o escritório já usa, organizadas no portal de cada empresa."],
+      ["gmail", "Guias e avisos de vencimento saindo do e-mail do escritório."],
+      ["whatsapp", "Aviso de guia disponível, vencimento chegando e certidão perto de vencer."],
+      ["planilhas", "Base de empresas importada e dados exportados quando precisar."],
+      ["agenda", "Obrigações e reuniões na agenda do Google."],
+      ["contabil", "O software fiscal e contábil continua sendo o seu. Avaliamos o que dá para trocar entre os dois."],
+    ],
     faq: [
       ["Preciso trocar o meu sistema contábil?", "Não. O portal do cliente e a organização funcionam junto com o software fiscal e contábil que o escritório já usa."],
       ["O cliente precisa instalar algum aplicativo?", "Não. O portal abre no navegador do computador ou do celular, e pode ser adicionado à tela inicial como se fosse um aplicativo."],
@@ -171,7 +206,15 @@ export const NICHOS = [
       ["Triagem de novos casos", "Quem chega pelo site, pelo Google ou por indicação responde às perguntas certas antes da primeira consulta, e o caso entra no funil com a área e a urgência.", "", ""],
       ["Honorários com cobrança automática", "Parcelas com lembrete antes do vencimento, baixa automática quando o cliente paga e o relatório do que o escritório tem a receber.", "", ""],
     ],
-    conexoes: ["Gmail", "Google Agenda", "Google Drive", "WhatsApp oficial (Meta)", "Pix e boleto"],
+    demo: "advocacia",
+    integra: [
+      ["whatsapp", "Triagem de quem procura o escritório e atualização do caso para o cliente."],
+      ["agenda", "Prazos e audiências na agenda do Google de cada advogado."],
+      ["drive", "Documentos do processo guardados na pasta do cliente."],
+      ["gmail", "Atualizações e documentos enviados com o e-mail do escritório."],
+      ["pix", "Parcelas de honorários com lembrete e baixa no financeiro.", "Pix e boleto"],
+      ["diario", "Avaliamos a consulta das intimações pelo número da OAB."],
+    ],
     faq: [
       ["Dá para controlar prazos e audiências de cada processo?", "Sim. Cada processo mostra a fase e o próximo prazo, e a agenda do escritório reúne as audiências e os compromissos da equipe."],
       ["Como o cliente acompanha o caso?", "Ele recebe as atualizações combinadas por e-mail ou WhatsApp, sem precisar ligar para o escritório."],
@@ -205,7 +248,15 @@ export const NICHOS = [
       ["Contrato, sinal e parcelas", "O contrato sai com os dados do evento, e cada parcela tem lembrete antes do vencimento e baixa automática quando o cliente paga.", "", ""],
       ["Calendário de datas sem conflito", "Antes de responder um orçamento, você vê se a data está livre. As datas vagas ficam à vista para virar campanha.", "", ""],
     ],
-    conexoes: ["WhatsApp oficial (Meta)", "Instagram e Meta Ads", "Pix e boleto", "Google Agenda", "Site e formulários"],
+    demo: "eventos",
+    integra: [
+      ["whatsapp", "A IA responde o pedido de orçamento e marca a visita."],
+      ["instagram", "Os pedidos que chegam pelo perfil entrando no funil."],
+      ["meta", "Campanhas para as datas livres, com o resultado no painel."],
+      ["agenda", "Visitas, degustações e eventos na agenda do Google."],
+      ["pix", "Sinal e parcelas com lembrete antes do vencimento.", "Pix e boleto"],
+      ["site", "O formulário de orçamento do site direto no CRM."],
+    ],
     faq: [
       ["Dá para ver as datas livres antes de responder um orçamento?", "Sim. O calendário mostra os eventos fechados e as datas em negociação, para você responder com segurança."],
       ["O sistema manda lembrete das parcelas?", "Sim. Sinal e parcelas têm lembrete antes do vencimento, e o pagamento dá baixa sozinho quando entra."],

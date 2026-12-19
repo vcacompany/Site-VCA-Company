@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { NICHOS } from "./nichos.mjs";
 import { REVENDA } from "./revenda.mjs";
 import { TERMOS, PRIVACIDADE, EMAIL_CONTATO } from "./legais.mjs";
-import { CAMPOS, blocoTopo, blocoIntegra, rodapeNovo, mioloSobre } from "./inicio.mjs";
+import { CAMPOS, blocoTopo, blocoIntegra, rodapeNovo, mioloSobre, demonstracao, integraNicho } from "./inicio.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.vcacompany.com";
@@ -415,6 +415,7 @@ function paginaNicho(n, posts) {
   const url = `${SITE}/${n.slug}`;
   const artigos = artigosDo(n, posts);
   const diag = linkDiag(n);
+  const demo = demonstracao([n.demo]);
   const ld = [
     jsonLd({
       "@context": "https://schema.org", "@type": "Service", "@id": url + "#servico", name: n.h1, serviceType: `Sistema para ${n.curto}`,
@@ -433,6 +434,7 @@ function paginaNicho(n, posts) {
       "@context": "https://schema.org", "@type": "FAQPage",
       mainEntity: n.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
     }),
+    '<link rel="stylesheet" href="/inicio.css">',
   ].map((x) => "    " + x).join("\n");
   const recurso = ([t, p, img, alt], i) => img
     ? `<div class="nicho-rec${i % 2 ? " inverte" : ""}">
@@ -444,7 +446,7 @@ function paginaNicho(n, posts) {
 <body class="blog-page nicho-page">
 ${topo("Soluções", n)}
     <main class="nicho-main">
-        <section class="nicho-hero">
+        <section class="nicho-hero${demo ? " com-demo" : ""}">
             <div class="nicho-hero-txt">
                 <nav class="post-trilha" aria-label="Você está em"><a href="/">Início</a><span aria-hidden="true">/</span><a href="/solucoes">Soluções</a><span aria-hidden="true">/</span><span>${esc(n.nome)}</span></nav>
                 <span class="post-cat">Sistema para ${esc(n.curto)}</span>
@@ -453,7 +455,16 @@ ${topo("Soluções", n)}
                 <div class="nicho-botoes"><a class="btn btn-primary" href="${diag}" data-cta="diagnostico">Agendar diagnóstico gratuito</a><a class="btn btn-outline" href="#como-funciona">Ver como funciona</a></div>
                 <ul class="nicho-selos">${SELOS.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
             </div>
-            ${figura(n.hero[0], n.hero[1], "Tela real do sistema, com dados de exemplo.", { classe: "post-fig nicho-hero-fig", prioridade: true })}
+            ${demo ? demo.split("\n").join("\n            ") + '\n            <p class="demo-nota">Gravação do sistema da VCA, com empresa e dados de exemplo.</p>'
+      : figura(n.hero[0], n.hero[1], "Tela real do sistema, com dados de exemplo.", { classe: "post-fig nicho-hero-fig", prioridade: true })}
+        </section>
+
+        <section class="nicho-sec" aria-labelledby="integracoes">
+            <h2 id="integracoes" class="nicho-h2">Integrações que podemos fazer no seu projeto</h2>
+            <p class="nicho-integra-sub">No diagnóstico gratuito a gente confere quais fazem sentido para o seu negócio e o que cada uma exige. Usa outra ferramenta? Avaliamos também.</p>
+            <ul class="nicho-integra">
+                ${integraNicho(n.integra)}
+            </ul>
         </section>
 
         <section class="nicho-sec" aria-labelledby="dores">
@@ -475,11 +486,6 @@ ${topo("Soluções", n)}
             <div class="nicho-recs">
                 ${n.recursos.map(recurso).join("\n                ")}
             </div>
-        </section>
-
-        <section class="nicho-sec" aria-labelledby="conexoes">
-            <h2 id="conexoes" class="nicho-h2">Conecta com o que você já usa</h2>
-            <ul class="nicho-conexoes">${n.conexoes.map((c) => `<li>${esc(c)}</li>`).join("")}<li>E outras ferramentas com integração</li></ul>
         </section>
 
         <section class="nicho-sec" aria-labelledby="implantacao">

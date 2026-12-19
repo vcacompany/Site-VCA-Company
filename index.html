@@ -317,7 +317,7 @@
     </div>
 
     <main>
-        <!-- Topo novo (18/12/2026): texto, botão do especialista e a tela do sistema navegando sozinha.
+        <!-- Topo novo (18/12/2026): texto, botão do especialista e o painel de verdade, gravado, com um vídeo por nicho.
              O miolo vem de _blog/inicio.mjs (node _blog/gerar.mjs); não edite aqui dentro. -->
         <!-- TOPO:INICIO -->
         <section class="hero hero-v2" id="home">
@@ -332,69 +332,7 @@
                         <a href="#agendar" class="hero-secondary-cta" data-cta="diagnostico" data-ed="hero.botao2">Agendar diagnóstico gratuito</a>
                     </div>
                 </div>
-                <div class="pt" id="produtoTour" role="img" aria-label="Demonstração do sistema da VCA: visão geral, CRM, agenda, WhatsApp com IA e financeiro">
-                    <div class="pt-palco" aria-hidden="true">
-                        <div class="pt-janela">
-                            <div class="pt-menu">
-                                <div class="pt-marca"><i><img src="/favicon-96.png" alt="" width="22" height="22"></i><b>VCA Company</b></div>
-                                <span class="pt-item on" data-pg="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>Visão geral</span>
-                                <span class="pt-item" data-pg="crm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>CRM</span>
-                                <span class="pt-item" data-pg="agenda"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>Agenda</span>
-                                <span class="pt-item" data-pg="whats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>WhatsApp<em>3</em></span>
-                                <span class="pt-item" data-pg="fin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Financeiro</span>
-                                <div class="pt-menu-pe"><span class="pt-ava">SE</span><span>Sua empresa<small>Painel do dono</small></span></div>
-                            </div>
-                            <div class="pt-tela">
-                                <div class="pt-pg on" data-pg="inicio">
-                                    <div class="pt-cab"><div><b>Visão geral</b><small>Tudo o que acontece na empresa, em um lugar</small></div><span class="pt-chip ia">IA atendendo agora</span></div>
-                                    <div class="pt-kpis"><div class="pt-kpi"><small>Faturamento do mês</small><b>R$ 48.720</b><em>+18%</em></div><div class="pt-kpi"><small>Novos contatos</small><b>128</b><em>+24%</em></div><div class="pt-kpi"><small>Agendamentos</small><b>64</b><em>+12%</em></div><div class="pt-kpi"><small>Respondidos pela IA</small><b>92%</b><em>24 horas por dia</em></div></div>
-                                    <div class="pt-duo">
-                                        <div class="pt-card"><span class="pt-ct">Funil de vendas</span><div class="pt-funil"><i style="--w:100%">Contatos<span>128</span></i><i style="--w:78%">Em conversa<span>74</span></i><i style="--w:57%">Propostas<span>41</span></i><i style="--w:40%">Fechados<span>23</span></i></div></div>
-                                        <div class="pt-card"><span class="pt-ct">Faturamento por semana</span><svg class="pt-graf" viewBox="0 0 480 340" preserveAspectRatio="none"><defs><linearGradient id="ptGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2952F" stop-opacity=".28"/><stop offset="1" stop-color="#C2952F" stop-opacity="0"/></linearGradient></defs><path class="a" d="M0,280 C50,262 80,230 130,236 S200,170 250,180 S330,96 380,110 S440,40 480,30 L480,340 L0,340 Z"/><path class="l" d="M0,280 C50,262 80,230 130,236 S200,170 250,180 S330,96 380,110 S440,40 480,30"/></svg></div>
-                                    </div>
-                                </div>
-                                <div class="pt-pg" data-pg="crm">
-                                    <div class="pt-cab"><div><b>CRM</b><small>Cada contato na etapa certa do funil</small></div><span class="pt-chip">7 negócios em aberto</span></div>
-                                    <div class="pt-kanban">
-                                        <div class="pt-col"><b>Novo contato<span>2</span></b><div class="pt-lead">Marina Costa<small>Veio pelo Instagram</small><em>IA respondeu</em></div><div class="pt-lead">Paulo Reis<small>Veio pelo site</small><em>IA respondeu</em></div></div>
-                                        <div class="pt-col"><b>Em conversa<span>2</span></b><div class="pt-lead">Bruno Lima<small>Pediu orçamento</small><em>R$ 2.900</em></div><div class="pt-lead">Lívia Souza<small>Tirando dúvidas</small><em>R$ 1.200</em></div></div>
-                                        <div class="pt-col"><b>Proposta<span>2</span></b><div class="pt-lead">Diego Alves<small>Proposta enviada</small><em>R$ 2.400</em></div><div class="pt-lead vai">Rafaela Nunes<small>Proposta enviada</small><em>R$ 1.850</em></div></div>
-                                        <div class="pt-col"><b>Fechado<span>1</span></b><div class="pt-lead">Ana Prado<small>Pagamento confirmado</small><em class="ok">R$ 3.200</em></div></div>
-                                    </div>
-                                </div>
-                                <div class="pt-pg" data-pg="agenda">
-                                    <div class="pt-cab"><div><b>Agenda</b><small>Horários marcados pela equipe e pela IA</small></div><span class="pt-chip">Esta semana</span></div>
-                                    <div class="pt-agenda"><span></span><span>Seg</span><span>Ter</span><span>Qua</span><span class="x">Qui</span><span class="x">Sex</span><span class="h">09:00</span><i><span class="pt-ev">Marina Costa<small>Atendimento</small></span></i><i></i><i><span class="pt-ev vd">Bruno Lima<small>Reunião</small></span></i><i class="x"></i><i class="x"><span class="pt-ev az">Diego Alves<small>Atendimento</small></span></i><span class="h">10:00</span><i></i><i><span class="pt-ev d2">Carla Dias<small>Visita, 2 horas</small></span></i><i></i><i class="x"><span class="pt-ev">Lívia Souza<small>Retorno</small></span></i><i class="x"></i><span class="h">11:00</span><i><span class="pt-ev az">Paulo Reis<small>Retorno</small></span></i><i></i><i></i><i class="x"></i><i class="x"><span class="pt-ev">Ana Prado<small>Reunião</small></span></i><span class="h">14:00</span><i></i><i></i><i><span class="pt-ev vd novo">Rafaela Nunes<small>Marcado pela IA</small></span></i><i class="x"></i><i class="x"></i><span class="h">15:00</span><i></i><i></i><i></i><i class="x"></i><i class="x"></i><span class="h">16:00</span><i></i><i></i><i></i><i class="x"></i><i class="x"></i></div>
-                                </div>
-                                <div class="pt-pg" data-pg="whats">
-                                    <div class="pt-cab"><div><b>WhatsApp</b><small>A IA responde e a equipe acompanha</small></div><span class="pt-chip ia">IA respondendo</span></div>
-                                    <div class="pt-whats">
-                                        <div class="pt-card pt-conv"><div class="on"><span class="pt-ava">RN</span><span>Rafaela Nunes<small>Às 14h</small></span></div><div><span class="pt-ava b">PR</span><span>Paulo Reis<small>Obrigado!</small></span></div><div><span class="pt-ava c">CD</span><span>Carla Dias<small>Qual o valor?</small></span></div><div><span class="pt-ava d">BL</span><span>Bruno Lima<small>Pode ser amanhã?</small></span></div></div>
-                                        <div class="pt-card pt-chat"><div class="pt-bal">Oi! Vocês têm horário para quarta?</div><div class="pt-bal eu">Oi, Rafaela! Temos às 14h ou às 16h. Qual prefere?</div><div class="pt-bal">Às 14h</div><div class="pt-bal eu">Pronto, marquei quarta às 14h.</div></div>
-                                        <div class="pt-card pt-contato"><b><span class="pt-ava">RN</span>Rafaela Nunes</b><span>Atendimento<em class="ia">IA</em></span><span>Etapa do funil<em>Agendado</em></span><span>Origem<em>Instagram</em></span></div>
-                                    </div>
-                                </div>
-                                <div class="pt-pg" data-pg="fin">
-                                    <div class="pt-cab"><div><b>Financeiro</b><small>O que entrou, o que falta e o que venceu</small></div><span class="pt-chip">Dezembro</span></div>
-                                    <div class="pt-kpis"><div class="pt-kpi"><small>Recebido no mês</small><b>R$ 48.720</b><em>+18%</em></div><div class="pt-kpi"><small>A receber</small><b>R$ 12.300</b><em>14 cobranças</em></div><div class="pt-kpi"><small>Cobranças enviadas</small><b>86</b><em>automáticas</em></div><div class="pt-kpi"><small>Pagas em dia</small><b>94%</b><em>+6%</em></div></div>
-                                    <div class="pt-fin">
-                                        <div class="pt-card"><span class="pt-ct">Entradas e saídas</span><div class="pt-barras"><span><i style="--h:46%"></i><i style="--h:30%"></i></span><span><i style="--h:58%"></i><i style="--h:34%"></i></span><span><i style="--h:52%"></i><i style="--h:40%"></i></span><span><i style="--h:70%"></i><i style="--h:38%"></i></span><span><i style="--h:82%"></i><i style="--h:44%"></i></span><span><i style="--h:96%"></i><i style="--h:48%"></i></span></div></div>
-                                        <div class="pt-card"><span class="pt-ct">Cobranças</span><div class="pt-cobs"><div><span>Rafaela Nunes<small>Pix, hoje</small></span><em>Pago</em></div><div><span>Diego Alves<small>Boleto, vence amanhã</small></span><em class="ab">Aguardando</em></div></div></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <span class="pt-num">1</span>
-                        <span class="pt-cursor"></span>
-                        <div class="pt-ia">
-                            <span class="pt-num">2</span>
-                            <div class="pt-ia-topo"><i><img src="/favicon-96.png" alt="" width="22" height="22"></i><div>Assistente da VCA<small>Responde com os dados do sistema</small></div><em>IA</em></div>
-                            <div class="pt-ia-corpo"><div class="pt-ia-p"></div><div class="pt-ia-r"></div></div>
-                            <div class="pt-ia-campo">Pergunte sobre o seu negócio</div>
-                        </div>
-                    </div>
-                </div>
-                <p class="pt-nota" data-ed="hero.nota">Demonstração do sistema da VCA com dados de exemplo.</p>
+                <p class="demo-nota" data-ed="hero.nota">Gravação do sistema da VCA, com empresas e dados de exemplo.</p>
             </div>
         </section>
         <!-- TOPO:FIM -->
