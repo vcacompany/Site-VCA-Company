@@ -202,7 +202,7 @@ export default {
         blocos: [
           ["Derecho", "Cada proceso con su fase, su plazo y su responsable", "Los movimientos se consultan y se registran en el proceso. Con un pedido, la IA escribe el borrador del poder, del contrato o de la demanda en el modelo del estudio."],
           ["Contabilidad", "Los certificados de todas las empresas en una tabla", "Vigencia y pendientes de cada empresa en una pantalla, con aviso antes de vencer. La planilla o el PDF sale con un clic."],
-          ["Documentos", "Lo que envía el cliente llega ya identificado", "La IA lee cada archivo e indica el tipo y el mes de referencia. El equipo solo revisa, aprueba o devuelve."],
+          ["Impuestos", "Los impuestos del mes en una pantalla", "Cada cliente aparece con los impuestos y el valor, y lo que falta queda marcado. La IA lee los archivos que llegan e indica el tipo y el mes de referencia. El equipo revisa y envía."],
         ],
         paraQuem: ["Estudios jurídicos", "Estudios contables"],
         naoFaz: "No emite opiniones ni firma nada. Todo borrador lo revisa un profesional antes de salir. Las consultas son de tribunales y organismos de Brasil.",

@@ -16,7 +16,7 @@ const R = [
   ["r-anuncios", "trafego", 92, 78, 1336, 360], ["r-campanhas", "trafego-alto", 98, 812, 658, 350], ["r-analise", "trafego-alto", 762, 812, 658, 150],
   ["r-caixa", "financeiro", 92, 78, 1336, 170], ["r-categorias", "financeiro", 1010, 250, 420, 580], ["r-ano", "financeiro", 92, 250, 900, 480],
   ["r-resposta", "assistente", 360, 52, 800, 456], ["r-pergunta", "assistente", 370, 806, 780, 80],
-  ["r-processos", "processos", 92, 280, 1336, 500], ["r-certidoes", "certidoes", 92, 244, 1336, 560], ["r-documentos", "documentos", 92, 196, 1336, 520],
+  ["r-processos", "processos", 92, 280, 1336, 500], ["r-certidoes", "certidoes", 92, 244, 1336, 560], ["r-documentos", "documentos", 92, 270, 1336, 402],
 ];
 for (const [n, de, x, y, l, a] of R) ff("-i", f(de), "-vf", `crop=${l * 2}:${a * 2}:${x * 2}:${y * 2}${l > 760 ? ",scale=1400:-2:flags=lanczos" : ""}`, "-frames:v", "1", "-quality", "84", w(n));
 for (const x of fs.readdirSync(S)) console.log(x, (fs.statSync(path.join(S, x)).size / 1024).toFixed(0) + " KB");

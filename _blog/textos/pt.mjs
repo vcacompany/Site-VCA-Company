@@ -202,7 +202,7 @@ export default {
         blocos: [
           ["Advocacia", "Cada processo com a fase, o prazo e o responsável", "Os andamentos são consultados e registrados no processo. Com um pedido, a IA escreve o rascunho da procuração, do contrato ou da inicial no modelo do escritório."],
           ["Contabilidade", "As certidões de todas as empresas em uma grade", "Validade e pendência de cada empresa em uma tela, com aviso antes de vencer. A planilha ou o PDF sai em um clique."],
-          ["Documentos", "O que o cliente manda já chega identificado", "A IA lê cada arquivo e indica o tipo e a competência. A equipe só confere, valida ou devolve."],
+          ["Guias", "As guias do mês em uma tela", "Cada cliente aparece com os tributos e o valor, e o que falta fica marcado. A IA lê os arquivos que chegam e indica o tipo e a competência. A equipe confere e envia."],
         ],
         paraQuem: ["Escritórios de advocacia", "Escritórios de contabilidade"],
         naoFaz: "Não dá parecer nem assina nada. Todo rascunho é revisado por um profissional antes de sair.",

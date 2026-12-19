@@ -147,10 +147,10 @@ function caixaCta(final, nichoSlug) {
 const capaDe = (p) => fs.existsSync(path.join(RAIZ, "blog/og", p.slug + ".png")) ? "/blog/og/" + p.slug + ".png"
   : fs.existsSync(path.join(RAIZ, "blog/og", p.slug + ".jpg")) ? "/blog/og/" + p.slug + ".jpg" : OG_PADRAO;
 
-function cartao(p, nivel = "h3") {
+function cartao(p, nivel = "h3", cedo = false) {   // cedo: o primeiro da lista, que já aparece na abertura da página
   const t = p.capa && tamanhoImg(p.capa);
   return `<article class="blog-card" data-cat="${esc(slugify(p.categoria))}"><a href="/blog/${p.slug}">
-    <span class="blog-card-img">${t ? `<img src="${esc(p.capa)}" alt="" width="${t.w}" height="${t.h}" loading="lazy" decoding="async">` : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span>
+    <span class="blog-card-img">${t ? `<img src="${esc(p.capa)}" alt="" width="${t.w}" height="${t.h}"${cedo ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">` : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span>
     <span class="blog-card-meta">${esc(p.categoria)} · ${p.minutos} min</span>
     <${nivel} class="blog-card-tit">${esc(p.titulo)}</${nivel}>
     <p class="blog-card-resumo">${esc(p.resumo)}</p>
@@ -217,7 +217,7 @@ function paginaLista(posts) {
     corpo: `<section class="pag"><div class="cx"><div class="pag-cab"><h1 class="h1">Conteúdo para organizar e vender mais</h1><p class="sub">Guias práticos sobre automação, CRM, WhatsApp e gestão, escritos por quem implanta esses sistemas todos os dias.</p></div>
 <div class="blog-filtros" role="toolbar" aria-label="Filtrar por assunto"><button type="button" class="blog-filtro is-active" data-filtro="">Todos</button>${cats.map((c) => `<button type="button" class="blog-filtro" data-filtro="${esc(slugify(c))}">${esc(c)}</button>`).join("")}</div>
 <div class="blog-grid blog-grid-lista">
-${posts.map((p) => cartao(p, "h2")).join("\n")}
+${posts.map((p, i) => cartao(p, "h2", !i)).join("\n")}
 </div></div></section>
 ${secFinal(pt)}`,
   });

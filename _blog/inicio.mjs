@@ -105,7 +105,7 @@ export function demonstracao(ids, T, { cedo = false } = {}) {
   const lista = DEMOS.filter((d) => ids.includes(d.id) && temDemo(d.id)), N = T.solucoes.nichos;
   if (!lista.length) return "";
   const varios = lista.length > 1;
-  const video = (d, i) => `<video class="${i ? "" : "on"}" data-nicho="${d.id}" width="1280" height="800" muted loop playsinline preload="none" ${i || !(varios || cedo) ? "data-poster" : "poster"}="${endDemo(d.id, "webp")}" aria-label="${esc(N[d.id].titulo + ": " + N[d.id].frase)}">${fs.existsSync(arqDemo(d.id, "webm")) ? `<source src="${endDemo(d.id, "webm")}" type="video/webm">` : ""}<source src="${endDemo(d.id, "mp4")}" type="video/mp4"></video>`;
+  const video = (d, i) => `<video class="${i ? "" : "on"}" data-nicho="${d.id}" width="1280" height="800" muted loop playsinline preload="none" ${i || !cedo ? "data-poster" : "poster"}="${endDemo(d.id, "webp")}" aria-label="${esc(N[d.id].titulo + ": " + N[d.id].frase)}">${fs.existsSync(arqDemo(d.id, "webm")) ? `<source src="${endDemo(d.id, "webm")}" type="video/webm">` : ""}<source src="${endDemo(d.id, "mp4")}" type="video/mp4"></video>`;
   return `<div class="demo" data-pausar="${esc(T.geral.pausar)}" data-tocar="${esc(T.geral.tocar)}">
     ${varios ? `<div class="demo-abas" role="tablist" aria-label="${esc(T.videos.abas)}">
         ${lista.map((d, i) => `<button type="button" role="tab" id="demo-aba-${d.id}" aria-controls="demo-janela" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""} data-nicho="${d.id}" data-frase="${esc(N[d.id].frase)}" data-link="${linkNicho(T, d)}">${linhaFina(d.ic)}${esc(N[d.id].aba)}</button>`).join("\n        ")}

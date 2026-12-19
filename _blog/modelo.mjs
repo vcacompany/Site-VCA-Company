@@ -70,7 +70,7 @@ export function tamanhoImg(src) {
 export function img(src, alt, { classe = "", cedo = false, escala = 1 } = {}) {
   const t = tamanhoImg(src);
   if (!t) throw new Error("imagem não encontrada: " + src);
-  return `<img src="${esc(src)}" alt="${esc(alt)}"${classe ? ` class="${classe}"` : ""} width="${Math.round(t.w / escala)}" height="${Math.round(t.h / escala)}"${cedo ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  return `<img src="${esc(src)}" alt="${esc(alt)}"${classe ? ` class="${classe}"` : ""} width="${Math.round(t.w / escala)}" height="${Math.round(t.h / escala)}"${cedo ? "" : ' loading="lazy"'} decoding="async">`;
 }
 const rosto = (id, pequeno, alt = "", atr = "") => `<img src="/imagens/agentes/${id}${pequeno ? "-p" : ""}.webp" alt="${esc(alt)}" width="${pequeno ? 112 : 560}" height="${pequeno ? 112 : 560}" loading="lazy" decoding="async"${atr}>`;
 
@@ -339,7 +339,7 @@ export function paginaAgente(T, id) {
 <p class="tela-nota">${esc(T.geral.telaReal)}</p>
 <ul class="ap-cartoes">${a.cartoes.map(([i, t]) => `<li>${ic(i)}${esc(t)}</li>`).join("")}</ul></div></section>
 <section class="cx ap-blocos">${a.blocos.map(bloco).join("\n")}</section>
-<section class="sec"><div class="cx ap-quem"><div><h2>${esc(A.paraQuem)}</h2><ul>${a.paraQuem.map((t) => `<li>${ic("certo")}<span>${esc(t)}</span></li>`).join("")}</ul><h2 class="ap-outro">${esc(T.geral.ferramentas)}</h2>${fichas(T, a.ferramentas)}</div><div><h2>${esc(A.naoFaz)}</h2><p>${esc(a.naoFaz)}</p></div></div></section>
+<section class="sec"><div class="cx ap-quem"><div><h2>${esc(A.paraQuem)}</h2><ul>${a.paraQuem.map((t) => `<li>${ic("certo")}<span>${esc(t)}</span></li>`).join("")}</ul></div><div><h2>${esc(T.geral.ferramentas)}</h2>${fichas(T, a.ferramentas)}<h2 class="ap-outro">${esc(A.naoFaz)}</h2><p>${esc(a.naoFaz)}</p></div></div></section>
 ${secFaq(T, A.perguntas, a.faq)}
 <section class="sec"><div class="cx sec-cab"><h2 class="h2">${esc(A.outros)}</h2>${setas(T, "outros")}</div>
 ${trilhoAgentes(T, IDS.filter((x) => x !== id), "outros")}</section>

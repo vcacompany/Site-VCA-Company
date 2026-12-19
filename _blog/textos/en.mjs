@@ -202,7 +202,7 @@ export default {
         blocos: [
           ["Law", "Each case with its stage, deadline and person in charge", "Case updates are looked up and recorded in the case. On request, the AI writes the draft of the power of attorney, the contract or the initial petition in the firm's template."],
           ["Accounting", "Every company's certificates in one grid", "Expiry and pending issues for each company on one screen, with a warning before they expire. The spreadsheet or the PDF comes out in one click."],
-          ["Documents", "What the client sends arrives already identified", "The AI reads each file and indicates its type and reference month. The team just checks, approves or returns it."],
+          ["Tax slips", "The month's tax slips on one screen", "Each client appears with the taxes and the amount, and what is missing stays flagged. The AI reads incoming files and indicates the type and reference month. The team checks and sends."],
         ],
         paraQuem: ["Law firms", "Accounting firms"],
         naoFaz: "He doesn't give opinions or sign anything. Every draft is reviewed by a professional before it goes out. The lookups cover Brazilian courts and agencies.",

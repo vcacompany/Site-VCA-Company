@@ -126,7 +126,9 @@
     estado();
     if (!('IntersectionObserver' in w)) { cartaz(atual); return; }
     new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) cartaz(atual); }); }, { rootMargin: '500px' }).observe(demo);
-    new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; toca(); }, { threshold: .35 }).observe(um('.demo-tela', demo));
+    /* o vídeo só começa a baixar depois que a página terminou de abrir, para não atrasar o resto */
+    var olha = function () { new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; toca(); }, { threshold: .35 }).observe(um('.demo-tela', demo)); };
+    if (d.readyState === 'complete') olha(); else w.addEventListener('load', olha);
   });
 
   /* ---------- vídeo da página Sobre nós ---------- */
