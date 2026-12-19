@@ -1,5 +1,5 @@
 /* Início novo (18/12/2026): texto do que a VCA faz, botão do especialista e a tela do sistema navegando sozinha.
-   Também: seção da IA no WhatsApp, integrações e a página Sobre nós. Carrega depois do style.css. */
+   Também: integrações, a demonstração por nicho e a página Sobre nós. Carrega depois do style.css. */
 
 /* ---------- selo em pílula ---------- */
 .hv-selo{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:.5rem 1.05rem;margin-bottom:1.5rem;border-radius:999px;border:1px solid color-mix(in srgb,var(--color-brand-gold) 42%,transparent);background:color-mix(in srgb,var(--color-brand-gold) 9%,transparent);color:var(--color-brand-gold);font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;text-align:center;}
@@ -182,56 +182,19 @@ html[data-theme="light"] .hv-selo{color:#8A6A1C;}
 .pt-cel .pt-ia{right:8px;width:300px;}
 .pt-cel .pt-cursor{display:none;}
 
-/* ---------- IA no WhatsApp ---------- */
-.ia-zap{position:relative;}
-.ia-zap-g{display:grid;grid-template-columns:1fr;gap:3rem;align-items:center;}
-@media (min-width:960px){.ia-zap-g{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:4.5rem;}}
-.ia-zap-txt .hv-selo{margin-bottom:1.25rem;}
-.ia-zap-txt .section-title{margin-bottom:1.1rem;text-wrap:balance;}
-.ia-zap-txt > p{color:var(--color-text-sec);font-size:1.1rem;font-weight:300;max-width:34rem;}
-.ia-zap-lista{list-style:none;display:grid;gap:.9rem;margin:1.9rem 0 2.1rem;}
-.ia-zap-lista li{display:flex;align-items:flex-start;gap:.85rem;font-size:1rem;line-height:1.5;}
-.ia-zap-lista li::before{content:"\2713";flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:linear-gradient(135deg,#B8892B,#DDBB6C);color:#fff;font-size:12px;font-weight:700;line-height:1;}
-.ia-zap-lista li b{font-weight:600;}
-.ia-zap-palco{position:relative;display:grid;place-items:center;min-height:560px;padding:1.5rem;border-radius:32px;border:1px solid color-mix(in srgb,var(--color-brand-gold) 38%,transparent);background:radial-gradient(70% 60% at 50% 30%,color-mix(in srgb,var(--color-brand-gold) 20%,transparent),transparent 72%),var(--color-card);overflow:hidden;}
-.zf{position:relative;width:292px;height:540px;padding:9px;border-radius:44px;background:#15161A;box-shadow:0 0 0 1.5px #2B2D33,0 40px 70px -30px rgba(20,22,28,.65);}
-.zf::before{content:"";position:absolute;z-index:3;left:50%;top:17px;width:78px;height:20px;margin-left:-39px;border-radius:999px;background:#15161A;}
-.zf-tela{position:relative;display:flex;flex-direction:column;height:100%;border-radius:36px;background:#ECE5DB;overflow:hidden;font-family:var(--font-sans);color:#14161C;}
-.zf-topo{display:flex;align-items:center;gap:10px;padding:46px 14px 11px;background:#0F5E54;color:#fff;font-size:14px;font-weight:600;line-height:1.2;}
-.zf-topo i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;overflow:hidden;flex:0 0 auto;}
-.zf-topo img{width:25px;height:25px;object-fit:contain;}
-.zf-topo small{display:block;margin-top:1px;font-size:11px;font-weight:400;opacity:.85;}
-.zf-msgs{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:12px 10px;overflow:hidden;}
-.zf-b{max-width:84%;padding:7px 10px 6px;border-radius:12px 12px 12px 3px;background:#fff;box-shadow:0 1px 1px rgba(20,22,28,.1);font-size:13px;line-height:1.38;animation:zf-entra .35s cubic-bezier(.2,.9,.3,1) both;}
-.zf-b.c{align-self:flex-end;border-radius:12px 12px 3px 12px;background:#D9FDD3;}
-.zf-b time{display:block;margin-top:2px;font-size:9.5px;color:#7B8088;text-align:right;}
-.zf-b.dig{display:inline-flex;gap:4px;padding:11px 12px;}
-.zf-b.dig span{width:6px;height:6px;border-radius:50%;background:#9AA0A8;animation:zf-pula 1s ease-in-out infinite;}
-.zf-b.dig span:nth-child(2){animation-delay:.15s;} .zf-b.dig span:nth-child(3){animation-delay:.3s;}
-.zf-campo{display:flex;align-items:center;gap:8px;margin:0 9px 12px;height:38px;padding:0 5px 0 14px;border-radius:999px;background:#fff;font-size:12.5px;color:#9A968C;}
-.zf-campo::after{content:"";margin-left:auto;width:28px;height:28px;border-radius:50%;background:#12A37F;}
-.zf-selo{position:absolute;z-index:4;right:7%;top:9%;display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px;background:#fff;box-shadow:0 14px 30px -14px rgba(20,22,28,.5);font-size:12.5px;font-weight:600;color:#14161C;}
-.zf-selo::before{content:"";width:8px;height:8px;border-radius:50%;background:#1FA971;box-shadow:0 0 0 4px rgba(31,169,113,.22);}
-.zf-selo.b{right:auto;left:6%;top:auto;bottom:12%;}
-.zf-selo.b::before{background:#C2952F;box-shadow:0 0 0 4px rgba(194,149,47,.22);}
-@media (max-width:959px){
-  .ia-zap-palco{padding:4.25rem 1rem;}
-  .zf-selo,.zf-selo.b{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;}
-  .zf-selo{top:1.1rem;}
-  .zf-selo.b{top:auto;bottom:1.1rem;}
-}
-@keyframes zf-entra{from{opacity:0;transform:translateY(10px) scale(.96);}}
-@keyframes zf-pula{0%,60%,100%{transform:none;opacity:.5;}30%{transform:translateY(-4px);opacity:1;}}
-
 /* ---------- integrações ---------- */
 .integra-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;max-width:1100px;margin:0 auto;}
 @media (min-width:700px){.integra-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;}}
-.integra-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;min-height:112px;padding:1.1rem .75rem;border-radius:18px;border:1px solid var(--color-white-05);background:var(--color-card);font-size:.9rem;font-weight:500;text-align:center;line-height:1.3;transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s ease,box-shadow .25s ease;}
+.integra-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;min-height:136px;padding:1.4rem .75rem;border-radius:18px;border:1px solid var(--color-white-05);background:var(--color-card);font-size:.9rem;font-weight:500;text-align:center;line-height:1.3;transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s ease,box-shadow .25s ease;}
 .integra-c:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--color-brand-gold) 55%,transparent);box-shadow:0 18px 34px -24px rgba(202,158,53,.75);}
-.integra-c i{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(20,22,28,.08),0 6px 14px -8px rgba(20,22,28,.3);font-style:normal;font-family:var(--font-display);font-size:1rem;font-weight:700;color:#fff;overflow:hidden;}
-.integra-c i img{width:24px;height:24px;object-fit:contain;}
-.integra-c i.letra{background:var(--c,#14161C);box-shadow:none;}
-.integra-c i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+/* a marca vai solta no cartão: sem quadrado branco nem fundo ao redor */
+.marca{position:relative;display:grid;place-items:center;width:44px;height:44px;flex:0 0 auto;}
+.marca img{width:100%;height:100%;object-fit:contain;}
+.marca.uma-cor img{opacity:0;}
+.marca.uma-cor::before{content:"";position:absolute;inset:0;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;}
+.marca.linha{color:var(--color-brand-gold);}
+.marca.linha svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;}
+.marca.letra{border-radius:50%;border:1px solid var(--color-white-10);color:var(--color-text-sec);font-family:var(--font-display);font-size:1.05rem;font-weight:600;}
 .integra-nota{margin:1.75rem auto 0;max-width:40rem;text-align:center;color:var(--color-text-sec);font-size:.95rem;font-weight:300;}
 
 /* ---------- Sobre nós ---------- */
@@ -262,5 +225,5 @@ html[data-theme="light"] .hv-selo{color:#8A6A1C;}
 
 @media (prefers-reduced-motion:reduce){
   .pt-pg,.pt-cursor,.pt-bal{transition:none;}
-  .pt-pg.on .pt-graf .l,.pt-pg.on .pt-graf .a,.pt-pg.on .pt-funil i,.pt-pg.on .pt-barras i,.pt-pg.on .pt-ev.novo,.pt-pg.on .pt-lead.vai,.pt-pg.on .pt-lead.vai em,.zf-b,.zf-b.dig span,.pt-chip.ia::before{animation-duration:.01s;animation-delay:0s;}
+  .pt-pg.on .pt-graf .l,.pt-pg.on .pt-graf .a,.pt-pg.on .pt-funil i,.pt-pg.on .pt-barras i,.pt-pg.on .pt-ev.novo,.pt-pg.on .pt-lead.vai,.pt-pg.on .pt-lead.vai em,.pt-chip.ia::before{animation-duration:.01s;animation-delay:0s;}
 }

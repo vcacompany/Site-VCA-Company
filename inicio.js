@@ -147,47 +147,6 @@
     } else { visivel = true; rodar(); falar(); }
   }
 
-  /* ---------- a IA respondendo no WhatsApp ---------- */
-  var zf = document.querySelector('.zf-msgs');
-  if (zf) {
-    /* a IA da própria VCA atendendo quem chega pelo WhatsApp (o João: "mostra com o logo da VCA") */
-    var ROTEIRO = [
-      ['c', 'Oi! Vocês fazem sistema para clínica?'],
-      ['v', 'Oi! Fazemos sim. Ele cuida da agenda, do financeiro e responde os pacientes no WhatsApp. Quer ver funcionando?'],
-      ['c', 'Quero!'],
-      ['v', 'Tenho horário amanhã às 14h ou às 16h30, por vídeo. Qual fica melhor?'],
-      ['c', 'Às 14h'],
-      ['v', 'Pronto, marquei amanhã às 14h. Um dia antes eu te lembro por aqui.']
-    ];
-    var hora = function (k) { return '09:' + String(41 + k).padStart(2, '0'); };
-    var bolha = function (quem, txt, k) { var b = document.createElement('div'); b.className = 'zf-b' + (quem === 'c' ? ' c' : ''); b.textContent = txt; var t = document.createElement('time'); t.textContent = hora(k); b.appendChild(t); return b; };
-    var rodada = 0, noAr = false, zfNaTela = false;
-    var tocar = function () {
-      var minha = ++rodada; zf.innerHTML = '';
-      var k = 0;
-      var prox = function () {
-        if (minha !== rodada || !noAr) return;
-        if (k >= ROTEIRO.length) return espera(4200).then(function () { if (minha === rodada && noAr) tocar(); });
-        var m = ROTEIRO[k], pausa = m[0] === 'v' ? 1500 : 900;
-        var dig = null;
-        if (m[0] === 'v') { dig = document.createElement('div'); dig.className = 'zf-b dig'; dig.innerHTML = '<span></span><span></span><span></span>'; zf.appendChild(dig); }
-        espera(pausa).then(function () {
-          if (minha !== rodada) return;
-          if (dig) dig.remove();
-          zf.appendChild(bolha(m[0], m[1], k)); k++;
-          espera(700).then(prox);
-        });
-      };
-      espera(500).then(prox);
-    };
-    if (calmo) { ROTEIRO.forEach(function (m, k) { zf.appendChild(bolha(m[0], m[1], k)); }); }
-    else if (window.IntersectionObserver) {
-      var zfConferir = function () { var a = zfNaTela && !document.hidden; if (a === noAr) return; noAr = a; if (a) tocar(); else rodada++; };
-      new IntersectionObserver(function (es) { zfNaTela = es[es.length - 1].isIntersecting; zfConferir(); }, { threshold: 0.3 }).observe(zf);
-      document.addEventListener('visibilitychange', zfConferir);
-    } else { noAr = true; tocar(); }
-  }
-
   /* ---------- vídeo da página Sobre nós ---------- */
   var sv = document.querySelector('.sobre-video');
   if (sv) {

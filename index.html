@@ -221,7 +221,6 @@
     </script>
     <!-- Lucide Icons (versão fixa e sem travar a página: o script.js só desenha os ícones no DOMContentLoaded) -->
     <script defer src="https://unpkg.com/lucide@1.66.0/dist/umd/lucide.js"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"VCA Company: tecnologia para cada operação","description":"Sistemas personalizados, automações, inteligência artificial e integrações para restaurantes, clínicas, contabilidade, imobiliárias, comércio, indústrias e prestadores de serviços. A tecnologia deve se adaptar à sua empresa. Não o contrário.","thumbnailUrl":"https://www.vcacompany.com/videos/vca-institucional-capa.webp?v=2","contentUrl":"https://www.vcacompany.com/videos/vca-institucional.mp4?v=2","uploadDate":"2026-11-03","duration":"PT71S","inLanguage":"pt-BR","publisher":{"@id":"https://www.vcacompany.com/#organizacao"}}</script>
 </head>
 
 <body class="custom-cursor-active">
@@ -441,89 +440,8 @@
             </div>
         </section>
 
-        <!-- Para qualquer negócio: vídeo do sistema VCA (03/11, o João: "quero que faça um vídeo agora ao invés disso").
-             Filme institucional feito em HyperFrames em VCA Company/videos/vca-institucional (roteiro do João, 03/11), na batida da música; os nichos seguem no rodapé.
-             Versão 2 (03/11): em 3D e em 4K. Tela grande de alta densidade (ou muito larga) baixa o 4K; o resto baixa o 1080p. -->
-        <section id="sistema" class="sv-section">
-            <div class="container">
-                <div class="section-heading" data-animate>
-                    <span class="section-badge">Para qualquer negócio</span>
-                    <h2 class="section-title">Veja o sistema VCA<br>funcionando no seu negócio</h2>
-                    <p class="section-subtitle">Sistemas personalizados, automações, inteligência artificial e integrações para cada tipo de operação.</p>
-                </div>
-                <figure class="rv-video">
-                    <video playsinline preload="none" poster="/videos/vca-institucional-capa.webp?v=2" width="1920" height="1080" aria-label="VCA Company: tecnologia para cada operação"><source src="/videos/vca-institucional-4k.mp4?v=2" type="video/mp4" media="(min-width: 1200px) and (min-resolution: 1.5dppx), (min-width: 2400px)"><source src="/videos/vca-institucional.mp4?v=2" type="video/mp4"></video>
-                    <button type="button" class="btn btn-primary rv-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Assistir ao vídeo</button>
-                    <div class="rv-ctl">
-                        <button type="button" class="rv-ctl-bt" data-acao="tocar" aria-label="Tocar"><svg class="i-tocar f" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="i-pausa f" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h4v16h-4zM13.5 4h4v16h-4z"/></svg></button>
-                        <input type="range" class="rv-ctl-pos" min="0" max="1000" step="1" value="0" aria-label="Posição do vídeo">
-                        <span class="rv-ctl-tempo">0:00</span>
-                        <button type="button" class="rv-ctl-bt" data-acao="som" aria-label="Tirar o som"><svg class="i-som" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><svg class="i-mudo" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg></button>
-                        <input type="range" class="rv-ctl-vol" min="0" max="1" step="0.05" value="1" aria-label="Volume">
-                        <button type="button" class="rv-ctl-bt" data-acao="tela" aria-label="Tela cheia"><svg class="i-cheia" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="i-sair" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
-                    </div>
-                </figure>
-                <script>/* controles próprios, claros como o vídeo (03/11, o João: "sem esse negócio preto embaixo" e depois "quero poder colocar em tela cheia, abaixar o som"): a barra aparece depois que o vídeo começa, some sozinha enquanto toca e volta ao mexer o mouse */(function(){
-var f=document.querySelector('.rv-video');if(!f)return;
-var v=f.querySelector('video'),bt=f.querySelector('.rv-play'),bar=f.querySelector('.rv-ctl');
-var btTocar=bar.querySelector('[data-acao="tocar"]'),btSom=bar.querySelector('[data-acao="som"]'),btTela=bar.querySelector('[data-acao="tela"]');
-var pos=bar.querySelector('.rv-ctl-pos'),vol=bar.querySelector('.rv-ctl-vol'),tempo=bar.querySelector('.rv-ctl-tempo'),parado=0;
-function mmss(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
-function pinta(el,p){el.style.setProperty('--p',(Math.max(0,Math.min(1,p))*100).toFixed(2)+'%');}
-function acorda(){f.classList.add('mexendo');clearTimeout(parado);if(!v.paused)parado=setTimeout(function(){f.classList.remove('mexendo');},2500);}
-function alterna(){if(v.paused)v.play();else v.pause();}
-function mostraSom(){var mudo=v.muted||v.volume===0;btSom.classList.toggle('mudo',mudo);btSom.setAttribute('aria-label',mudo?'Ligar o som':'Tirar o som');vol.value=mudo?0:v.volume;pinta(vol,mudo?0:v.volume);}
-bt.addEventListener('click',function(){f.classList.add('comecou');v.play();});
-v.addEventListener('click',alterna);btTocar.addEventListener('click',alterna);
-v.addEventListener('play',function(){f.classList.add('tocando','comecou');btTocar.setAttribute('aria-label','Pausar');acorda();});
-v.addEventListener('pause',function(){f.classList.remove('tocando');btTocar.setAttribute('aria-label','Tocar');acorda();});
-v.addEventListener('ended',function(){f.classList.remove('comecou','mexendo');pinta(pos,0);pos.value=0;v.load();});
-v.addEventListener('loadedmetadata',function(){tempo.textContent=mmss(v.currentTime)+' / '+mmss(v.duration);});
-v.addEventListener('timeupdate',function(){var d=v.duration||0;if(d){pos.value=Math.round(v.currentTime/d*1000);pinta(pos,v.currentTime/d);tempo.textContent=mmss(v.currentTime)+' / '+mmss(d);}});
-pos.addEventListener('input',function(){if(v.duration){v.currentTime=pos.value/1000*v.duration;pinta(pos,pos.value/1000);}acorda();});
-btSom.addEventListener('click',function(){if(v.muted||v.volume===0){v.muted=false;if(v.volume===0)v.volume=0.6;}else{v.muted=true;}mostraSom();});
-vol.addEventListener('input',function(){v.volume=+vol.value;v.muted=(+vol.value===0);mostraSom();acorda();});
-v.addEventListener('volumechange',mostraSom);
-btTela.addEventListener('click',function(){
-if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
-if(f.requestFullscreen)f.requestFullscreen();else if(f.webkitRequestFullscreen)f.webkitRequestFullscreen();else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen();});
-f.addEventListener('mousemove',acorda);f.addEventListener('touchstart',acorda,{passive:true});
-mostraSom();pinta(pos,0);
-})();</script>
-            </div>
-        </section>
-
-        <!-- IA no WhatsApp e integrações (18/12/2026): o miolo vem de _blog/inicio.mjs -->
-        <!-- IA:INICIO -->
-        <section id="ia" class="ia-zap">
-            <div class="container">
-                <div class="ia-zap-g">
-                    <div class="ia-zap-palco" data-animate>
-                        <span class="zf-selo">IA respondendo agora</span>
-                        <div class="zf" role="img" aria-label="Conversa no WhatsApp da VCA em que a IA responde e marca um horário">
-                            <div class="zf-tela" aria-hidden="true">
-                                <div class="zf-topo"><i><img src="/favicon-96.png" alt="" width="25" height="25" loading="lazy"></i><div>VCA Company<small>conta comercial</small></div></div>
-                                <div class="zf-msgs"></div>
-                                <div class="zf-campo">Mensagem</div>
-                            </div>
-                        </div>
-                        <span class="zf-selo b">Horário marcado na agenda</span>
-                    </div>
-                    <div class="ia-zap-txt" data-animate>
-                        <span class="hv-selo" data-ed="ia.selo">Inteligência artificial</span>
-                        <h2 class="section-title" data-ed="ia.titulo">Uma IA que responde os seus clientes no WhatsApp</h2>
-                        <p data-ed="ia.texto">Ela atende na hora, tira dúvidas, marca horário e chama a sua equipe quando o cliente precisa de uma pessoa. Tudo fica registrado no sistema.</p>
-                        <ul class="ia-zap-lista">
-                            <li data-ed="ia.item1">Responde em segundos, de dia, de noite e no fim de semana</li>
-                            <li data-ed="ia.item2">Marca, remarca e confirma horários direto na agenda</li>
-                            <li data-ed="ia.item3">Usa o WhatsApp oficial, pela API da Meta</li>
-                        </ul>
-                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." class="btn btn-primary" target="_blank" rel="noopener" data-cta="whatsapp"><span data-ed="ia.botao">Quero a IA no meu WhatsApp</span></a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+        <!-- Integrações (18/12/2026): o miolo vem de _blog/inicio.mjs. O vídeo institucional fica só na Sobre nós. -->
+        <!-- INTEGRA:INICIO -->
         <section id="integracoes" class="integra">
             <div class="container">
                 <div class="section-heading" data-animate>
@@ -532,23 +450,23 @@ mostraSom();pinta(pos,0);
                     <p class="section-subtitle" data-ed="integra.texto">O sistema conversa com as ferramentas do seu dia a dia. Você não precisa trocar o que já funciona.</p>
                 </div>
                 <div class="integra-g" data-animate>
-                    <div class="integra-c"><i style="--c:#25D366"><img src="https://cdn.simpleicons.org/whatsapp" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="W" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>WhatsApp Business</div>
-                    <div class="integra-c"><i style="--c:#E4405F"><img src="https://cdn.simpleicons.org/instagram" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="I" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Instagram</div>
-                    <div class="integra-c"><i style="--c:#0467DF"><img src="https://cdn.simpleicons.org/meta" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="M" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Meta Ads</div>
-                    <div class="integra-c"><i style="--c:#4285F4"><img src="https://cdn.simpleicons.org/googleads" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Google Ads</div>
-                    <div class="integra-c"><i style="--c:#4285F4"><img src="https://cdn.simpleicons.org/googlecalendar" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Google Agenda</div>
-                    <div class="integra-c"><i style="--c:#EA4335"><img src="https://cdn.simpleicons.org/gmail" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Gmail</div>
-                    <div class="integra-c"><i style="--c:#4285F4"><img src="https://cdn.simpleicons.org/googledrive" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Google Drive</div>
-                    <div class="integra-c"><i style="--c:#34A853"><img src="https://cdn.simpleicons.org/googlesheets" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="P" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Planilhas Google</div>
-                    <div class="integra-c"><i class="letra" style="--c:#0030B9">A</i>Asaas</div>
-                    <div class="integra-c"><i style="--c:#32BCAD"><img src="https://cdn.simpleicons.org/pix" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="P" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>Pix</div>
-                    <div class="integra-c"><i style="--c:#EA4B71"><img src="https://cdn.simpleicons.org/n8n" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="n" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>n8n</div>
-                    <div class="integra-c"><i class="letra" style="--c:#B8892B"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></i>Seu site</div>
+                    <div class="integra-c"><span class="marca"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/whatsapp-icon.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="W" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>WhatsApp Business</div>
+                    <div class="integra-c"><span class="marca"><img src="https://cdn.jsdelivr.net/gh/tandpfun/skill-icons@7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/Instagram.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="I" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>Instagram</div>
+                    <div class="integra-c"><span class="marca"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/meta-icon.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="M" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>Meta Ads</div>
+                    <div class="integra-c"><span class="marca"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/google-ads.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>Google Ads</div>
+                    <div class="integra-c"><span class="marca"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/google-calendar-2020.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>Google Agenda</div>
+                    <div class="integra-c"><span class="marca"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/google-gmail-2020.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>Gmail</div>
+                    <div class="integra-c"><span class="marca"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/google-drive-2020.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="G" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>Google Drive</div>
+                    <div class="integra-c"><span class="marca"><img src="https://fonts.gstatic.com/s/i/productlogos/sheets_2020q4/v8/web-96dp/logo_sheets_2020q4_color_2x_web_96dp.png" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="P" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>Planilhas Google</div>
+                    <div class="integra-c"><span class="marca uma-cor" style="--c:#32BCAD;--m:url(https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/pix.svg)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/pix.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="P" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>Pix</div>
+                    <div class="integra-c"><span class="marca"><img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/n8n-icon.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="n" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>n8n</div>
+                    <div class="integra-c"><span class="marca uma-cor" style="--c:#EA1D2C;--m:url(https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/ifood.svg)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/ifood.svg" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="i" onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"></span>iFood</div>
+                    <div class="integra-c"><span class="marca linha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>Seu site</div>
                 </div>
                 <p class="integra-nota" data-ed="integra.nota">Usa outra ferramenta? No diagnóstico gratuito a gente avalia a integração.</p>
             </div>
         </section>
-        <!-- IA:FIM -->
+        <!-- INTEGRA:FIM -->
 
         <!-- Process Section -->
         <section id="processo" class="steps-section">

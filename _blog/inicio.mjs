@@ -21,14 +21,6 @@ export const CAMPOS = [
   { g: "Início", k: "hero.botao2", r: "Segundo botão", p: "Agendar diagnóstico gratuito" },
   { g: "Início", k: "hero.nota", r: "Legenda da tela do sistema", p: "Demonstração do sistema da VCA com dados de exemplo." },
 
-  { g: "IA no WhatsApp", k: "ia.selo", r: "Selo", p: "Inteligência artificial" },
-  { g: "IA no WhatsApp", k: "ia.titulo", r: "Título", p: "Uma IA que responde os seus clientes no WhatsApp" },
-  { g: "IA no WhatsApp", k: "ia.texto", r: "Texto", t: "longo", p: "Ela atende na hora, tira dúvidas, marca horário e chama a sua equipe quando o cliente precisa de uma pessoa. Tudo fica registrado no sistema." },
-  { g: "IA no WhatsApp", k: "ia.item1", r: "Item 1", p: "Responde em segundos, de dia, de noite e no fim de semana" },
-  { g: "IA no WhatsApp", k: "ia.item2", r: "Item 2", p: "Marca, remarca e confirma horários direto na agenda" },
-  { g: "IA no WhatsApp", k: "ia.item3", r: "Item 3", p: "Usa o WhatsApp oficial, pela API da Meta" },
-  { g: "IA no WhatsApp", k: "ia.botao", r: "Botão", p: "Quero a IA no meu WhatsApp" },
-
   { g: "Integrações", k: "integra.selo", r: "Selo", p: "Integrações" },
   { g: "Integrações", k: "integra.titulo", r: "Título", p: "Conectado às plataformas que você já usa" },
   { g: "Integrações", k: "integra.texto", r: "Texto", t: "longo", p: "O sistema conversa com as ferramentas do seu dia a dia. Você não precisa trocar o que já funciona." },
@@ -175,45 +167,38 @@ export function blocoTopo() {
 </section>`;
 }
 
-const INTEGRACOES = [
-  ["whatsapp", "WhatsApp Business", "W", "#25D366"], ["instagram", "Instagram", "I", "#E4405F"], ["meta", "Meta Ads", "M", "#0467DF"], ["googleads", "Google Ads", "G", "#4285F4"],
-  ["googlecalendar", "Google Agenda", "G", "#4285F4"], ["gmail", "Gmail", "G", "#EA4335"], ["googledrive", "Google Drive", "G", "#4285F4"], ["googlesheets", "Planilhas Google", "P", "#34A853"],
-  [null, "Asaas", "A", "#0030B9"], ["pix", "Pix", "P", "#32BCAD"], ["n8n", "n8n", "n", "#EA4B71"], [null, "Seu site", IC.globo, "#B8892B"],
-];
-export function blocoIa() {
-  const logo = ([slug, nome, letra, cor]) => slug
-    ? `<div class="integra-c"><i style="--c:${cor}"><img src="https://cdn.simpleicons.org/${slug}" alt="" width="24" height="24" loading="lazy" decoding="async" data-l="${letra}" onerror="var p=this.parentNode;p.className='letra';p.textContent=this.dataset.l"></i>${nome}</div>`
-    : `<div class="integra-c"><i class="letra" style="--c:${cor}">${letra}</i>${nome}</div>`;
-  return `<section id="ia" class="ia-zap">
-    <div class="container">
-        <div class="ia-zap-g">
-            <div class="ia-zap-palco" data-animate>
-                <span class="zf-selo">IA respondendo agora</span>
-                <div class="zf" role="img" aria-label="Conversa no WhatsApp da VCA em que a IA responde e marca um horário">
-                    <div class="zf-tela" aria-hidden="true">
-                        <div class="zf-topo"><i><img src="${MARCA}" alt="" width="25" height="25" loading="lazy"></i><div>VCA Company<small>conta comercial</small></div></div>
-                        <div class="zf-msgs"></div>
-                        <div class="zf-campo">Mensagem</div>
-                    </div>
-                </div>
-                <span class="zf-selo b">Horário marcado na agenda</span>
-            </div>
-            <div class="ia-zap-txt" data-animate>
-                ${ed("span", "ia.selo", 'class="hv-selo"')}
-                ${ed("h2", "ia.titulo", 'class="section-title"')}
-                ${ed("p", "ia.texto")}
-                <ul class="ia-zap-lista">
-                    ${ed("li", "ia.item1")}
-                    ${ed("li", "ia.item2")}
-                    ${ed("li", "ia.item3")}
-                </ul>
-                <a href="${WA}" class="btn btn-primary" target="_blank" rel="noopener" data-cta="whatsapp">${ed("span", "ia.botao")}</a>
-            </div>
-        </div>
-    </div>
-</section>
+/* ---------- logos das plataformas ----------
+   Vêm de endereço público com a versão travada (nada de logo guardado no repositório). "cor" é para o desenho de uma
+   cor só (Pix e iFood): o arquivo entra como máscara e a cor oficial da marca preenche. Se a imagem não carregar,
+   aparece a inicial, discreta. Sem endereço = ícone de linha fina no dourado da VCA. */
+const GB = "https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/";
+const SK = "https://cdn.jsdelivr.net/gh/tandpfun/skill-icons@7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/";
+const SI = "https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/";
+const GO = "https://fonts.gstatic.com/s/i/productlogos/";
+export const MARCAS = {
+  whatsapp: { nome: "WhatsApp Business", img: GB + "whatsapp-icon.svg" },
+  instagram: { nome: "Instagram", img: SK + "Instagram.svg" },
+  meta: { nome: "Meta Ads", img: GB + "meta-icon.svg" },
+  googleads: { nome: "Google Ads", img: GB + "google-ads.svg" },
+  agenda: { nome: "Google Agenda", img: GB + "google-calendar-2020.svg" },
+  gmail: { nome: "Gmail", img: GB + "google-gmail-2020.svg" },
+  drive: { nome: "Google Drive", img: GB + "google-drive-2020.svg" },
+  planilhas: { nome: "Planilhas Google", img: GO + "sheets_2020q4/v8/web-96dp/logo_sheets_2020q4_color_2x_web_96dp.png" },
+  pix: { nome: "Pix", img: SI + "pix.svg", cor: "#32BCAD" },
+  n8n: { nome: "n8n", img: GB + "n8n-icon.svg" },
+  ifood: { nome: "iFood", img: SI + "ifood.svg", cor: "#EA1D2C" },
+  site: { nome: "Seu site", ic: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>' },
+};
+/* o desenho de uma marca: sem caixa nem fundo ao redor */
+export function logoMarca(m, nome = m.nome) {
+  if (!m.img) return `<span class="marca linha"><svg viewBox="0 0 24 24" aria-hidden="true">${m.ic}</svg></span>`;
+  const falhou = `onerror="var p=this.parentNode;p.className='marca letra';p.removeAttribute('style');p.textContent=this.dataset.l"`;
+  return `<span class="marca${m.cor ? " uma-cor" : ""}"${m.cor ? ` style="--c:${m.cor};--m:url(${m.img})"` : ""}><img src="${m.img}" alt="" width="44" height="44" loading="lazy" decoding="async" data-l="${esc(nome[0])}" ${falhou}></span>`;
+}
 
-<section id="integracoes" class="integra">
+const INTEGRACOES = ["whatsapp", "instagram", "meta", "googleads", "agenda", "gmail", "drive", "planilhas", "pix", "n8n", "ifood", "site"];
+export function blocoIntegra() {
+  return `<section id="integracoes" class="integra">
     <div class="container">
         <div class="section-heading" data-animate>
             ${ed("span", "integra.selo", 'class="hv-selo"')}
@@ -221,7 +206,7 @@ export function blocoIa() {
             ${ed("p", "integra.texto", 'class="section-subtitle"')}
         </div>
         <div class="integra-g" data-animate>
-            ${INTEGRACOES.map(logo).join("\n            ")}
+            ${INTEGRACOES.map((k) => `<div class="integra-c">${logoMarca(MARCAS[k])}${MARCAS[k].nome}</div>`).join("\n            ")}
         </div>
         ${ed("p", "integra.nota", 'class="integra-nota"')}
     </div>

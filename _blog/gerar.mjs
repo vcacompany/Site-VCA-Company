@@ -4,8 +4,8 @@
      blog/index.html    → www.vcacompany.com/blog
      blog/feed.xml      → RSS
      404.html, sitemap.xml e llms.txt na raiz
-     index.html         → os 3 artigos mais novos entre <!-- BLOG:INICIO --> e <!-- BLOG:FIM -->; e o topo, a seção da IA
-                          com as integrações e o rodapé, entre os marcadores TOPO, IA e RODAPE (textos em _blog/inicio.mjs)
+     index.html         → os 3 artigos mais novos entre <!-- BLOG:INICIO --> e <!-- BLOG:FIM -->; e o topo, as
+                          integrações e o rodapé, entre os marcadores TOPO, INTEGRA e RODAPE (textos em _blog/inicio.mjs)
      sobre-nos.html     → www.vcacompany.com/sobre-nos
    node _blog/gerar.mjs --campos   mostra a lista dos textos que o painel da VCA deixa editar (SITE_CAMPOS no app.jsx do painel)
    Uso: node _blog/gerar.mjs   (rodar na raiz do repositório ou em qualquer pasta; os caminhos saem deste arquivo) */
@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { NICHOS } from "./nichos.mjs";
 import { REVENDA } from "./revenda.mjs";
 import { TERMOS, PRIVACIDADE, EMAIL_CONTATO } from "./legais.mjs";
-import { CAMPOS, blocoTopo, blocoIa, rodapeNovo, mioloSobre } from "./inicio.mjs";
+import { CAMPOS, blocoTopo, blocoIntegra, rodapeNovo, mioloSobre } from "./inicio.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://www.vcacompany.com";
@@ -686,6 +686,7 @@ function paginaSobre() {
   const extra = [
     jsonLd({ "@context": "https://schema.org", "@type": "AboutPage", name: "Sobre a VCA Company", url, description: descricao, inLanguage: "pt-BR", about: { "@id": SITE + "/#organizacao" } }),
     migalha("Sobre nós", url),
+    jsonLd({"@context":"https://schema.org","@type":"VideoObject","name":"VCA Company: tecnologia para cada operação","description":"Sistemas personalizados, automações, inteligência artificial e integrações para restaurantes, clínicas, contabilidade, imobiliárias, comércio, indústrias e prestadores de serviços. A tecnologia deve se adaptar à sua empresa. Não o contrário.","thumbnailUrl":"https://www.vcacompany.com/videos/vca-institucional-capa.webp","contentUrl":"https://www.vcacompany.com/videos/vca-institucional.mp4","uploadDate":"2026-11-03","duration":"PT71S","inLanguage":"pt-BR","publisher":{"@id":"https://www.vcacompany.com/#organizacao"}}),
     '<link rel="stylesheet" href="/inicio.css">',
   ].map((x) => "    " + x).join("\n");
   return cabecaComum({ titulo, descricao, url, imagem: OG_PADRAO, extra }) + `
@@ -827,7 +828,7 @@ function blocosDoInicio() {
     html = html.slice(0, a + ini.length) + nl + txt + nl + recuo + html.slice(b);
   };
   poe("TOPO", blocoTopo(), "        ");
-  poe("IA", blocoIa(), "        ");
+  poe("INTEGRA", blocoIntegra(), "        ");
   poe("RODAPE", rodapeNovo(NICHOS, ""), "    ");
   fs.writeFileSync(idx, html, "utf8");
 }
