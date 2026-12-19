@@ -1,12 +1,15 @@
 /* Gera as imagens do site e do blog com o Edge (ou Chrome) sem janela:
      imagens/logo-vca.webp e .png → o logo oficial em 245×84 (o PNG original tem 1042×357 e 160 KB)
-     imagens/og-vca.png           → imagem de compartilhamento do site (1200×630)
+     imagens/og-vca.png, og-vca-en.png e og-vca-es.png → imagem de compartilhamento do site (1200×630)
      blog/og/<slug>.png           → imagem de compartilhamento de cada artigo (1200×630)
    Uso: node _blog/imagens.mjs   (depois rode node _blog/gerar.mjs para as páginas usarem as capas)
    Precisa do puppeteer-core: PUPPETEER=<caminho do puppeteer-core.js> e, se quiser, NAVEGADOR=<caminho do Edge/Chrome>. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import pt from "./textos/pt.mjs";
+import en from "./textos/en.mjs";
+import es from "./textos/es.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PUP = process.env.PUPPETEER;
@@ -32,40 +35,34 @@ fs.writeFileSync(path.join(RAIZ, "imagens/logo-vca.png"), Buffer.from(logo.png.s
 
 /* 2) imagens de compartilhamento 1200×630 */
 await p.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-const quadro = ({ etiqueta, titulo, sub, rodape }) => `<!doctype html><html><head><meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=block">
-<style>
+const base64 = (f, tipo) => `data:${tipo};base64,` + fs.readFileSync(path.join(RAIZ, f)).toString("base64");
+const geist = base64("fontes/geist-latin.woff2", "font/woff2"), rostos = Object.keys(pt.agentes.lista).map((id) => base64(`imagens/agentes/${id}.webp`, "image/webp"));
+/* o mesmo desenho do site: branco, Geist e o degradê âmbar. gente = os retratos dos agentes embaixo */
+const quadro = ({ etiqueta, titulo, gente }) => `<!doctype html><html><head><meta charset="utf-8"><style>
+  @font-face{font-family:Geist;src:url(${geist}) format("woff2");font-weight:100 900}
   *{margin:0;box-sizing:border-box}
-  body{width:1200px;height:630px;overflow:hidden;background:#0A0D13;color:#F4F6F9;font-family:"Plus Jakarta Sans",sans-serif;position:relative}
-  .brilho{position:absolute;inset:0;background:radial-gradient(900px 520px at 88% 112%,rgba(202,158,53,.30),transparent 60%),radial-gradient(700px 420px at -5% -20%,rgba(232,211,163,.10),transparent 60%)}
-  .grade{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
-  .caixa{position:absolute;inset:64px 72px;display:flex;flex-direction:column}
-  .logo{height:46px;width:auto;align-self:flex-start}
-  .etq{margin-top:auto;color:#D8B86B;font-weight:700;font-size:18px;letter-spacing:.32em;text-transform:uppercase}
-  h1{font-family:"Space Grotesk",sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin-top:18px;font-size:${titulo.length > 70 ? 50 : titulo.length > 48 ? 58 : 66}px;max-width:1000px}
-  .sub{margin-top:18px;color:#9AA4B2;font-size:24px;line-height:1.4;max-width:900px}
-  .pe{margin-top:34px;display:flex;align-items:center;gap:14px;color:#9AA4B2;font-size:20px;font-weight:600}
-  .pe i{width:36px;height:2px;background:linear-gradient(90deg,#CA9E35,#E8D3A3)}
-</style></head><body><div class="brilho"></div><div class="grade"></div>
-<div class="caixa"><img class="logo" src="${logo64}" alt="">
-<p class="etq">${esc(etiqueta)}</p><h1>${esc(titulo)}</h1>${sub ? `<p class="sub">${esc(sub)}</p>` : ""}
-<p class="pe"><i></i>${esc(rodape)}</p></div></body></html>`;
+  body{width:1200px;height:630px;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#FFF8EA 45%,#FFE0AE 82%,#FFC871 100%);color:#0A0A0A;font-family:Geist;padding:60px 72px;position:relative}
+  .topo{display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:500;letter-spacing:-.02em;color:#6A4A1C}
+  .topo img{height:46px}
+  h1{font-weight:600;letter-spacing:-.05em;line-height:1;text-wrap:balance;margin-top:${gente ? 58 : 110}px;font-size:${gente ? 84 : titulo.length > 70 ? 64 : titulo.length > 48 ? 74 : 86}px;max-width:1010px}
+  .gente{position:absolute;left:72px;right:72px;bottom:0;display:flex;gap:14px}
+  .gente img{flex:1;width:0;height:176px;object-fit:cover;object-position:50% 12%;border-radius:20px 20px 0 0}
+  .gente img:nth-child(odd){transform:translateY(22px)}
+</style></head><body><div class="topo"><img src="${logo64}" alt=""><span>${esc(etiqueta)}</span></div><h1>${esc(titulo)}</h1>${gente ? `<div class="gente">${rostos.map((r) => `<img src="${r}" alt="">`).join("")}</div>` : ""}</body></html>`;
 const foto = async (html, destino) => {
   await p.setContent(html, { waitUntil: "load", timeout: 60000 });
-  await p.evaluate(() => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 8000))]));
-  const ok = await p.evaluate(() => document.fonts.check('500 40px "Space Grotesk"'));
-  if (!ok) console.warn("aviso: a fonte Space Grotesk não carregou em " + destino);
+  if (!await p.evaluate(async () => { await document.fonts.load('600 40px Geist'); await Promise.all([...document.images].map((i) => i.decode())); return document.fonts.check('600 40px Geist'); })) throw new Error("a fonte Geist não carregou em " + destino);
   fs.mkdirSync(path.dirname(destino), { recursive: true });
   await p.screenshot({ path: destino, type: "png" });
 };
-await foto(quadro({ etiqueta: "VCA Company", titulo: "Sistemas, automação e CRM com IA para empresas", sub: "Atendimento, vendas e gestão no automático, para qualquer nicho.", rodape: "vcacompany.com · Caraguatatuba e todo o Brasil" }), path.join(RAIZ, "imagens/og-vca.png"));
+for (const T of [pt, en, es]) await foto(quadro({ etiqueta: "vcacompany.com", titulo: T.hero.titulo + " " + T.hero.destaque, gente: true }), path.join(RAIZ, `imagens/og-vca${T.cod === "pt" ? "" : "-" + T.cod}.png`));
 
 for (const f of fs.readdirSync(path.join(RAIZ, "_blog/posts")).filter((f) => f.endsWith(".md"))) {
   const cab = fs.readFileSync(path.join(RAIZ, "_blog/posts", f), "utf8").replace(/\r\n/g, "\n").split("\n---\n")[0];
   const m = {}; for (const l of cab.split("\n")) { const i = l.indexOf(":"); if (i > 0) m[l.slice(0, i).trim()] = l.slice(i + 1).trim().replace(/^"(.*)"$/, "$1"); }
-  await foto(quadro({ etiqueta: "Blog · " + m.categoria, titulo: m.titulo, rodape: "vcacompany.com/blog" }), path.join(RAIZ, "blog/og", m.slug + ".png"));
+  if (fs.existsSync(path.join(RAIZ, "blog/og", m.slug + ".jpg"))) continue;   // artigo do agente: usa a foto de capa cortada
+  await foto(quadro({ etiqueta: "Blog · " + m.categoria, titulo: m.titulo }), path.join(RAIZ, "blog/og", m.slug + ".png"));
   console.log("capa:", m.slug);
 }
 await nav.close();
-console.log("ok — logo-vca.webp/png, og-vca.png e capas do blog");
+console.log("ok: logo-vca.webp/png, og-vca.png e capas do blog");
