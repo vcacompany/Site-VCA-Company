@@ -14,8 +14,8 @@
   --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --bg: #0D0C0A; --fg: #F6F4EE; --fg2: #A8A399; --linha: #28251F; --linha2: #3D382E; --suave: #14120F; --suave2: #1C1915; --cartao: #131210;
   --ouro: #CA9E35; --ouro-txt: #E2C069; --ouro-linha: rgba(202, 158, 53, .38); --verde: #4ADE80; --erro: #FF8A80;
-  /* botão: o degradê que o João mandou (19/12/2026), da esquerda para a direita, letra creme. border-box: sem isso a cor repete na borda */
-  --bt: linear-gradient(90deg, #D3AE58 0%, #D7B666 50%, #E1C88C 75%, #E2CB92 100%) border-box; --bt-txt: #FFF8ED;
+  /* botão: o degradê que o João mandou (19/12/2026), da esquerda para a direita, e letra em um preto macio que puxa para o dourado. border-box: sem isso a cor repete na borda */
+  --bt: linear-gradient(90deg, #D3AE58 0%, #D7B666 50%, #E1C88C 75%, #E2CB92 100%) border-box; --bt-txt: #3F3420;
   /* tipografia: espaço entre letras por tamanho (título grande, título, subtítulo, rótulo); texto corrido é sempre 0 */
   --ap-g: -0.035em; --ap-m: -0.028em; --ap-p: -0.018em; --ap-mini: -0.01em;
   --sombra: none; --sombra-g: 0 24px 60px -24px rgba(0, 0, 0, .55);

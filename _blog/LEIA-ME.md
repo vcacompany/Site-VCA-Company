@@ -117,7 +117,7 @@ Minimalista: fundo branco, letra preta, muito espaço e o dourado só onde condu
 em dourado bem claro). O início segue a referência que o João deu: texto à esquerda e a tela real do sistema aparecendo à direita.
 
 **Botão principal**: o degradê que o João mandou em 19/12/2026, da esquerda para a direita (#D3AE58 0%, #D7B666 50%, #E1C88C 75%, #E2CB92 100%),
-com letra creme (#FFF8ED) e canto de 12px. Só ele: sem brilho, relevo, sombra dourada nem outro degradê, que ele recusou no mesmo dia; o teste
+com letra em um preto macio (#3F3420, contraste de 5,6 para cima) e canto de 12px. Só ele: sem brilho, relevo, sombra dourada nem outro degradê, que ele recusou no mesmo dia; o teste
 `tela` confere. O preto da marca, no texto e nos títulos, é #2F2A23. Título não tem palavra em degradê.
 
 **Cabeçalho**: logo, menu logo depois e as ações na ponta; sem linha embaixo e meio transparente ao rolar. A tela do início mostra "Sua marca".
