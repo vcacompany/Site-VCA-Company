@@ -15,10 +15,11 @@ const escurecer = async (C) => { await C.pg.evaluate(() => { const b = [...docum
 
 /* cada foto: nicho, página do painel e, se precisar, o que fazer antes do clique */
 const FOTOS = [
-  { nome: "topo", nicho: "clinicas", pagina: "dashboard", antes: async (C) => { await C.pg.mouse.move(30, 748); await C.dorme(900); } },
-  { nome: "visao", nicho: "clinicas", pagina: "dashboard" },
-  { nome: "topo-escuro", nicho: "clinicas", pagina: "dashboard", antes: async (C) => { await escurecer(C); await C.pg.mouse.move(30, 748); await C.dorme(900); } },
-  { nome: "visao-escuro", nicho: "clinicas", pagina: "dashboard", antes: async (C) => { await escurecer(C); await C.pg.mouse.move(900, 20); await C.dorme(900); } },
+  // marca: o nome que aparece no lugar da clínica de exemplo nas telas do início do site
+  { nome: "topo", nicho: "clinicas", pagina: "dashboard", marca: "Sua marca", antes: async (C) => { await C.pg.mouse.move(30, 748); await C.dorme(900); } },
+  { nome: "visao", nicho: "clinicas", pagina: "dashboard", marca: "Sua marca" },
+  { nome: "topo-escuro", nicho: "clinicas", pagina: "dashboard", marca: "Sua marca", antes: async (C) => { await escurecer(C); await C.pg.mouse.move(30, 748); await C.dorme(900); } },
+  { nome: "visao-escuro", nicho: "clinicas", pagina: "dashboard", marca: "Sua marca", antes: async (C) => { await escurecer(C); await C.pg.mouse.move(900, 20); await C.dorme(900); } },
   { nome: "chat", nicho: "clinicas", pagina: "whatsapp", antes: async (C) => { await C.conversa(); } },
   { nome: "agenda", nicho: "clinicas", pagina: "calendario" },
   { nome: "crm", nicho: "clinicas", pagina: "crm" },
@@ -42,7 +43,7 @@ const FOTOS = [
   { nome: "rest-caixa", nicho: "restaurantes", pagina: "caixa" },
   { nome: "rest-prazo", nicho: "restaurantes", pagina: "clientes" },
   { nome: "sem-internet", nicho: "restaurantes", pagina: "mesas", antes: async (C) => { await C.pg.evaluate(() => { Object.defineProperty(navigator, "onLine", { get: () => false, configurable: true }); window.dispatchEvent(new Event("offline")); }); await C.dorme(1200); } },
-  { nome: "celular-visao", nicho: "clinicas", pagina: "dashboard", larg: 390, alt: 800 },
+  { nome: "celular-visao", nicho: "clinicas", pagina: "dashboard", marca: "Sua marca", larg: 390, alt: 800 },
   { nome: "celular-assistente", nicho: "clinicas", pagina: "assistente", larg: 390, alt: 800, antes: async (C) => { await C.perguntar("Quem vem hoje?"); } },
   { nome: "celular-chat", nicho: "clinicas", pagina: "whatsapp", larg: 390, alt: 800 },
 ];
@@ -73,7 +74,7 @@ function completar(db) {
 const TIPO = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".gif": "image/gif", ".json": "application/json", ".webmanifest": "application/manifest+json", ".ico": "image/x-icon", ".webp": "image/webp", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
 
 async function umNicho(nav, nicho, lista) {
-  const db = montar(nicho); completar(db); const cli = db.clients[0], DESVIO = HORA(nicho) - Date.now();
+  const db = montar(nicho); completar(db); const cli = db.clients[0], NOME = cli.name, DESVIO = HORA(nicho) - Date.now();
   const consulta = (caminho) => {
     const [tab, q] = caminho.split("?"); let l = (db[tab] || []).slice(); const u = new URLSearchParams(q || "");
     for (const [k, v] of u) { const m = /^(eq|gte|lte|gt|lt)\.(.*)$/.exec(v); if (!m || ["select", "order", "limit", "offset"].includes(k)) continue; const [, op, x] = m;
@@ -107,6 +108,7 @@ async function umNicho(nav, nicho, lista) {
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok)); const base = "http://localhost:" + srv.address().port;
   try {
     for (const f of lista) {
+      cli.name = f.marca || NOME;
       const pg = await nav.newPage(), erros = []; await pg.setViewport({ width: f.larg || 1440, height: f.alt || 900, deviceScaleFactor: 2, isMobile: (f.larg || 1440) < 800, hasTouch: (f.larg || 1440) < 800 });
       pg.on("pageerror", (e) => erros.push(e.message.slice(0, 120)));
       await pg.setRequestInterception(true);
@@ -126,7 +128,9 @@ async function umNicho(nav, nicho, lista) {
       const C = { pg, dorme, calma,
         async conversa() { const P = db.__roteiro.conversa; await calma(); for (const x of P.falas.slice(1)) await pg.evaluate((x, P, cid) => window.__db.clinic_messages.push({ id: "ao-vivo-" + Math.random(), client_id: cid, contact: P.fone, contact_name: P.nome, direction: x[0] === "c" ? "in" : "out", body: x.slice(2), created_at: new Date().toISOString() }), x, P, cli.id), await dorme(500); await dorme(900); },
         async perguntar(t) { await pg.waitForSelector(".asp-caixa textarea"); await pg.click(".asp-caixa textarea"); await pg.keyboard.type(t); await pg.click(".asp-enviar"); await dorme(3500); } };
+      if (f.marca) await pg.addStyleTag({ content: "aside button,aside a{pointer-events:none!important}" });   // o menu abre com o mouse, mas nenhum item fica realçado
       await calma(); if (f.antes) await f.antes(C); await calma(); await dorme(500);
+      if (f.marca) await pg.evaluate(() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.nodeValue.trim() === "SU") w.currentNode.nodeValue = "SM"; });   // a sigla de "Sua marca"
       await pg.screenshot({ path: path.join(SAIDA, f.nome + ".png") });
       console.log(f.nome + " ok" + (erros.length ? " | erros: " + erros.slice(0, 2).join(" ; ") : "")); await pg.close();
     }

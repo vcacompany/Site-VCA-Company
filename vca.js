@@ -36,7 +36,6 @@
 
   /* ---------- topo, menus e menu do celular ---------- */
   var topo = um('#topo');
-  if (topo) { var rolou = function () { topo.classList.toggle('rolou', w.scrollY > 8); }; rolou(); w.addEventListener('scroll', rolou, { passive: true }); }
   var menus = todos('.topo .mn'), podeMouse = w.matchMedia && matchMedia('(hover: hover)').matches;
   function abre(m, sim) { m.classList.toggle('aberto', sim); m.firstElementChild.setAttribute('aria-expanded', String(sim)); }
   menus.forEach(function (m) {

@@ -35,7 +35,7 @@
 .vc-op { padding: 10px 17px; border: 1px solid var(--linha2); border-radius: 12px; background: var(--cartao); font-size: 15px; font-weight: 500; line-height: 1.3; text-align: left; transition: border-color .15s ease, background-color .15s ease; }
 .vc-op:hover { border-color: var(--fg2); }
 .vc-op.forte { background: var(--bt); border-color: transparent; color: var(--bt-txt); font-weight: 500; }
-.vc-op.forte:hover { background: var(--bt-h); border-color: transparent; }
+.vc-op.forte:hover { background: var(--bt); border-color: transparent; filter: brightness(.965); }
 .vc-op.leve { border-color: transparent; background: none; color: var(--fg2); text-decoration: underline; text-decoration-color: var(--linha2); text-underline-offset: 4px; padding-inline: 8px; }
 .vc-op.leve:hover { color: var(--fg); }
 .vc-op[disabled] { opacity: .5; cursor: default; transform: none; }
@@ -47,7 +47,7 @@
 .vc-form input::placeholder { color: var(--fg2); opacity: .75; }
 .vc-manda { position: absolute; right: 12px; bottom: 14px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--bt); color: var(--bt-txt); font-size: 19px; transition: opacity .2s ease, transform .2s ease; }
 .vc-manda[disabled] { opacity: .28; cursor: default; }
-.vc-manda:not([disabled]):hover { background: var(--bt-h); }
+.vc-manda:not([disabled]):hover { filter: brightness(.965); }
 .vc-erro { min-height: 20px; margin-top: 8px; font-size: 14px; color: var(--erro); }
 .vc-site { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 

@@ -14,8 +14,8 @@
   --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --bg: #0D0C0A; --fg: #F6F4EE; --fg2: #A8A399; --linha: #28251F; --linha2: #3D382E; --suave: #14120F; --suave2: #1C1915; --cartao: #131210;
   --ouro: #CA9E35; --ouro-txt: #E2C069; --ouro-linha: rgba(202, 158, 53, .38); --verde: #4ADE80; --erro: #FF8A80;
-  /* botão: o dourado claro da VCA, liso */
-  --bt: #D8B86B; --bt-h: #E2CB8E; --bt-txt: #17150F;
+  /* botão: o degradê que o João mandou (19/12/2026), da esquerda para a direita, letra creme. border-box: sem isso a cor repete na borda */
+  --bt: linear-gradient(90deg, #D3AE58 0%, #D7B666 50%, #E1C88C 75%, #E2CB92 100%) border-box; --bt-txt: #FFF8ED;
   /* tipografia: espaço entre letras por tamanho (título grande, título, subtítulo, rótulo); texto corrido é sempre 0 */
   --ap-g: -0.035em; --ap-m: -0.028em; --ap-p: -0.018em; --ap-mini: -0.01em;
   --sombra: none; --sombra-g: 0 24px 60px -24px rgba(0, 0, 0, .55);
@@ -23,10 +23,9 @@
   color-scheme: dark;
 }
 html[data-theme="light"] {
-  --bg: #FFFFFF; --fg: #17150F; --fg2: #67645D; --linha: #EEEDE9; --linha2: #E2E0DA; --suave: #FAF9F6; --suave2: #F4F2ED; --cartao: #FFFFFF;
+  --bg: #FFFFFF; --fg: #2F2A23; --fg2: #67645D; --linha: #EEEDE9; --linha2: #E2E0DA; --suave: #FAF9F6; --suave2: #F4F2ED; --cartao: #FFFFFF;
   --ouro: #CA9E35; --ouro-txt: #86651A; --ouro-linha: rgba(202, 158, 53, .42); --verde: #15803D; --erro: #B42318;
-  --bt-h: #CFAC58;
-  --sombra: none; --sombra-g: 0 24px 60px -28px rgba(23, 21, 15, .2);
+  --sombra: none; --sombra-g: 0 24px 60px -28px rgba(47, 42, 35, .2);
   color-scheme: light;
 }
 
@@ -56,9 +55,9 @@ ul, ol { padding: 0; }
 html[data-theme="light"] .so-escuro, html:not([data-theme="light"]) .so-claro { display: none !important; }
 
 /* ---------- botões: lisos, um dourado só ---------- */
-.bt { --h: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: var(--h); padding: 0 26px; border: 1px solid transparent; border-radius: 12px; font-size: 16px; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color .2s ease, border-color .2s ease; }
+.bt { --h: 52px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: var(--h); padding: 0 26px; border: 1px solid transparent; border-radius: 12px; font-size: 16px; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; transition: filter .2s ease, border-color .2s ease; }
 .bt-p { background: var(--bt); color: var(--bt-txt); }
-.bt-p:hover { background: var(--bt-h); }
+.bt-p:hover { filter: brightness(.965); }
 .bt-s { background: var(--cartao); border-color: var(--linha2); color: var(--fg); }
 .bt-s:hover { border-color: var(--fg2); }
 .bt-m { --h: 42px; padding: 0 18px; font-size: 15px; }
@@ -70,9 +69,11 @@ html[data-theme="light"] .so-escuro, html:not([data-theme="light"]) .so-claro { 
 .seta:hover .ic { transform: translateX(4px); }
 
 /* ---------- topo: uma barra simples, com um fio embaixo ao rolar ---------- */
-.topo { position: fixed; inset: 0 0 auto; z-index: 1000; border-bottom: 1px solid transparent; background: color-mix(in srgb, var(--bg) 90%, transparent); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); transition: border-color .25s ease; }
-.topo-l { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: var(--topo); gap: 20px; }
-.topo.rolou { border-color: var(--linha); }
+.topo { position: fixed; inset: 0 0 auto; z-index: 1000; }
+/* o fundo meio transparente some aos poucos embaixo: sem linha e sem cortar o texto que passa */
+.topo::before { content: ""; position: absolute; inset: 0 0 -26px; z-index: -1; pointer-events: none; background: color-mix(in srgb, var(--bg) 72%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent); mask-image: linear-gradient(180deg, #000 58%, transparent); }
+/* logo, menu logo depois e as ações na ponta direita */
+.topo-l { display: grid; grid-template-columns: auto 1fr auto; align-items: center; height: var(--topo); gap: 28px; }
 .logo { display: flex; flex: none; justify-self: start; }
 .logo img { height: 32px; width: auto; }
 .topo-nav { display: flex; align-items: center; gap: 2px; }
@@ -476,8 +477,8 @@ html.conversa .vico { opacity: 0; pointer-events: none; }
 .sb-video { position: relative; margin: 16px auto 0; padding: 8px; border: 1px solid var(--linha2); border-radius: 20px; background: var(--cartao); box-shadow: var(--sombra-g); }
 .sb-video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; background: #000; }
 .sb-video button { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 9%; }
-.sb-video button span { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 12px; background: var(--bt); color: var(--bt-txt); font-weight: 500; transition: background-color .2s ease; }
-.sb-video button:hover span { background: var(--bt-h); }
+.sb-video button span { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 12px; background: var(--bt); color: var(--bt-txt); font-weight: 500; transition: filter .2s ease; }
+.sb-video button:hover span { filter: brightness(.965); }
 .sb-video.tocando button { display: none; }
 .sb-fatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 72px 0 8px; }
 .sb-fatos p { padding-left: 24px; border-left: 1px solid var(--ouro-linha); font-size: 17px; line-height: 1.5; }

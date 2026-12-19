@@ -41,7 +41,7 @@ const geist = base64("fontes/geist-latin.woff2", "font/woff2"), telaInicial = ba
 const quadro = ({ etiqueta, titulo, destaque = "", tela }) => `<!doctype html><html><head><meta charset="utf-8"><style>
   @font-face{font-family:Geist;src:url(${geist}) format("woff2");font-weight:100 900}
   *{margin:0;box-sizing:border-box}
-  body{width:1200px;height:630px;overflow:hidden;background:#fff;color:#17150F;font-family:Geist;padding:60px 72px;position:relative}
+  body{width:1200px;height:630px;overflow:hidden;background:#fff;color:#2F2A23;font-family:Geist;padding:60px 72px;position:relative}
   .topo{display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:500;letter-spacing:-.02em;color:#86651A}
   .topo img{height:46px}
   h1{font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance;margin-top:${tela ? 44 : 110}px;font-size:${tela ? 70 : titulo.length > 70 ? 64 : titulo.length > 48 ? 74 : 86}px;max-width:1010px}
