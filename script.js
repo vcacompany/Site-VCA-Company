@@ -81,25 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     initIcons();
 
-    // 2. Intelligent Video Playback (Play only when in viewport, pause when out)
-    const videoObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            const video = entry.target;
-            if (entry.isIntersecting) {
-                video.play().catch(error => {
-                    console.log("Auto-play prevented: ", error);
-                });
-            } else {
-                video.pause();
-            }
-        });
-    }, { threshold: 0.15 });
-
-    // o vídeo com tocador próprio (.rv-video, 03/11) só toca quando a pessoa aperta o botão
-    document.querySelectorAll('video').forEach(video => {
-        if (video.closest('.rv-video')) return;
-        videoObserver.observe(video);
-    });
+    // 2. (Removido em 19/12/2026) Os vídeos da demonstração são tocados só pelo inicio.js: tocar todos daqui baixava os sete de uma vez e ignorava quem pediu menos movimento.
 
     // 3. Set Current Year in Footer
     const yearElement = document.getElementById('year');

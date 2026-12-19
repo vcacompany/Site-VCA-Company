@@ -63,17 +63,17 @@ const linhaFina = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
 export const DEMOS = [
   { id: "clinicas", aba: "Clínicas", slug: "sistema-para-clinicas", frase: "Visão geral, CRM, agenda, a IA respondendo um paciente e o assistente.",
     ic: '<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>' },
-  { id: "restaurantes", aba: "Restaurantes", slug: "sistema-para-restaurantes", frase: "O QR Code da mesa, o pedido na cozinha, as mesas e o caixa.",
+  { id: "restaurantes", aba: "Restaurantes", slug: "sistema-para-restaurantes", frase: "As mesas, o pedido do QR Code chegando na cozinha, o caixa do dia e o assistente.",
     ic: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
-  { id: "advocacia", aba: "Advocacia", slug: "sistema-para-advocacia", frase: "Processos, próximos prazos, agenda e a triagem pelo WhatsApp.",
+  { id: "advocacia", aba: "Advocacia", slug: "sistema-para-advocacia", frase: "Processos, prazos, agenda, a triagem pelo WhatsApp e o assistente.",
     ic: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>' },
-  { id: "contabilidade", aba: "Contabilidade", slug: "sistema-para-contabilidade", frase: "Impostos, certidões, documentos e os clientes do escritório.",
+  { id: "contabilidade", aba: "Contabilidade", slug: "sistema-para-contabilidade", frase: "Impostos, certidões, obrigações e o assistente com o resumo do escritório.",
     ic: '<rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01"/><path d="M12 11h.01"/><path d="M16 11h.01"/><path d="M8 15h.01"/><path d="M12 15h.01"/><path d="M16 15v3"/><path d="M8 18h4"/>' },
-  { id: "estetica", aba: "Estética", slug: "sistema-para-clinicas-de-estetica", frase: "Agenda por profissional, CRM e a IA marcando o horário.",
+  { id: "estetica", aba: "Estética", slug: "sistema-para-clinicas-de-estetica", frase: "CRM, agenda por profissional, a IA marcando o horário e o assistente.",
     ic: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>' },
-  { id: "eventos", aba: "Eventos", slug: "sistema-para-casa-de-eventos", frase: "Orçamentos no CRM, visitas marcadas pela IA e o financeiro.",
+  { id: "eventos", aba: "Eventos", slug: "sistema-para-casa-de-eventos", frase: "Orçamentos no CRM, a IA marcando a visita, a agenda e o assistente.",
     ic: '<path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>' },
-  { id: "lojas", aba: "Lojas", slug: "", frase: "Venda no balcão, estoque por tamanho e cor e o caixa do dia.",
+  { id: "lojas", aba: "Lojas", slug: "", frase: "Venda no balcão, estoque por tamanho e cor, o caixa do dia e o assistente.",
     ic: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
 ];
 const arqDemo = (id, ext) => new URL(id + "." + ext, MIDIA);
