@@ -4183,42 +4183,66 @@ html[data-theme="light"] .logo-img-dark { display: none; }
   .rv-ctl-tempo { min-width: 0; font-size: 11px; }
 }
 
-/* ============ RODAPÉ NOVO (18/12/2026) ============
-   Pedido do João, com o rodapé da Honorfy de referência: bloco na cor da marca com logo, frase e botão,
-   colunas de links, a frase grande no meio, as linhas legais e a faixa das redes embaixo.
+/* ============ BOTÃO DO ESPECIALISTA (18/12/2026) ============
+   O João: "eu quero um mais top, mais chamativo". Dourado em degradê, com o ícone do WhatsApp em um círculo claro,
+   uma luz que atravessa de tempos em tempos e uma sombra dourada que respira. Só transform e opacity se mexem. */
+.btn-esp { position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center; gap: 0.9rem; min-height: 64px; padding: 0.55rem 1.7rem 0.55rem 0.6rem; border-radius: 999px; background: linear-gradient(115deg, #C2912C 0%, #DDB660 38%, #F3DFA6 58%, #D3A544 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(120, 82, 10, 0.28), 0 18px 34px -16px rgba(176, 127, 34, 0.75); color: #1B1505; font-family: var(--font-sans); font-size: 1.08rem; font-weight: 700; letter-spacing: -0.005em; line-height: 1.2; text-decoration: none; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); -webkit-tap-highlight-color: transparent; }
+.btn-esp::before { content: ""; position: absolute; z-index: -2; inset: 10px 14px -10px; border-radius: 999px; background: linear-gradient(115deg, #C2912C, #F0D998); filter: blur(22px); opacity: 0.5; animation: esp-respira 3.6s ease-in-out infinite; }
+.btn-esp-luz { position: absolute; z-index: -1; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.btn-esp-luz::before { content: ""; position: absolute; top: -40%; bottom: -40%; left: 0; width: 34%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: translateX(-160%) rotate(16deg); animation: esp-luz 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.btn-esp-ic { display: grid; place-items: center; flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; background: #fff; box-shadow: 0 6px 14px -6px rgba(92, 64, 8, 0.6); color: #B07F22; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.btn-esp-ic svg { width: 25px; height: 25px; }
+.btn-esp-seta { flex: 0 0 auto; width: 20px; height: 20px; transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.btn-esp:hover { transform: translateY(-3px); }
+.btn-esp:hover .btn-esp-seta { transform: translateX(5px); }
+.btn-esp:hover .btn-esp-ic { transform: scale(1.06); }
+.btn-esp:active { transform: translateY(-1px) scale(0.985); }
+.btn-esp:focus-visible { outline: 2px solid #8A6A1C; outline-offset: 4px; }
+@keyframes esp-respira { 0%, 100% { opacity: 0.4; transform: scale(0.97); } 50% { opacity: 0.75; transform: scale(1.02); } }
+@keyframes esp-luz { 0%, 45% { transform: translateX(-160%) rotate(16deg); } 80%, 100% { transform: translateX(420%) rotate(16deg); } }
+@media (max-width: 480px) { .btn-esp { width: 100%; max-width: 340px; min-height: 60px; padding-right: 1.1rem; font-size: 1rem; gap: 0.7rem; } .btn-esp-ic { width: 44px; height: 44px; } .btn-esp > [data-ed] { flex: 1; text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .btn-esp::before, .btn-esp-luz::before { animation: none; } .btn-esp, .btn-esp-ic, .btn-esp-seta { transition: none; } }
+
+/* ============ RODAPÉ CLARO (18/12/2026) ============
+   O João: "faça claro, faça branco, um degradê branco" e o lema "em uma fonte melhor", sem os pontos.
+   Branco perolado, texto escuro e só os detalhes em dourado. No tema escuro ele acompanha a página.
    O HTML sai de _blog/inicio.mjs (rodapeNovo) e é o mesmo em todas as páginas. */
-html .site-footer.rodape2 { padding: 0; background: none; }
+html .site-footer.rodape2 { padding: 0; background: none; border-top: 0; }
+.rodape2 { --rd-texto: #14171E; --rd-suave: #5A6270; --rd-linha: rgba(20, 23, 30, 0.09); --rd-ouro: #8A6A1C; --rd-lema: linear-gradient(100deg, #A87920 0%, #D2A548 34%, #EBD08C 52%, #CB9B3A 72%, #A87920 100%); }
+html:not([data-theme="light"]) .rodape2 { --rd-texto: #F4F6F9; --rd-suave: #A1A1AA; --rd-linha: rgba(255, 255, 255, 0.09); --rd-ouro: #D8B86B; }
 .rodape2 a { color: inherit; text-decoration: none; }
-.rodape2 .rd-bloco { position: relative; overflow: hidden; padding: 4.5rem 0 2.25rem; background: linear-gradient(135deg, #B8892B 0%, #CA9E35 42%, #E3C77F 100%); color: #1B1505; }
-.rodape2 .rd-bloco::before { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 80% at 88% 0%, rgba(255, 255, 255, 0.34), transparent 60%); pointer-events: none; }
+.rodape2 .rd-bloco { position: relative; overflow: hidden; padding: 5rem 0 1.75rem; color: var(--rd-texto); background: radial-gradient(70% 60% at 50% 100%, #F6F1E6 0%, rgba(246, 241, 230, 0) 72%), linear-gradient(180deg, #FFFFFF 0%, #FDFCFA 55%, #F8F5EE 100%); }
+.rodape2 .rd-bloco::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(202, 158, 53, 0.55), transparent); pointer-events: none; }
+html:not([data-theme="light"]) .rodape2 .rd-bloco { background: radial-gradient(70% 60% at 50% 100%, rgba(216, 184, 107, 0.09), transparent 72%), linear-gradient(180deg, #0F0F10 0%, #121213 100%); }
 .rodape2 .rd-bloco .container { position: relative; }
-.rodape2 .rd-topo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.25rem; }
+.rodape2 .rd-topo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.25rem; }
 .rodape2 .rd-marca { grid-column: 1 / -1; }
 /* no celular: Navegação e Sistemas lado a lado; Fale conosco e Legal na largura toda (o e-mail não quebra no meio) */
 @media (max-width: 639px) {
   .rodape2 .rd-topo > :nth-child(4), .rodape2 .rd-topo > :nth-child(5) { grid-column: 1 / -1; }
 }
 @media (min-width: 640px) {
-  .rodape2 .rd-topo { gap: 2.5rem; }
+  .rodape2 .rd-topo { gap: 2.75rem; }
 }
-@media (min-width: 1024px) {
-  .rodape2 .rd-topo { grid-template-columns: 1.8fr 1fr 1.15fr 1.3fr 0.8fr; }
+@media (min-width: 1100px) {
+  .rodape2 .rd-topo { grid-template-columns: minmax(0, 1.7fr) auto auto auto auto; column-gap: clamp(1.75rem, 3.4vw, 4rem); }
   .rodape2 .rd-marca { grid-column: auto; }
 }
-.rodape2 .rd-logo { display: inline-flex; align-items: center; padding: 0.7rem 1.1rem; border-radius: 16px; background: #fff; box-shadow: 0 14px 30px -18px rgba(27, 21, 5, 0.6); }
-.rodape2 .rd-logo img { height: 34px; width: auto; }
-.rodape2 .rd-frase { margin: 1.4rem 0 1.6rem; max-width: 24rem; font-size: 1rem; line-height: 1.65; color: #2A2109; }
-.rodape2 .rd-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0.8rem 1.6rem; border-radius: 999px; background: #14110A; color: #fff; font-weight: 600; font-size: 0.95rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
-.rodape2 .rd-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -16px rgba(20, 17, 10, 0.8); }
-.rodape2 .rd-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.45rem; }
-.rodape2 .rd-col p { margin-bottom: 0.45rem; font-family: var(--font-display); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #2E2408; }
-.rodape2 .rd-col a { padding: 0.2rem 0; font-size: 0.95rem; color: #1B1505; overflow-wrap: anywhere; }
-.rodape2 .rd-col a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.rodape2 .rd-lema { margin: 4rem 0 2.25rem; text-align: center; font-family: var(--font-display); font-size: clamp(2.1rem, 7vw, 5.5rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; color: #1B1505; text-wrap: balance; }
-.rodape2 .rd-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(27, 21, 5, 0.22); font-size: 0.82rem; color: #2A2109; text-align: center; }
-.rodape2 .rd-redes { padding: 1.5rem 0; background: var(--color-card); border-top: 1px solid var(--color-white-05); }
-.rodape2 .rd-redes .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.9rem 1.25rem; }
-.rodape2 .rd-redes p { font-size: 0.92rem; font-weight: 500; color: var(--color-text-sec); }
+.rodape2 .rd-logo { display: inline-flex; align-items: center; }
+.rodape2 .rd-logo img { height: 40px; width: auto; }
+.rodape2 .rd-frase { margin: 1.4rem 0 1.75rem; max-width: 23rem; font-size: 1rem; line-height: 1.7; color: var(--rd-suave); text-wrap: pretty; }
+.rodape2 .btn-esp { min-height: 56px; font-size: 1rem; gap: 0.75rem; padding-right: 1.4rem; white-space: nowrap; color: #1B1505; }
+.rodape2 .btn-esp-ic { width: 42px; height: 42px; }
+.rodape2 .btn-esp-ic svg { width: 22px; height: 22px; }
+.rodape2 .rd-col { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.rodape2 .rd-col p { margin-bottom: 0.6rem; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 700; letter-spacing: 0; color: var(--rd-texto); }
+.rodape2 .rd-col a { padding: 0.28rem 0; font-size: 0.95rem; color: var(--rd-suave); overflow-wrap: anywhere; transition: color 0.2s ease; }
+.rodape2 .rd-col a:hover { color: var(--rd-ouro); }
+.rodape2 .rd-lema { margin: 4.5rem 0 3rem; text-align: center; font-family: "Marcellus", "Cormorant Garamond", Georgia, serif; font-size: clamp(1.8rem, 8.6vw, 7.6rem); font-weight: 400; letter-spacing: 0.005em; word-spacing: 0.12em; line-height: 1.12; background: var(--rd-lema) 0 0 / 100% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-wrap: balance; }
+.rodape2 .rd-redes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--rd-linha); }
+.rodape2 .rd-redes p { font-size: 0.95rem; font-weight: 500; color: var(--rd-texto); }
 .rodape2 .rd-redes-l { display: flex; gap: 0.6rem; }
-.rodape2 .rd-redes-l a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--color-white-10); color: var(--color-text-main); transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
-.rodape2 .rd-redes-l a:hover { background: linear-gradient(135deg, #B8892B, #DDBB6C); border-color: transparent; color: #fff; transform: translateY(-2px); }
+.rodape2 .rd-redes-l a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(202, 158, 53, 0.45); color: var(--rd-ouro); transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease; }
+.rodape2 .rd-redes-l a:hover { background-color: #CA9E35; color: #fff; transform: translateY(-2px); }
+.rodape2 .rd-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1.75rem; padding-top: 1.35rem; border-top: 1px solid var(--rd-linha); font-size: 0.82rem; color: var(--rd-suave); }
+@media (max-width: 767px) { .rodape2 .rd-redes { justify-content: center; text-align: center; } .rodape2 .rd-legal { justify-content: center; text-align: center; } .rodape2 .rd-lema { margin: 3.5rem 0 2.5rem; } }
