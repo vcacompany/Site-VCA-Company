@@ -1,7 +1,42 @@
-# Blog da VCA Company
+# Site da VCA Company
 
-As páginas do blog são HTML pronto (o Google lê sem rodar JavaScript), geradas a partir dos textos desta pasta.
-Esta pasta `_blog` fica no GitHub, mas não vai para o site (`.vercelignore`).
+O site inteiro é HTML pronto (o Google lê sem rodar JavaScript), gerado a partir dos textos desta pasta com `node _blog/gerar.mjs`.
+Não edite os arquivos `.html` da raiz, de `/en`, `/es`, `/agentes` e `/blog`: eles são refeitos a cada geração.
+Esta pasta `_blog` fica no GitHub, mas não vai para o servidor.
+
+## Onde mexer
+
+| O que | Onde |
+| --- | --- |
+| Textos do início, agentes, soluções, planos, sobre nós, rodapé e conversa com o Vico | `textos/pt.mjs`, `textos/en.mjs` e `textos/es.mjs` (os três têm os mesmos campos; se faltar um, o gerador para) |
+| Desenho dessas páginas | `modelo.mjs` e `../vca.css` |
+| Depoimentos | `depoimentos.mjs` |
+| Páginas de nicho, revenda, termos e privacidade | `nichos.mjs`, `revenda.mjs`, `legais.mjs` (estilo em `../conteudo.css`) |
+| Comportamento (menus, vídeos, tema) | `../vca.js` |
+| A conversa com o Vico | `../agente.js` e `../agente.css`; perguntas e respostas em `chat` dentro de `textos/*.mjs` |
+| Textos que o João edita no painel | `CAMPOS` em `inicio.mjs`. `node _blog/gerar.mjs --campos` mostra a lista para o `SITE_CAMPOS` do painel |
+
+O site tem português, inglês (`/en`) e espanhol (`/es`). Blog, páginas de nicho, revenda, termos e privacidade são só em português.
+Nenhum preço entra no site: o valor sai depois do diagnóstico.
+
+## Trocar um depoimento de exemplo por um vídeo de verdade
+
+1. Ponha o vídeo (MP4, em pé, 1080x1920) e uma imagem de capa (WebP) em `videos/depoimentos/`.
+2. Em `_blog/depoimentos.mjs`, troque um dos itens com `exemplo: true` por:
+
+   ```
+   { video: "/videos/depoimentos/arquivo.mp4", capa: "/videos/depoimentos/arquivo.webp", frase: "Uma frase que a pessoa disse no vídeo",
+     frase_en: "...", frase_es: "...", nome: "Nome", cargo: "Cargo", empresa: "Empresa" },
+   ```
+
+3. `node _blog/gerar.mjs`. Quando não sobrar nenhum exemplo, o aviso "são exemplos" some sozinho.
+
+Só publique com a autorização por escrito de quem aparece no vídeo.
+
+## Testar
+
+Com o preview `site-vca-local` ligado (porta 4696): `node _blog/gravador/ferramentas/testar-site.cjs geral`, `tela` e `conversa`.
+Nenhum teste envia dado nem marca reunião.
 
 ## Publicar um artigo novo
 
@@ -49,7 +84,7 @@ Esta pasta `_blog` fica no GitHub, mas não vai para o site (`.vercelignore`).
    node _blog/gerar.mjs
    ```
 
-   Isso atualiza `blog/`, a lista do blog, os 3 artigos da página inicial, `sitemap.xml`, `blog/feed.xml`, `llms.txt` e `404.html`.
+   Isso atualiza `blog/`, a lista do blog, os 3 artigos da página inicial nas três línguas, `sitemap.xml`, `blog/feed.xml`, `llms.txt` e `404.html`.
 
 4. (Opcional) Imagem de compartilhamento do artigo, 1200×630, com o título:
 
@@ -60,7 +95,7 @@ Esta pasta `_blog` fica no GitHub, mas não vai para o site (`.vercelignore`).
 
    Sem ela, o artigo usa `imagens/og-vca.png`.
 
-5. Commit e push no `main`. A Vercel publica sozinha.
+5. Commit e push no `main`. Depois, implantar o site no EasyPanel da VPS.
 
 ## Apagar um artigo
 
@@ -71,6 +106,7 @@ Apague o `.md` em `_blog/posts` e rode `node _blog/gerar.mjs`: a página sai do 
 - `posts/*.md`: os textos
 - `gerar.mjs`: o gerador (só Node, sem dependências)
 - `preparar-imagens.mjs`: corta, reduz e converte fotos e telas para WebP (`blog/img/<slug>/`)
-- `imagens.mjs`: logo leve (`imagens/logo-vca.webp`) e imagens de compartilhamento
-- `../vercel.json`: `cleanUrls` (endereços sem `.html`)
-- O visual do blog fica no fim do `style.css` (seção "BLOG") e o comportamento em `blog/blog.js`
+- `imagens.mjs`: logo leve (`imagens/logo-vca.webp`) e imagens de compartilhamento do site e do blog
+- `icones.mjs`: os desenhos de linha usados no site
+- `../servidor.conf`: as regras do servidor na VPS (endereços sem `.html`, tempo de cache)
+- `gravador/`: grava os vídeos e fotografa as telas do painel com dados inventados

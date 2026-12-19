@@ -1,93 +1,143 @@
-// node testar-site.cjs inicio|nichos|calmo|agenda|sobre|peso : testa o site local (4696). Nada sai para o painel, o n8n ou a contagem de visitas: tudo isso é barrado ou respondido aqui.
-const p = require("puppeteer-core"), path = require("path"), zlib = require("zlib");
-const BASE = "http://localhost:4696/", OLHAR = path.join(__dirname, "../olhar"), modo = process.argv[2];
+/* Testa o site local (preview site-vca-local, porta 4696).
+     node testar-site.cjs geral      todas as páginas do mapa do site: links, imagens, console, largura no celular, línguas, dados para o Google
+     node testar-site.cjs tela       menus, tema, carrossel, vídeos, textos do painel, código de parceiro, sem JavaScript
+     node testar-site.cjs conversa   a conversa com o Vico até marcar, nas três línguas, com erro no meio e com dúvidas
+   Nada é enviado: o painel, o n8n e a contagem de visitas são barrados ou respondidos aqui mesmo. Só a leitura dos horários
+   livres pode ir à agenda de verdade, com --agenda-real (é uma consulta, não marca nada). */
+const p = require("puppeteer-core"), path = require("path"), fs = require("fs");
+const BASE = "http://localhost:4696", SITE = "https://www.vcacompany.com", RAIZ = path.join(__dirname, "../../.."), OLHAR = process.env.FOTOS || path.join(__dirname, "../olhar/site");
 const FORA = /dashboard\.vcacompany\.com|webbhook\.vcacompany\.com|googletagmanager|google-analytics|clarity\.ms|connect\.facebook|doubleclick/;
-const NICHOS = ["sistema-para-clinicas", "sistema-para-restaurantes", "sistema-para-advocacia", "sistema-para-contabilidade", "sistema-para-clinicas-de-estetica", "sistema-para-casa-de-eventos"];
-let falhas = 0; const ok = (c, t) => { if (!c) falhas++; console.log((c ? "ok    " : "FALHA ") + t); };
-const abrir = async (b, url, { w = 1440, h = 900, tema = "light", calmo = false, responder } = {}) => {
+const modo = process.argv[2] || "geral", AGENDA_REAL = process.argv.includes("--agenda-real");
+let falhas = 0, certos = 0; const ok = (c, t) => { if (c) { certos++; if (process.argv.includes("-v")) console.log("ok    " + t); } else { falhas++; console.log("FALHA " + t); } };
+const navegador = () => p.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: "new", args: ["--no-first-run"] });
+const abrir = async (b, rota, { w = 1440, h = 900, tema = "light", calmo = true, responder, js = true, antes } = {}) => {
   const pg = await b.newPage(), erros = [], pedidos = [];
-  pg.on("console", (m) => m.type() === "error" && !FORA.test(m.text() + (m.location() || {}).url) && !/ERR_FAILED/.test(m.text()) && erros.push(m.text().slice(0, 160)));
+  pg.on("console", (m) => m.type() === "error" && !FORA.test(m.text() + (m.location() || {}).url) && !/ERR_FAILED/.test(m.text()) && erros.push(m.text().slice(0, 200)));
   pg.on("pageerror", (e) => erros.push("JS: " + e.message));
   await pg.setRequestInterception(true);
-  pg.on("request", (r) => { const u = r.url(); pedidos.push(u); const x = responder && responder(r); if (x) return r.respond(x); FORA.test(u) ? r.abort() : r.continue(); });
-  await pg.setViewport({ width: w, height: h });
+  pg.on("request", (r) => { const u = r.url(); pedidos.push(r.method() + " " + u); const x = responder && responder(r); if (x === "passa") return r.continue(); if (x) return r.respond(x); FORA.test(u) ? r.abort() : r.continue(); });
+  await pg.setJavaScriptEnabled(js); await pg.setViewport({ width: w, height: h, isMobile: w < 800, hasTouch: w < 800 });
   if (calmo) await pg.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
-  await pg.evaluateOnNewDocument((t) => { localStorage.setItem("vca-theme", t); window.__cls = 0; new PerformanceObserver((l) => l.getEntries().forEach((e) => { if (!e.hadRecentInput) window.__cls += e.value; })).observe({ type: "layout-shift", buffered: true }); }, tema);
-  await pg.goto(BASE + url, { waitUntil: "load" });
-  await pg.waitForFunction(() => !document.getElementById("intro"), { timeout: 25000 });
-  return { pg, erros, midia: () => [...new Set(pedidos.filter((u) => /\/midia\/.*\.(mp4|webm)/.test(u)).map((u) => u.replace(/.*\/midia\/|\?.*/g, "")))], pedidos };
+  await pg.evaluateOnNewDocument((t) => { try { localStorage.setItem("vca-theme", t); } catch (e) { } }, tema);
+  if (antes) await pg.evaluateOnNewDocument(antes);
+  const resp = await pg.goto(BASE + rota, { waitUntil: "load" });
+  return { pg, erros, pedidos, status: resp.status() };
 };
-const ver = (pg, sel) => pg.evaluate((s) => { document.documentElement.style.scrollBehavior = "auto"; document.querySelector(s).scrollIntoView({ block: "center" }); }, sel);
-const tocando = (pg) => pg.waitForFunction(() => { const v = document.querySelector(".demo video.on"); return v && !v.paused && v.currentTime > 0.15; }, { timeout: 15000 }).then(() => true, () => false);
-const sobra = (pg) => pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+const emGrupos = async (lista, n, fazer) => { const fila = [...lista]; await Promise.all(Array.from({ length: n }, async () => { while (fila.length) await fazer(fila.shift()); })); };
+
+/* ---------- todas as páginas ---------- */
+async function geral() {
+  const mapa = fs.readFileSync(path.join(RAIZ, "sitemap.xml"), "utf8"), rotas = [...mapa.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(SITE, "")), paginas = new Map(), links = new Map();
+  ok(new Set(rotas).size === rotas.length, "mapa do site sem endereço repetido");
+  const b = await navegador();
+  await emGrupos([...rotas, "/nao-existe"], 4, async (rota) => {
+    const { pg, erros, status } = await abrir(b, rota);
+    const d = await pg.evaluate(() => ({
+      lang: document.documentElement.lang, titulo: document.title, desc: (document.querySelector('meta[name="description"]') || {}).content, h1: document.querySelectorAll("h1").length,
+      canon: (document.querySelector('link[rel="canonical"]') || {}).href, alt: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => [l.hreflang, l.href]),
+      links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")), ids: [...document.querySelectorAll("[id]")].map((e) => e.id),
+      semAlt: [...document.images].filter((i) => !i.hasAttribute("alt")).length, imgs: [...document.querySelectorAll("img[src], video[src], source[src], [poster], [data-poster]")].flatMap((e) => ["src", "poster", "data-poster"].map((k) => e.getAttribute(k))).filter((u) => u && u[0] === "/"),
+      ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => { try { JSON.parse(s.textContent); return 1; } catch (e) { return 0; } }), texto: document.body.innerText, botoes: [...document.querySelectorAll("button, a")].filter((e) => !e.textContent.trim() && !e.getAttribute("aria-label") && !e.querySelector("img[alt]:not([alt=''])") && e.offsetParent).length,
+      niveis: [...document.querySelectorAll("main h1, main h2, main h3")].map((h) => +h.tagName[1]), preco: JSON.stringify([...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => s.textContent)).match(/"price/i),
+    }));
+    paginas.set(rota, d);
+    ok(status === (rota === "/nao-existe" ? 404 : 200), `${rota}: status ${status}`); ok(!erros.length || rota === "/nao-existe", `${rota}: console ${erros.join(" | ")}`);
+    ok(d.h1 === 1, `${rota}: ${d.h1} h1`); ok(d.ld.every(Boolean), `${rota}: JSON-LD`); ok(!d.preco, `${rota}: preço em dado estruturado`); ok(!d.semAlt, `${rota}: ${d.semAlt} imagens sem alt`); ok(!d.botoes, `${rota}: ${d.botoes} botões sem nome`);
+    ok(new Set(d.ids).size === d.ids.length, `${rota}: id repetido ${d.ids.filter((x, i) => d.ids.indexOf(x) !== i)}`);
+    ok(d.niveis.every((n, i) => !i || n - d.niveis[i - 1] < 2), `${rota}: título pula de nível`);
+    if (!/^\/blog\//.test(rota)) ok(!/[—–]|\bnuma?\b|claude/i.test(d.texto), `${rota}: palavra fora da regra: ${(d.texto.match(/.{20}([—–]|\bnuma?\b|claude).{20}/i) || [])[0]}`);
+    if (rota !== "/nao-existe") { ok(d.canon === SITE + rota, `${rota}: canonical ${d.canon}`); ok(d.titulo.length <= 75 && d.desc.length >= 40 && d.desc.length <= 175, `${rota}: título ${d.titulo.length}, descrição ${d.desc.length}`); }
+    const fora = /^\/(en|es)(\/|$)/.exec(rota), L = fora ? fora[1] : "pt-BR"; ok(d.lang === L, `${rota}: lang ${d.lang}`);
+    for (const x of [...d.links, ...d.imgs]) if (/^[/#]/.test(x) && !/^\/\//.test(x)) { const u = x[0] === "#" ? rota + x : x; if (!links.has(u)) links.set(u, rota); }
+    // celular e telas do meio, nos dois temas
+    for (const [w, tema] of [[375, "light"], [320, "light"], [768, "light"], [1100, "dark"]]) {
+      await pg.setViewport({ width: w, height: 800, isMobile: w < 700, hasTouch: w < 700 });
+      const s = await pg.evaluate((t) => { if (t === "dark") document.documentElement.removeAttribute("data-theme"); return document.documentElement.scrollWidth; }, tema); ok(s <= w, `${rota}: em ${w} px a página tem ${s}`);
+    }
+    await pg.close();
+  });
+  for (const [rota, d] of paginas) for (const [l, h] of d.alt) {   // cada língua aponta de volta para as outras
+    const r = h.replace(SITE, ""), o = paginas.get(r); ok(o && o.alt.some(([, x]) => x === SITE + rota), `${rota}: hreflang ${l} para ${r} sem volta`);
+  }
+  const vistos = new Map(); for (const [u, de] of links) { const [r, h] = u.split("#"), limpo = r.replace(/\?.*/, ""); if (!vistos.has(limpo)) vistos.set(limpo, (await fetch(BASE + limpo)).status); ok(vistos.get(limpo) === 200 || de === "/nao-existe", `link quebrado ${u} em ${de}`); if (h) { const d = paginas.get(limpo); ok(!d || d.ids.includes(h) || h === "conteudo", `âncora ${u} não existe (em ${de})`); } }
+  const comRevenda = [...paginas].filter(([r, d]) => d.links.filter((x) => x === "/revendedores").length !== 1 && r !== "/revendedores").map(([r]) => r); ok(!comRevenda.length, "revendedores só no rodapé: " + comRevenda.slice(0, 5));
+  console.log(`${paginas.size} páginas, ${links.size} endereços internos conferidos`); await b.close();
+}
+
+/* ---------- peças da tela ---------- */
+async function tela() {
+  const b = await navegador(), espera = (ms) => new Promise((k) => setTimeout(k, ms));
+  { const { pg, erros, pedidos } = await abrir(b, "/", { calmo: false, responder: (r) => /api\/site\/conteudo/.test(r.url()) ? { status: 200, contentType: "application/json", body: "{}" } : null });
+    const e = (f, ...a) => pg.evaluate(f, ...a);
+    ok(!pedidos.some((u) => /\.(mp4|webm)/.test(u)), "nenhum vídeo baixa na abertura"); ok(!pedidos.some((u) => /agente\.js|chat\/pt/.test(u)), "a conversa só carrega no clique"); ok(!pedidos.some((u) => /fonts\.g/.test(u)), "nada do Google Fonts");
+    ok(await e(() => document.fonts.check('16px "Geist"') && getComputedStyle(document.body).fontFamily.includes("Geist")), "fonte Geist carregada");
+    await pg.hover(".topo .mn > button"); await espera(300); ok(await e(() => document.querySelector(".topo .mn").classList.contains("aberto")), "menu Agentes abre com o mouse");
+    await pg.click(".topo .mn > button"); ok(await e(() => document.querySelector(".topo .mn").classList.contains("aberto")), "clicar com o mouse em cima não fecha");
+    await pg.keyboard.press("Escape"); ok(await e(() => !document.querySelector(".topo .mn").classList.contains("aberto")), "Esc fecha o menu");
+    await pg.mouse.move(5, 500); await e(() => document.querySelector(".topo .tema").click()); ok(await e(() => !document.documentElement.hasAttribute("data-theme") && localStorage["vca-theme"] === "dark" && document.querySelector('meta[name="theme-color"]').content === "#0B0B0C"), "botão de tema escurece e guarda");
+    const x = await e(async () => { const t = document.getElementById("agentes-lista"), s = document.querySelectorAll('[data-setas="agentes-lista"] button'); const a = [s[0].disabled, t.scrollLeft]; s[1].click(); await new Promise((k) => setTimeout(k, 900)); return [...a, s[0].disabled, t.scrollLeft]; });
+    ok(x[0] && !x[2] && x[3] > 300, "carrossel anda com a seta " + x);
+    await e(() => { document.documentElement.style.scrollBehavior = "auto"; document.querySelector(".demo-tela").scrollIntoView({ block: "center" }); }); await pg.waitForFunction(() => !document.querySelector(".demo video.on").paused && document.querySelector(".demo video.on").currentTime > 0, { timeout: 8000 }).then(() => ok(true, "vídeo toca ao aparecer"), () => ok(false, "vídeo toca ao aparecer"));
+    await e(() => document.querySelector('#demo-aba-restaurantes').click()); await espera(500); ok(await e(() => document.querySelector(".demo video.on").dataset.nicho === "restaurantes" && /sistema-para-restaurantes/.test(document.querySelector(".demo-frase a").href)), "aba troca o vídeo e o link");
+    await pg.click(".demo-pausa"); ok(await e(() => document.querySelector(".demo video.on").paused), "botão pausa o vídeo");
+    ok(await e(() => document.querySelectorAll(".dep.ex").length === 6 && [...document.querySelectorAll(".dep")].every((d) => /exemplo/i.test(d.innerText))), "todo cartão de depoimento tem a marca Exemplo");
+    ok(!erros.length, "console limpo: " + erros); await pg.close(); }
+  { const { pg } = await abrir(b, "/?parceiro=Teste-123", { antes: () => localStorage.setItem("vca-site-textos", JSON.stringify({ "hero.titulo": "Título do painel", "final.botao": "Botão do painel", "hero.selo": "" })) });
+    const t = await pg.evaluate(() => ({ h: document.querySelector("h1").innerText, b: document.querySelector(".fim .bt").innerText, s: document.querySelector(".selo").innerText, p: window.vcaParceiro, w: document.querySelector('.pe a[href*="wa.me"]').href }));
+    ok(/Título do painel/.test(t.h) && /Botão do painel/.test(t.b) && t.s.length > 5, "texto do painel entra na página, e vazio não apaga"); ok(t.p === "teste-123" && /teste-123/.test(t.w), "código de parceiro guardado e no link do WhatsApp"); await pg.close(); }
+  { const { pg } = await abrir(b, "/", { w: 375, h: 812 }); await pg.click(".abre-menu"); ok(await pg.evaluate(() => !document.getElementById("gaveta").hidden && document.activeElement.className.includes("fecha-menu")), "menu do celular abre com o foco dentro");
+    ok(await pg.evaluate(() => document.querySelectorAll(".gaveta-linguas a").length === 3 && document.querySelector('.gaveta-bts a[href="https://dashboard.vcacompany.com/"]')), "línguas e Login no menu do celular"); await pg.keyboard.press("Escape"); ok(await pg.evaluate(() => document.getElementById("gaveta").hidden), "Esc fecha"); await pg.close(); }
+  { const { pg } = await abrir(b, "/", { js: false }); const t = await pg.$eval(".hero .bt-p", (a) => a.href).catch(() => ""); const v = await pg.$eval(".ap-bloco, .duo .rv", (a) => getComputedStyle(a).opacity); ok(/wa\.me\/5512974030135/.test(t), "sem JavaScript, o botão principal leva ao WhatsApp"); ok(v === "1", "sem JavaScript, nada fica escondido"); await pg.close(); }
+  { const { pg } = await abrir(b, "/sobre-nos", { calmo: false }); await pg.click(".sb-video button"); await pg.waitForFunction(() => document.querySelector(".sb-video video").currentTime > 0, { timeout: 8000 }).then(() => ok(true, "vídeo do Sobre nós toca"), () => ok(false, "vídeo do Sobre nós toca")); await pg.close(); }
+  { const { pg } = await abrir(b, "/blog"); const n = await pg.evaluate(() => { const f = [...document.querySelectorAll(".blog-filtro")].find((x) => x.dataset.filtro === "clinicas"); f.click(); const c = [...document.querySelectorAll(".blog-grid-lista .blog-card")].filter((x) => !x.hidden); return [c.length, c.every((x) => x.dataset.cat === "clinicas")]; }); ok(n[0] && n[1], "filtro do blog " + n); await pg.close(); }
+  { const { pg } = await abrir(b, "/revendedores"); ok(await pg.evaluate(() => !document.querySelector("[data-vico]:not(.topo *, .gaveta *)") && document.querySelector('[data-cta="revenda"]')), "revenda tem o próprio contato"); await pg.click(".rv-play"); await pg.waitForFunction(() => document.querySelector(".rv-video video").currentTime > 0, { timeout: 8000 }).then(() => ok(true, "vídeo da revenda toca"), () => ok(false, "vídeo da revenda toca")); await pg.close(); }
+  await b.close();
+}
+
+/* ---------- a conversa com o Vico ---------- */
+const DIAS = [0, 1, 2].map((i) => { const d = new Date(Date.now() + (i + 2) * 864e5).toISOString().slice(0, 10); return { data: d, rotulo: d, horarios: ["09:00", "10:30", "15:00"] }; });
+const PESSOA = { pt: ["Marina Teste", "Empresa de Teste", "11 98765-4321", "teste@example.com", "quanto tempo demora?", "Fale com o Vico"], en: ["Marina Teste", "Test Company", "+1 415 555 0132", "test@example.com", "how long does it take?", ""], es: ["Marina Teste", "Empresa de Prueba", "+34 612 345 678", "prueba@example.com", "¿cuánto cuesta?", ""] };
+async function conversa(cod, w) {
+  const b = await navegador(), C = JSON.parse(fs.readFileSync(path.join(RAIZ, "chat", cod + ".json"), "utf8")), P = PESSOA[cod], n = `conversa ${cod} ${w}`; let envios = [], falhou = false;
+  const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" }, json = (o, status = 200) => ({ status, headers: cors, contentType: "application/json", body: JSON.stringify(o) });
+  const { pg, erros } = await abrir(b, cod === "pt" ? "/" : "/" + cod, { w, h: w < 800 ? 812 : 900, responder: (r) => {
+    const u = r.url(); if (!/webbhook/.test(u)) return null; if (r.method() === "OPTIONS") return { status: 204, headers: cors };
+    if (/vca-agenda-horarios/.test(u)) return AGENDA_REAL ? "passa" : json({ dias: DIAS });
+    if (/vca-agenda-marcar/.test(u)) { envios.push(JSON.parse(r.postData())); if (!falhou) { falhou = true; return json({ ok: false, erro: "Esse horário acabou de ser ocupado." }); } return json({ ok: true, meet: "https://meet.google.com/teste" }); }   // nunca chega ao n8n
+    return { status: 500, headers: cors };
+  } });
+  await pg.evaluate(() => { window.__conta = []; window.vcaSite = (a, b) => window.__conta.push([a, b]); });
+  const foto = (x) => pg.screenshot({ path: path.join(OLHAR, `conversa-${cod}-${w}-${x}.png`) }), ops = () => pg.evaluate(() => [...document.querySelectorAll(".vc-op")].map((o) => o.textContent)), ultima = () => pg.evaluate(() => [...document.querySelectorAll(".vc-m p")].slice(-1)[0].textContent);
+  const temOp = (t) => pg.waitForFunction((x) => [...document.querySelectorAll(".vc-op")].some((o) => o.textContent === x), { timeout: 20000 }, t);
+  const clica = async (t) => { await temOp(t); await pg.evaluate((x) => [...document.querySelectorAll(".vc-op")].find((o) => o.textContent === x).click(), t); };
+  const rotulo = (t) => pg.waitForFunction((x) => document.querySelector(".vc-form")?.hidden === false && document.querySelector(".vc-form label").textContent === x && document.querySelector(".vc-op"), { timeout: 20000 }, t);
+  const escreve = async (t) => { await pg.click("#vc-campo"); await pg.type("#vc-campo", t); await pg.keyboard.press("Enter"); };
+  await pg.click(".vico"); await rotulo(C.nome_rot); await foto("1-ola"); ok((await pg.evaluate(() => document.querySelector(".vc-msgs").innerText)).includes(C.ola[0]), n + ": o Vico se apresenta");
+  await escreve(P[4]); await temOp(C.seguir); const r = await ultima(); ok(C.duvidas.some((d) => d[2] === r), n + ": dúvida respondida: " + r.slice(0, 50)); await foto("2-duvida"); await clica(C.seguir); await rotulo(C.nome_rot);
+  await escreve("1"); ok(await pg.evaluate(() => document.querySelector(".vc-erro").textContent.length > 5), n + ": nome inválido avisa"); await pg.evaluate(() => { document.querySelector("#vc-campo").value = ""; });
+  await escreve(P[0]); await rotulo(C.empresa_rot); await escreve(P[1]); await rotulo(C.nicho_rot); await foto("3-ramo"); await clica(C.nichos[0][1]); await clica(C.clientes[2][1]);
+  await rotulo(C.desafio_rot); await foto("4-desafio"); const des = (C.desafios["Clínica / consultório"] || C.desafios.padrao)[0]; await clica(des[0]);
+  await pg.waitForSelector(".vc-horas button", { timeout: 25000 }); await foto("5-agenda"); const hs = await pg.evaluate(() => [document.querySelectorAll(".vc-dias button").length, document.querySelectorAll(".vc-horas button").length]); ok(hs[0] > 0 && hs[1] > 0, n + `: ${hs[0]} dias e ${hs[1]} horários no primeiro`);
+  await pg.evaluate(() => document.querySelector(".vc-horas button").click()); await rotulo(C.whats_rot); await escreve("123"); ok(await pg.evaluate(() => document.querySelector(".vc-erro").textContent.length > 5), n + ": telefone inválido avisa"); await pg.evaluate(() => { document.querySelector("#vc-campo").value = ""; });
+  await escreve(P[2]); await rotulo(C.email_rot); await escreve("semarroba"); ok(await pg.evaluate(() => document.querySelector(".vc-erro").textContent.length > 5), n + ": e-mail inválido avisa"); await pg.evaluate(() => { document.querySelector("#vc-campo").value = ""; });
+  await escreve(P[3]); await temOp(C.conf_sim); await foto("6-confere"); ok(!envios.length, n + ": nada enviado antes de confirmar"); ok((await ops()).includes(C.conf_hora), n + ": dá para trocar o horário");
+  await clica(C.conf_sim); await pg.waitForFunction(() => document.querySelectorAll(".vc-horas").length > 1, { timeout: 25000 }); ok(envios.length === 1, n + ": horário ocupado volta para a agenda");
+  await pg.evaluate(() => [...document.querySelectorAll(".vc-cartao")].slice(-1)[0].querySelectorAll(".vc-horas button")[1].click()); await temOp(C.conf_sim); await clica(C.conf_dados); await clica(C.empresa_rot); await rotulo(C.empresa_rot); await escreve(P[1] + " 2"); await temOp(C.conf_sim);
+  await clica(C.conf_sim); await temOp(C.ver_agentes); await foto("7-marcado");
+  const e = envios[1]; ok(e && e.nome === P[0] && e.empresa === P[1] + " 2" && e.nicho === "Clínica / consultório" && e.clientes === "21 a 50" && e.email === P[3] && e.desafio === des[0] && /^\d{4}-\d\d-\d\d$/.test(e.data) && /^\d\d:\d\d$/.test(e.hora) && e.site === "" && e.whatsapp.replace(/\D/g, "").length >= 10, n + ": envio " + JSON.stringify(e));
+  const conta = await pg.evaluate(() => window.__conta); ok(conta.some((c) => c[0] === "clique_diagnostico") && conta.some((c) => c[0] === "diagnostico_agendado" && c[1].nicho), n + ": contagem de visitas");
+  await pg.keyboard.press("Escape"); ok(await pg.evaluate(() => !document.querySelector(".vc").open && document.activeElement.classList.contains("vico")), n + ": Esc fecha e devolve o foco"); ok(!erros.length, n + ": console " + erros);
+  if (cod === "pt") {   // aberta de outro jeito: pelo endereço do anúncio e por um agente
+    const a = await abrir(b, "/?nicho=advocacia#agendar"); await a.pg.waitForSelector(".vc[open] #vc-campo"); await a.pg.waitForSelector(".vc-op"); await a.pg.type("#vc-campo", "Ana Teste"); await a.pg.keyboard.press("Enter"); await a.pg.waitForFunction((x) => document.querySelector(".vc-form label").textContent === x, {}, C.empresa_rot); await a.pg.type("#vc-campo", "Teste"); await a.pg.keyboard.press("Enter"); await a.pg.waitForFunction((x) => [...document.querySelectorAll(".vc-op")].some((o) => o.textContent === x), {}, C.sim); ok((await a.pg.evaluate(() => document.querySelector(".vc-msgs").innerText)).includes("Advocacia"), "endereço com ?nicho= já começa sabendo o ramo"); await a.pg.close();
+    const g = await abrir(b, "/agentes/nina"); await g.pg.click(".pag-cab .bt"); await g.pg.waitForSelector(".vc-op"); ok((await g.pg.evaluate(() => document.querySelector(".vc-msgs").innerText)).includes("Nina"), "pela página da Nina, o Vico fala da Nina"); await g.pg.close();
+  }
+  await b.close();
+}
 
 (async () => {
-  const b = await p.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true });
-  try {
-    if (modo === "inicio") for (const w of [375, 768, 1100, 1440]) for (const tema of ["light", "dark"]) {
-      const a = await abrir(b, "", { w, tema }), { pg } = a, q = w + " " + tema + ": ";
-      await ver(pg, ".demo-janela"); ok(await tocando(pg), q + "o vídeo da clínica toca sozinho");
-      ok(a.midia().every((m) => m.startsWith("clinicas")) && a.midia().length >= 1, q + "só o vídeo aberto foi baixado (" + a.midia() + ")");
-      const cx = await pg.evaluate(() => { const v = document.querySelector(".demo video.on"), r = v.getBoundingClientRect(); return { prop: +(r.width / r.height).toFixed(3), mudo: v.muted, capa: !!v.poster, fonte: v.currentSrc.replace(/.*\/|\?.*/g, ""), abas: document.querySelectorAll(".demo [role=tab]").length }; });
-      ok(Math.abs(cx.prop - 1.6) < 0.01 && cx.mudo && cx.capa && cx.abas === 7, q + JSON.stringify(cx));
-      ok((await sobra(pg)) <= 0, q + "sem sobra de largura"); ok((await pg.evaluate(() => window.__cls)) < 0.05, q + "pulo de layout " + (await pg.evaluate(() => window.__cls.toFixed(4))));
-      await (await pg.$(".demo")).screenshot({ path: path.join(OLHAR, `site-demo-${w}-${tema}.png`) });
-      if (tema === "light") await pg.evaluate(() => scrollTo(0, 0)).then(() => pg.screenshot({ path: path.join(OLHAR, `site-topo-${w}.png`) }));
-      if (tema === "light") {
-        await pg.evaluate(() => scrollTo(0, document.body.scrollHeight)); ok(await pg.waitForFunction(() => document.querySelector(".demo video.on").paused, { timeout: 8000 }).then(() => true, () => false), q + "fora da tela, pausa");
-        await ver(pg, ".demo-janela"); ok(await tocando(pg), q + "ao voltar, toca de novo");
-        for (const id of ["restaurantes", "advocacia", "contabilidade", "estetica", "eventos", "lojas"]) {
-          const antes = a.midia().length; await pg.evaluate((i) => document.getElementById("demo-aba-" + i).click(), id); const t = await tocando(pg);
-          const s = await pg.evaluate(async () => { const v = document.querySelector(".demo video.on"), l = document.querySelector(".demo-frase a").getAttribute("href"); return { id: v.dataset.nicho, vivos: [...document.querySelectorAll(".demo video")].filter((x) => !x.paused).length, frase: document.querySelector(".demo-frase span").textContent, link: l, st: (await fetch(l)).status }; });
-          ok(t && s.id === id && s.vivos === 1 && s.st === 200 && a.midia().length === antes + 1, q + id + " toca sozinho, 1 arquivo novo, " + s.link + " | " + s.frase);
-        }
-        await pg.focus("#demo-aba-lojas"); await pg.keyboard.press("Home"); ok((await pg.evaluate(() => document.activeElement.id)) === "demo-aba-clinicas", q + "teclado troca de nicho");
-        await pg.click(".demo-pausa"); ok(await pg.evaluate(() => document.querySelector(".demo video.on").paused), q + "botão pausa"); ok((await sobra(pg)) <= 0, q + "sem sobra depois das trocas");
-      }
-      ok(!a.erros.length, q + "console " + (a.erros.join(" ; ") || "limpo")); await pg.close();
-    }
-    if (modo === "nichos") for (const n of NICHOS) for (const [w, tema] of [[375, "light"], [768, "dark"], [1100, "dark"], [1440, "light"]]) {
-      const a = await abrir(b, n, { w, tema }), { pg } = a, q = n + " " + w + " " + tema + ": "; await ver(pg, ".demo-janela"); const t = await tocando(pg);
-      const i = await pg.evaluate(() => ({ demos: document.querySelectorAll(".demo video").length, integra: document.querySelectorAll(".nicho-integra img, .nicho-integra svg, .nicho-integra i").length, quebradas: [...document.images].filter((x) => x.complete && !x.naturalWidth).map((x) => x.src) }));
-      ok(t && i.demos === 1 && i.integra > 2 && !i.quebradas.length, q + "vídeo toca (" + a.midia() + "), integrações " + i.integra + " " + i.quebradas); ok((await sobra(pg)) <= 0, q + "sem sobra"); ok(!a.erros.length, q + "console " + (a.erros.join(" ; ") || "limpo"));
-      await pg.evaluate(() => scrollTo(0, 0)); await pg.screenshot({ path: path.join(OLHAR, `nicho-${n.replace("sistema-para-", "")}-${w}.png`), fullPage: false }); await pg.close();
-    }
-    if (modo === "calmo") for (const u of ["", ...NICHOS.slice(0, 2)]) {
-      const a = await abrir(b, u, { w: 1440, calmo: true }), { pg } = a; await ver(pg, ".demo-janela");
-      await pg.waitForFunction(() => { const v = document.querySelector(".demo video.on"), i = new Image(); i.src = v.poster; return i.complete && i.naturalWidth === 1280; }, { timeout: 8000 });
-      const s = await pg.evaluate(() => ({ parado: document.querySelector(".demo video.on").paused, rotulo: document.querySelector(".demo-pausa").getAttribute("aria-label") }));
-      ok(s.parado && s.rotulo === "Tocar o vídeo" && !a.midia().length, (u || "início") + " com menos movimento: capa parada, nenhum vídeo baixado, botão '" + s.rotulo + "'");
-      await pg.click(".demo-pausa"); ok(await tocando(pg), (u || "início") + ": quem quiser toca no botão"); await pg.close();
-    }
-    if (modo === "agenda") for (const w of [375, 1440]) for (const cena of ["livre", "cheia", "erro"]) {
-      const marcados = [], a = await abrir(b, "", { w, responder: (r) => { const u = r.url(), cab = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
-        if (!/webbhook\.vcacompany\.com/.test(u)) return null; if (r.method() === "OPTIONS") return { status: 204, headers: cab };
-        if (/vca-agenda-marcar/.test(u)) { marcados.push(r.postData()); return { status: 200, headers: cab, contentType: "application/json", body: '{"ok":true}' }; }
-        if (cena === "erro") return { status: 500, headers: cab, body: "fora do ar" };
-        return { status: 200, headers: cab, contentType: "application/json", body: JSON.stringify({ dias: cena === "cheia" ? [] : [{ data: "2026-12-21", rotulo: "segunda, 21 de dez", horarios: ["09:00", "10:30", "14:00"] }, { data: "2026-12-22", rotulo: "terça, 22 de dez", horarios: ["11:00"] }] }) }; } }), { pg } = a, q = w + " " + cena + ": ";
-      await ver(pg, "#agenda"); await pg.click(".agenda-seguir").catch(() => {});
-      const valida = await pg.evaluate(() => { const f = document.querySelector('#agenda [data-etapa="1"]'); return !f.hidden; }); ok(valida, q + "sem preencher, não avança");
-      for (const [n, v] of [["nome", "Pessoa Teste"], ["empresa", "Empresa Teste"], ["whatsapp", "(11) 90000-0000"], ["email", "teste@exemplo.com"]]) await pg.type(`#agenda [name="${n}"]`, v);
-      await pg.evaluate(() => { for (const n of ["nicho_sel", "clientes"]) { const s = document.querySelector(`#agenda [name="${n}"]`); s.selectedIndex = 1; s.dispatchEvent(new Event("change", { bubbles: true })); } }); await pg.click(".agenda-seguir");
-      if (cena === "livre") {
-        await pg.waitForFunction(() => document.querySelectorAll(".agenda-dia").length === 2 && document.querySelectorAll(".agenda-hora").length === 3, { timeout: 8000 }); ok(true, q + "o botão abre os dias e horários livres");
-        ok((await sobra(pg)) <= 0, q + "sem sobra"); await (await pg.$("#agenda")).screenshot({ path: path.join(OLHAR, `agenda-${w}.png`) }); await pg.click(".agenda-hora"); ok(await pg.evaluate(() => !document.querySelector(".agenda-confirmar").hidden), q + "escolher a hora mostra o confirmar: " + (await pg.evaluate(() => document.querySelector(".agenda-escolhido-txt").textContent)));
-      } else { await pg.waitForFunction(() => document.querySelector(".agenda-estado").dataset.estado === "erro", { timeout: 8000 }); ok(true, q + "avisa: " + (await pg.evaluate(() => document.querySelector(".agenda-estado").textContent))); }
-      ok(!marcados.length, q + "nada foi marcado"); ok(!a.erros.filter((e) => !/500/.test(e)).length, q + "console " + (a.erros.filter((e) => !/500/.test(e)).join(" ; ") || "limpo")); await pg.close();
-    }
-    if (modo === "sobre") for (const w of [375, 1440]) {
-      const a = await abrir(b, "sobre-nos", { w }), { pg } = a, q = "sobre-nos " + w + ": "; await ver(pg, ".sobre-video"); const antes = a.pedidos.filter((u) => /vca-institucional\.mp4/.test(u)).length;
-      ok(!antes, q + "o vídeo só baixa no toque"); await (await pg.$(".sobre-video")).screenshot({ path: path.join(OLHAR, `sobre-video-${w}.png`) });
-      await pg.click(".sobre-video button"); ok(await pg.waitForFunction(() => { const v = document.querySelector(".sobre-video video"); return !v.paused && v.currentTime > 0.2; }, { timeout: 15000 }).then(() => true, () => false), q + "toca no clique"); ok((await sobra(pg)) <= 0, q + "sem sobra"); ok(!a.erros.length, q + "console " + (a.erros.join(" ; ") || "limpo")); await pg.close();
-      const c = await abrir(b, "", { w }); ok(!(await c.pg.evaluate(() => document.documentElement.innerHTML.includes("vca-institucional") || /Veja o sistema da VCA funcionando/i.test(document.body.innerText))), "início " + w + ": sem o vídeo institucional"); await c.pg.close();
-    }
-    if (modo === "peso") for (const w of [375, 1440]) {
-      const pg = await b.newPage(), itens = []; await pg.setViewport({ width: w, height: w < 500 ? 812 : 900 }); await pg.setRequestInterception(true); pg.on("request", (r) => (FORA.test(r.url()) ? r.abort() : r.continue()));
-      pg.on("response", async (r) => { if (r.status() >= 300 || r.url().startsWith("data:")) return; itens.push(r.buffer().then((x) => ({ u: r.url().replace(/\?.*/, ""), n: x.length, z: /text|javascript|json|svg/.test(r.headers()["content-type"] || "") ? zlib.gzipSync(x).length : x.length }), () => ({ u: r.url().replace(/\?.*/, ""), n: 0, z: 0, sem: 1 }))); });
-      await pg.goto(BASE, { waitUntil: "networkidle2" }); if (process.argv[3] === "tudo") { await pg.evaluate(async () => { document.documentElement.style.scrollBehavior = "auto"; for (let y = 0; y < document.body.scrollHeight; y += innerHeight * .7) { scrollTo(0, y); await new Promise((k) => requestAnimationFrame(() => requestAnimationFrame(k))); } }); await pg.waitForNetworkIdle({ idleTime: 700, concurrency: 2 }); } const l = await Promise.all(itens), v = l.filter((x) => /\/midia\/.*\.(webm|mp4)/.test(x.u)), r = l.filter((x) => !v.includes(x)), s = (a, k) => (a.reduce((t, x) => t + x[k], 0) / 1e3).toFixed(0) + " KB";
-      console.log(w + (process.argv[3] === "tudo" ? " px, até o fim: " : " px, na abertura: ") + r.length + " arquivos, " + s(r, "n") + " (" + s(r, "z") + " com compactação do servidor) + vídeo: " + (v.map((x) => x.u.replace(/.*\//, "") + (x.sem ? " (em partes, ver o tamanho do arquivo)" : "")).join(", ") || "nenhum"));
-      r.sort((a, c) => c.z - a.z).slice(0, 8).forEach((x) => console.log("   " + (x.z / 1e3).toFixed(0) + " KB " + x.u + (x.sem ? " (não medido)" : ""))); await pg.close();
-    }
-    console.log(falhas ? falhas + " FALHA(S)" : "tudo certo");
-  } finally { await b.close(); }
-})().catch((e) => { console.error("PAROU " + e.stack); process.exit(1); });
+  fs.mkdirSync(OLHAR, { recursive: true });
+  if (modo === "geral") await geral();
+  if (modo === "tela") await tela();
+  if (modo === "conversa") await Promise.all([conversa("pt", 1440), conversa("en", 1440), conversa("es", 375)]);
+  console.log(`${modo}: ${certos} certos, ${falhas} falhas`); process.exit(falhas ? 1 : 0);
+})().catch((e) => { console.error("PAROU", e.message.slice(0, 600), (e.stack || "").split("\n").filter((l) => /testar-site/.test(l)).slice(0, 3).join("\n")); process.exit(2); });
