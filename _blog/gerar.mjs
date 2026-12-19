@@ -14,9 +14,9 @@ import { fileURLToPath } from "node:url";
 import { NICHOS } from "./nichos.mjs";
 import { REVENDA } from "./revenda.mjs";
 import { TERMOS, PRIVACIDADE, EMAIL_CONTATO } from "./legais.mjs";
-import { CAMPOS, usados, demonstracao, integraNicho } from "./inicio.mjs";
+import { CAMPOS, MARCAS, usados, filme, integraNicho, logoMarca } from "./inicio.mjs";
 import { ic } from "./icones.mjs";
-import { SITE, OG_PADRAO, ORG, LINGUAS, esc, jsonLd, tamanhoImg, comVersao, cabeca, topo, rodape, btVico, btGrande, BOLA, migalhas, faqLd, secFaq, secFinal, cartaoAutomacao, larguraBloco, paginasDasLinguas, arquivoChat, waDe } from "./modelo.mjs";
+import { SITE, OG_PADRAO, ORG, LINGUAS, esc, jsonLd, tamanhoImg, comVersao, cabeca, topo, rodape, btVico, btGrande, BOLA, migalhas, faqLd, secFaq, secFinal, cartaoAutomacao, larguraBloco, paginasDasLinguas, arquivoChat, waDe, COMPARTILHA_LI, destaque } from "./modelo.mjs";
 import pt from "./textos/pt.mjs";
 
 if (process.argv.includes("--campos")) {   // a lista que o painel mostra em Site > Editar o site
@@ -147,18 +147,28 @@ function caixaCta(final, nichoSlug) {
 const capaDe = (p) => fs.existsSync(path.join(RAIZ, "blog/og", p.slug + ".png")) ? "/blog/og/" + p.slug + ".png"
   : fs.existsSync(path.join(RAIZ, "blog/og", p.slug + ".jpg")) ? "/blog/og/" + p.slug + ".jpg" : OG_PADRAO;
 
-function cartao(p, nivel = "h3", cedo = false) {   // cedo: o primeiro da lista, que já aparece na abertura da página
-  const t = p.capa && tamanhoImg(p.capa);
-  return `<article class="blog-card" data-cat="${esc(slugify(p.categoria))}"><a href="/blog/${p.slug}">
-    <span class="blog-card-img">${t ? `<img src="${esc(p.capa)}" alt="" width="${t.w}" height="${t.h}"${cedo ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">` : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span>
-    <span class="blog-card-meta">${esc(p.categoria)} · ${p.minutos} min</span>
-    <${nivel} class="blog-card-tit">${esc(p.titulo)}</${nivel}>
+/* a última palavra do título anda junto com a seta, para ela nunca cair sozinha na linha de baixo */
+const tituloSeta = (t) => { const i = t.lastIndexOf(" "); return `${esc(t.slice(0, i + 1))}<span class="junto">${esc(t.slice(i + 1))}${ic("sobe")}</span>`; };
+function cartao(p, nivel = "h3", escondido = false) {   // escondido: já está nos destaques da lista e só aparece com o filtro ligado
+  const t = p.capa && tamanhoImg(p.capa), n = nichoDe(p.nicho), etiquetas = [p.categoria, ...(n && n.categoria !== p.categoria ? [n.nome] : [])];
+  return `<article class="blog-card" data-cat="${esc(slugify(p.categoria))}"${escondido ? " data-destaque hidden" : ""}><a href="/blog/${p.slug}">
+    <span class="blog-card-img">${t ? `<img src="${esc(p.capa)}" alt="" width="${t.w}" height="${t.h}" loading="lazy" decoding="async">` : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span>
+    <${nivel} class="blog-card-tit">${tituloSeta(p.titulo)}</${nivel}>
     <p class="blog-card-resumo">${esc(p.resumo)}</p>
-    <time datetime="${p.data}">${dataBR(p.data)}</time>
+    <span class="blog-card-pe">${etiquetas.map((e) => `<span class="etiqueta">${esc(e)}</span>`).join("")}<span class="blog-card-min">${p.minutos} min</span></span>
 </a></article>`;
 }
 
-/* ---------- página do artigo ---------- */
+/* ---------- página do artigo ----------
+   Em cima, a data e o título ao lado da foto. Embaixo, a coluna que acompanha a leitura (índice com o quanto já foi lido,
+   quem escreveu, a conversa com o Vico e os botões de compartilhar) e o texto. */
+function lateral(p, url) {
+  const u = encodeURIComponent(SITE + url), fora = ' target="_blank" rel="noopener"';
+  return `${p.toc.length > 1 ? `<details class="indice" open><summary>Neste artigo${ic("baixo")}</summary><ol>${p.toc.map((t) => `<li><a href="#${t.id}">${esc(textoPuro(t.texto))}</a></li>`).join("")}</ol></details>` : ""}
+        <div class="art-autor">${BOLA}<p><b>Equipe VCA Company</b><span>Quem implanta esses sistemas</span></p></div>
+        <div class="art-cta"><p><b>Quer isso na sua empresa?</b> O Vico marca uma conversa de 30 minutos, de graça.</p>${btVico(pt, "Falar com o Vico", { nicho: (nichoDe(p.nicho) || {}).id || "" })}</div>
+        <div class="partilha"><span>Compartilhar</span><a href="https://wa.me/?text=${encodeURIComponent(p.titulo + " ")}${u}"${fora} aria-label="Compartilhar no WhatsApp">${logoMarca(MARCAS.whatsapp)}</a><a href="${COMPARTILHA_LI}${u}"${fora} aria-label="Compartilhar no LinkedIn">${logoMarca(MARCAS.linkedin)}</a><button type="button" class="copia-link" hidden>${ic("elo")}<span aria-live="polite">Copiar link</span></button></div>`;
+}
 function paginaPost(p, todos) {
   const url = `/blog/${p.slug}`, capa = capaDe(p);
   const extra = [
@@ -180,18 +190,19 @@ function paginaPost(p, todos) {
   const n = nichoDe(p.nicho);
   return documento({
     titulo: `${p.titulo_seo} | VCA Company`, descricao: p.descricao, url, imagem: capa, tipo: "article", extra, ativo: "blog", nicho: n ? n.id : "",
-    corpo: `<article class="pag post">
-    <header class="post-cab">
+    corpo: `<article class="pag post art">
+    <header class="cx art-cab${p.capa ? "" : " sem-capa"}"><div>
         ${trilha([["Blog", "/blog"], [p.categoria]])}
+        <p class="art-data"><time datetime="${p.data}">${dataBR(p.data)}</time> · ${p.minutos} min de leitura</p>
         <h1 class="post-tit">${esc(p.titulo)}</h1>
-        <p class="post-lead">${esc(p.descricao)}</p>
-        <p class="post-meta">Equipe VCA Company · <time datetime="${p.data}">${dataBR(p.data)}</time> · ${p.minutos} min de leitura</p>
-    </header>
-    ${p.capa ? figura(p.capa, p.capa_alt || "", p.capa_credito ? (p.capa_link ? `<a href="${esc(p.capa_link)}" target="_blank" rel="noopener">${esc(p.capa_credito)}</a>` : esc(p.capa_credito)) : "", { classe: "post-capa", prioridade: true }) : ""}
+        <p class="post-lead">${esc(p.descricao)}</p></div>
+    ${p.capa ? figura(p.capa, p.capa_alt || "", p.capa_credito ? (p.capa_link ? `<a href="${esc(p.capa_link)}" target="_blank" rel="noopener">${esc(p.capa_credito)}</a>` : esc(p.capa_credito)) : "", { classe: "art-capa", prioridade: true }) : ""}</header>
+    <div class="cx art-l">
+    <aside class="art-lado">${lateral(p, url)}</aside>
     <div class="post-corpo">
 ${p.html}
 ${caixaCta(true, p.nicho)}
-    </div>
+    </div></div>
 </article>
 <section class="sec" aria-labelledby="leia-tambem"><div class="cx"><div class="sec-cab"><h2 id="leia-tambem" class="h2">Leia também</h2></div>
 <div class="blog-grid">
@@ -215,9 +226,11 @@ function paginaLista(posts) {
       migalhas(pt, [["Blog", url]]),
     ],
     corpo: `<section class="pag"><div class="cx"><div class="pag-cab"><h1 class="h1">Conteúdo para organizar e vender mais</h1><p class="sub">Guias práticos sobre automação, CRM, WhatsApp e gestão, escritos por quem implanta esses sistemas todos os dias.</p></div>
+<div class="posts blog-destaques">${posts.slice(0, 3).map((p) => destaque(pt, p)).join("\n")}</div>
+<div class="sec-cab blog-todos"><h2 class="h2">Todos os artigos</h2></div>
 <div class="blog-filtros" role="toolbar" aria-label="Filtrar por assunto"><button type="button" class="blog-filtro is-active" data-filtro="">Todos</button>${cats.map((c) => `<button type="button" class="blog-filtro" data-filtro="${esc(slugify(c))}">${esc(c)}</button>`).join("")}</div>
 <div class="blog-grid blog-grid-lista">
-${posts.map((p, i) => cartao(p, "h2", !i)).join("\n")}
+${posts.map((p, i) => cartao(p, "h3", i < 3)).join("\n")}
 </div></div></section>
 ${secFinal(pt)}`,
   });
@@ -253,7 +266,6 @@ function paginaNicho(n, posts) {
   const url = `/${n.slug}`, artigos = artigosDo(n, posts), automacoes = AUTOMACOES_DO_NICHO[n.id];
   if (!automacoes) throw new Error("nicho sem automações em AUTOMACOES_DO_NICHO: " + n.id);
   const recurso = ([t, p, img, alt], i, l) => `<div class="ap-bloco${larguraBloco(i, l.length)}${img ? "" : " so-texto"} rv"><div class="ap-bl-txt"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>${img ? figura(img, alt, "", { classe: "ap-bl-img" }) : ""}</div>`;
-  const demo = demonstracao([n.demo], pt, { cedo: true });
   return documento({
     titulo: `${n.titulo_seo} | VCA Company`, descricao: n.descricao, url, ativo: "solucoes", nicho: n.id,
     versoes: { pt: url, en: LINGUAS[1].rotas.solucoes + "#" + n.demo, es: LINGUAS[2].rotas.solucoes + "#" + n.demo },
@@ -269,8 +281,9 @@ function paginaNicho(n, posts) {
     corpo: `<section class="pag"><div class="cx"><div class="pag-cab">${trilha([["Soluções", "/solucoes"], [n.nome]])}
 <h1 class="h1">${esc(n.h1)}</h1><p class="sub">${esc(n.sub)}</p>${btGrande(pt, "Falar com o especialista", { nicho: n.id })}
 <ul class="nicho-selos">${SELOS.map((s) => `<li>${ic("certo")}${esc(s)}</li>`).join("")}</ul></div>
-${demo || figura(n.hero[0], n.hero[1], "", { prioridade: true })}
-<p class="tela-nota">${esc(pt.geral.telaReal)}</p></div></section>
+</div>
+${filme(n.demo, pt, { cedo: true, gira: true, nome: n.hero[1] })}
+<p class="tela-nota">${esc(pt.videos.texto)}</p></section>
 
 <section class="sec" aria-labelledby="dores"><div class="cx"><div class="sec-cab"><h2 id="dores" class="h2">O que trava ${esc(n.curto)} hoje</h2></div>
 <ul class="dores">${n.dores.map(([t, p]) => `<li><h3>${esc(t)}</h3><p>${esc(p)}</p></li>`).join("")}</ul></div></section>
@@ -460,7 +473,7 @@ for (const f of fs.readdirSync(path.join(RAIZ, "blog")).filter((f) => f.endsWith
 }
 const paginas = paginasDasLinguas(posts);
 for (const p of paginas) escreve(p.arquivo, p.html());
-const semUso = CAMPOS.filter((c) => !usados.has(c.k) && c.k !== "sobre.video");   // o vídeo é trocado no vca.js
+const semUso = CAMPOS.filter((c) => !usados.has(c.k) && !["sobre.video", "rodape.linkedin"].includes(c.k));   // esses dois são trocados no vca.js
 if (semUso.length) throw new Error("campo do painel que nenhuma página usa: " + semUso.map((c) => c.k).join(", "));
 for (const T of LINGUAS) escreve(`chat/${T.cod}.json`, arquivoChat(T));
 for (const p of posts) escreve(`blog/${p.slug}.html`, paginaPost(p, posts));

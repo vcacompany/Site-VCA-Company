@@ -74,6 +74,8 @@
     if (!t) return;
     todos('[data-ed]').forEach(function (e) { var v = t[e.getAttribute('data-ed')]; if (typeof v === 'string' && v.trim() && e.textContent !== v) e.textContent = v; });
     var v = um('.sb-video video'), novo = t['sobre.video'];
+    var li = um('[data-linkedin]'), pagina = t['rodape.linkedin'];
+    if (li && typeof pagina === 'string' && /^https:\/\/([a-z]+\.)?linkedin\.com\/\S+$/i.test(pagina.trim())) { li.href = pagina.trim(); li.setAttribute('aria-label', 'LinkedIn'); }
     if (v && typeof novo === 'string' && /^https:\/\/\S+$/.test(novo.trim()) && novo.trim() !== VIDEO_DO_SITE && v.getAttribute('src') !== novo.trim()) { v.removeAttribute('poster'); v.src = novo.trim(); }
   }
   if (um('[data-ed]')) {
@@ -133,41 +135,34 @@
     if ('IntersectionObserver' in w) new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; liga(); }).observe(pontos.parentNode); else { vendo = true; liga(); }
   })();
 
-  /* ---------- vídeos do painel por nicho: tocam só quando aparecem na tela ---------- */
-  todos('.demo').forEach(function (demo) {
-    var videos = todos('video', demo), abas = todos('.demo-abas button', demo), pausa = um('.demo-pausa', demo), frase = um('.demo-frase', demo);
-    var atual = videos[0], vendo = false, quer = !parado && !economia;
-    function cartaz(v) { var p = v.getAttribute('data-poster'); if (p) { v.poster = p; v.removeAttribute('data-poster'); } }
-    function estado() { pausa.classList.toggle('parado', !quer); pausa.setAttribute('aria-label', demo.getAttribute(quer ? 'data-pausar' : 'data-tocar')); }
-    function toca() { if (vendo && quer) { var p = atual.play(); if (p) p.catch(function () { }); } else atual.pause(); }
-    function escolhe(nicho, foco) {
-      var v = videos.filter(function (x) { return x.getAttribute('data-nicho') === nicho; })[0]; if (!v) return;
-      atual.pause(); cartaz(v); videos.forEach(function (x) { x.classList.toggle('on', x === v); }); atual = v;
-      abas.forEach(function (b) {
-        var s = b.getAttribute('data-nicho') === nicho; b.setAttribute('aria-selected', String(s)); b.tabIndex = s ? 0 : -1;
-        if (!s) return;
-        um('[role="tabpanel"]', demo).setAttribute('aria-labelledby', b.id);
-        if (frase) { frase.firstElementChild.textContent = b.getAttribute('data-frase'); um('a', frase).href = b.getAttribute('data-link'); }
-        if (foco) b.focus();
-        var cx = b.parentNode; cx.scrollTo({ left: b.offsetLeft - (cx.clientWidth - b.offsetWidth) / 2, behavior: parado ? 'auto' : 'smooth' });
-      });
-      toca();
-    }
-    abas.forEach(function (b, i) {
-      b.addEventListener('click', function () { escolhe(b.getAttribute('data-nicho')); });
-      b.addEventListener('keydown', function (e) {
-        var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 }[e.key]; if (n === undefined) return;
-        e.preventDefault(); escolhe(abas[(n + abas.length) % abas.length].getAttribute('data-nicho'), true);
-      });
-    });
-    pausa.addEventListener('click', function () { quer = !quer; estado(); toca(); });
+  /* ---------- os filmes: o vídeo só baixa e toca quando aparece na tela ---------- */
+  todos('.filme').forEach(function (f) {
+    var v = um('video', f), b = um('.filme-pausa', f), vendo = false, quer = !parado && !economia;
+    function estado() { b.classList.toggle('parado', !quer); b.setAttribute('aria-label', f.getAttribute(quer ? 'data-pausar' : 'data-tocar')); }
+    function toca() { if (vendo && quer) { var p = v.play(); if (p) p.catch(function () { }); } else v.pause(); }
+    v.addEventListener('playing', function () { f.classList.add('tocou'); });   // até aqui quem aparece é o cartaz, igual ao primeiro quadro
+    b.addEventListener('click', function () { quer = !quer; estado(); if (quer) vendo = true; toca(); });
     estado();
-    if (!('IntersectionObserver' in w)) { cartaz(atual); return; }
-    new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) cartaz(atual); }); }, { rootMargin: '500px' }).observe(demo);
-    /* o vídeo só começa a baixar depois que a página terminou de abrir, para não atrasar o resto */
-    var olha = function () { new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; toca(); }, { threshold: .35 }).observe(um('.demo-tela', demo)); };
+    if (!('IntersectionObserver' in w)) return;
+    /* começa depois que a página terminou de abrir, para não atrasar o resto */
+    var olha = function () { new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; toca(); }, { threshold: .2 }).observe(f); };
     if (d.readyState === 'complete') olha(); else w.addEventListener('load', olha);
   });
+  /* o filme grande entra inclinado para trás e endireita conforme a pessoa desce */
+  var giram = parado ? [] : todos('.filme.gira');
+  if (giram.length) (function () {
+    var agenda = 0;
+    function mexe() {
+      agenda = 0;
+      var alt = w.innerHeight, rolou = w.pageYOffset;
+      giram.forEach(function (f) {   // conta a partir de onde o filme aparece: assim entra inclinado em qualquer tamanho de tela
+        var topo = f.getBoundingClientRect().top, k = Math.min(1, Math.max(0, .35 + .65 * (Math.min(alt * .96, topo + rolou) - topo) / (alt * .38)));
+        f.firstElementChild.style.setProperty('--k', (1 - Math.pow(1 - k, 1.6)).toFixed(4));
+      });
+    }
+    var pede = function () { if (!agenda) agenda = requestAnimationFrame(mexe); };
+    w.addEventListener('scroll', pede, { passive: true }); w.addEventListener('resize', pede); mexe();
+  })();
 
   /* ---------- vídeo da página Sobre nós ---------- */
   var sb = um('.sb-video');
@@ -192,9 +187,34 @@
     b.addEventListener('click', function () {
       var f = b.getAttribute('data-filtro');
       todos('.blog-filtro').forEach(function (x) { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-      todos('.blog-grid-lista .blog-card').forEach(function (c) { c.hidden = !!f && c.getAttribute('data-cat') !== f; });
+      /* sem filtro, os três primeiros aparecem só em cima, como destaque */
+      todos('.blog-destaques, .blog-todos').forEach(function (e) { e.hidden = !!f; });
+      todos('.blog-grid-lista .blog-card').forEach(function (c) { c.hidden = f ? c.getAttribute('data-cat') !== f : c.hasAttribute('data-destaque'); });
     });
   });
+
+  /* ---------- artigo: onde a pessoa está no índice, o quanto já leu e o botão de copiar o link ---------- */
+  var art = um('.art-l');
+  if (art) (function () {
+    var corpo = um('.post-corpo', art), indice = um('.indice', art), copia = um('.copia-link', art), agenda = 0;
+    if (indice) {
+      if (w.matchMedia && matchMedia('(max-width: 1040px)').matches) indice.open = false;
+      var links = todos('a', indice), alvos = links.map(function (a) { return d.getElementById(a.hash.slice(1)); }), lista = um('ol', indice);
+      var le = function () {
+        agenda = 0;
+        var r = corpo.getBoundingClientRect(), linha = w.innerHeight * .32, n = -1;
+        alvos.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < linha) n = i; });
+        lista.style.setProperty('--p', Math.min(1, Math.max(0, (linha - r.top) / Math.max(1, r.height - w.innerHeight * .6))).toFixed(4));
+        links.forEach(function (a, i) { if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      };
+      var pede = function () { if (!agenda) agenda = requestAnimationFrame(le); };
+      w.addEventListener('scroll', pede, { passive: true }); w.addEventListener('resize', pede); le();
+    }
+    if (copia && navigator.clipboard) {
+      copia.hidden = false; var txt = copia.lastElementChild, antes = txt.textContent, volta;
+      copia.addEventListener('click', function () { navigator.clipboard.writeText(location.href.split('#')[0]).then(function () { txt.textContent = 'Link copiado'; clearTimeout(volta); volta = setTimeout(function () { txt.textContent = antes; }, 2200); }).catch(function () { }); });
+    }
+  })();
 
   /* ---------- vídeo da página de revenda, com controles próprios ---------- */
   var rv = um('.rv-video');

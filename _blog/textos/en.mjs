@@ -10,7 +10,7 @@ export default {
     tema: "Switch between light and dark", lingua: "Choose the language", login: "Login", breve: "Coming soon", exemplo: "Example",
     falar: "Talk to us", especialista: "Talk to a specialist", falarCom: "Talk to Vico", verAutomacao: "See how it works", verTodas: "See all",
     anterior: "Previous", proximo: "Next", ferramentas: "Tools", telaReal: "Real VCA system screen, with a sample company and sample data. The interface is in Portuguese.",
-    whatsapp: "I'd rather use WhatsApp", soPt: "in Portuguese", pausar: "Pause the video", tocar: "Play the video",
+    whatsapp: "I'd rather use WhatsApp", soPt: "in Portuguese", linkedin: "Share on LinkedIn", pausar: "Pause the video", tocar: "Play the video",
   },
   menu: { automacoes: "Automations", solucoes: "Solutions", planos: "Plans", sobre: "About us", blog: "Blog", todas: "See all automations" },
 
@@ -40,7 +40,7 @@ export default {
     itens: ["Your logo, your colors and pages named the way your industry speaks", "Opens in the browser and installs as an app on your team's phones", "The month's numbers on one screen, with no spreadsheet to build"],
     botao: "I want this in my business", alt: "System overview on a computer, with revenue, contacts, bookings and the sales funnel", altCelular: "The same system open on a phone",
   },
-  videos: { texto: "Recordings of the real system, with sample companies and data.", link: "Learn about this industry's system", abas: "See the system in your industry" },
+  videos: { texto: "The screens are from the real system, with sample companies and data." },
   metodo: {
     selo: "The VCA method", titulo: "More than an agency. A", destaque: "system that scales.", texto: "VCA builds your company's systems and automation on three pillars that complete each other, and that give VCA its name: Visão, Clareza, Ação.",
     passos: [

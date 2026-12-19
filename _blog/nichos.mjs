@@ -2,7 +2,7 @@
    O gerador (_blog/gerar.mjs) monta cada página com este conteúdo e liga a ela os artigos da mesma categoria do blog.
    - id/sel: o nicho já vem escolhido no formulário do diagnóstico (/?nicho=<id>#agendar)
    - imagens: telas reais do sistema com dados de exemplo (nunca marca ou dado de cliente)
-   - demo: a gravação do topo (DEMOS em inicio.mjs, arquivos em /midia). Sem o arquivo, fica a imagem do hero
+   - demo: o filme do topo (arquivos em /midia, feitos em _blog/filme)
    - integra: integrações que a VCA pode fazer no projeto (marca em inicio.mjs, texto, nome se for outro). São possíveis,
      não prometa como pronto o que ainda depende de avaliar
    - passos: os mesmos do "Escolha o seu negócio" da página inicial (site antigo) */

@@ -7,6 +7,10 @@ resumo: A Meta passou a cobrar mensagens de serviço na API do WhatsApp Business
 categoria: Notícias
 nicho: sistema-para-clinicas
 palavra_chave: cobrança mensagens serviço WhatsApp Business API
+capa: /blog/img/automacao-whatsapp-para-empresas/capa.webp
+capa_alt: Dona de loja sorrindo enquanto responde clientes pelo celular
+capa_credito: Foto: Mel Navala / Pexels
+capa_link: https://www.pexels.com/photo/40091036/
 data: 2026-11-21
 atualizado: 2026-11-23
 ---

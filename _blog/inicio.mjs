@@ -44,6 +44,7 @@ export const CAMPOS = [
   campo("Chamada final", "final.botao", "Botão", pt.final.botao),
 
   campo("Rodapé", "rodape.frase", "Frase abaixo do logo", pt.rodape.frase, "longo"),
+  campo("Rodapé", "rodape.linkedin", "Link da página no LinkedIn", "", "link"),
 
   campo("Sobre nós", "sobre.selo", "Selo", pt.sobre.selo),
   campo("Sobre nós", "sobre.titulo", "Título", pt.sobre.titulo),
@@ -66,10 +67,7 @@ export function ed(T, k, txt) {
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/* ---------- a demonstração: o painel de verdade, gravado, um vídeo por nicho ----------
-   Os arquivos ficam em /midia (<id>.mp4, <id>.webm e o cartaz <id>.webp, 1280x800, sem som) e são do sistema real com
-   empresas e dados inventados. Nicho sem gravação não entra na fileira: basta o arquivo existir para ele aparecer.
-   O nome e a frase de cada um ficam nos textos (solucoes.nichos). */
+/* ---------- os nichos: o nome e a frase de cada um ficam nos textos (solucoes.nichos) ---------- */
 const MIDIA = new URL("../midia/", import.meta.url);
 const linhaFina = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 export const DEMOS = [
@@ -88,32 +86,26 @@ export const DEMOS = [
   { id: "lojas", slug: "", frase: "Venda no balcão, estoque por tamanho e cor, o caixa do dia e o assistente.",
     ic: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>' },
 ];
-const arqDemo = (id, ext) => new URL(id + "." + ext, MIDIA);
-const temDemo = (id) => fs.existsSync(arqDemo(id, "mp4")) && fs.existsSync(arqDemo(id, "webp"));
-/* o endereço leva um código do conteúdo: gravou de novo, o navegador busca o arquivo novo */
-const endDemo = (id, ext) => `/midia/${id}.${ext}?v=${createHash("md5").update(fs.readFileSync(arqDemo(id, ext))).digest("hex").slice(0, 8)}`;
-const PAUSA = linhaFina('<path class="i-pausa" d="M9 5v14M15 5v14"/><path class="i-toca" d="M8 5v14l11-7z"/>');
 /* para onde vai o nicho: a página dele em português; nas outras línguas, o trecho dele na página de soluções */
 export const linkNicho = (T, d) => T.cod === "pt" && d.slug ? "/" + d.slug : T.rotas.solucoes + "#" + d.id;
 
-/* a janela com o vídeo (cedo: o cartaz já vem na abertura da página). Com mais de um nicho, a fileira de cima troca o vídeo; só o nicho aberto é baixado. */
-export function demonstracao(ids, T, { cedo = false } = {}) {
-  const lista = DEMOS.filter((d) => ids.includes(d.id) && temDemo(d.id)), N = T.solucoes.nichos;
-  if (!lista.length) return "";
-  const varios = lista.length > 1;
-  const video = (d, i) => `<video class="${i ? "" : "on"}" data-nicho="${d.id}" width="1280" height="800" muted loop playsinline preload="none" ${i || !cedo ? "data-poster" : "poster"}="${endDemo(d.id, "webp")}" aria-label="${esc(N[d.id].titulo + ": " + N[d.id].frase)}">${fs.existsSync(arqDemo(d.id, "webm")) ? `<source src="${endDemo(d.id, "webm")}" type="video/webm">` : ""}<source src="${endDemo(d.id, "mp4")}" type="video/mp4"></video>`;
-  return `<div class="demo" data-pausar="${esc(T.geral.pausar)}" data-tocar="${esc(T.geral.tocar)}">
-    ${varios ? `<div class="demo-abas" role="tablist" aria-label="${esc(T.videos.abas)}">
-        ${lista.map((d, i) => `<button type="button" role="tab" id="demo-aba-${d.id}" aria-controls="demo-janela" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""} data-nicho="${d.id}" data-frase="${esc(N[d.id].frase)}" data-link="${linkNicho(T, d)}">${linhaFina(d.ic)}${esc(N[d.id].aba)}</button>`).join("\n        ")}
-    </div>
-    ` : ""}<div class="demo-janela"${varios ? ` id="demo-janela" role="tabpanel" aria-labelledby="demo-aba-${lista[0].id}"` : ""}>
-        <div class="demo-barra"><i></i><i></i><i></i><button type="button" class="demo-pausa" aria-label="${esc(T.geral.pausar)}">${PAUSA}</button></div>
-        <div class="demo-tela">
-            ${lista.map(video).join("\n            ")}
-        </div>
-    </div>${varios ? `
-    <p class="demo-frase"><span>${esc(N[lista[0].id].frase)}</span> <a href="${linkNicho(T, lista[0])}">${esc(T.videos.link)}</a></p>` : ""}
-</div>`;
+/* ---------- os vídeos em motion: "geral" no início e um por nicho ----------
+   Feitos em _blog/filme (Remotion) com as telas do sistema de verdade, empresas e dados inventados. Em /midia, cada um tem
+   <id> (1920x1080, computador) e <id>-alto (1080x1350, celular), em .webm, .mp4 e o cartaz .webp. O cartaz é o primeiro
+   quadro e fica embaixo do vídeo, que só baixa e toca quando aparece na tela.
+   cedo: já aparece na abertura da página. gira: entra inclinado e endireita conforme a pessoa desce. */
+const arqMidia = (id, ext) => new URL(id + "." + ext, MIDIA);
+/* o endereço leva um código do conteúdo: mudou o vídeo, o navegador busca o arquivo novo */
+const endMidia = (id, ext) => `/midia/${id}.${ext}?v=${createHash("md5").update(fs.readFileSync(arqMidia(id, ext))).digest("hex").slice(0, 8)}`;
+const PAUSA = linhaFina('<path class="i-pausa" d="M9 5v14M15 5v14"/><path class="i-toca" d="M8 5v14l11-7z"/>');
+export function filme(id, T, { cedo = false, gira = false, nome } = {}) {
+  const alto = id + "-alto", cel = ' media="(max-width: 720px)"';
+  const fontes = [[alto, cel], [id, ""]].flatMap(([i, m]) => ["webm", "mp4"].map((e) => `<source src="${endMidia(i, e)}" type="video/${e}"${m}>`)).join("");
+  return `<div class="filme${gira ? " gira" : ""}" data-pausar="${esc(T.geral.pausar)}" data-tocar="${esc(T.geral.tocar)}"><div class="filme-q">
+    <picture><source${cel} srcset="${endMidia(alto, "webp")}" width="1080" height="1350"><img src="${endMidia(id, "webp")}" alt="${esc(nome)}" width="1920" height="1080"${cedo ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1">${fontes}</video>
+    <button type="button" class="filme-pausa" aria-label="${esc(T.geral.pausar)}">${PAUSA}</button>
+</div></div>`;
 }
 
 /* ---------- logos das plataformas ----------

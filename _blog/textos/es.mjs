@@ -10,7 +10,7 @@ export default {
     tema: "Cambiar entre claro y oscuro", lingua: "Elegir el idioma", login: "Login", breve: "Próximamente", exemplo: "Ejemplo",
     falar: "Contáctanos", especialista: "Hablar con un especialista", falarCom: "Habla con Vico", verAutomacao: "Ver cómo funciona", verTodas: "Ver todas",
     anterior: "Anterior", proximo: "Siguiente", ferramentas: "Herramientas", telaReal: "Pantalla real del sistema de VCA, con empresa y datos de ejemplo. La interfaz está en portugués.",
-    whatsapp: "Prefiero hablar por WhatsApp", soPt: "en portugués", pausar: "Pausar el video", tocar: "Reproducir el video",
+    whatsapp: "Prefiero hablar por WhatsApp", soPt: "en portugués", linkedin: "Compartir en LinkedIn", pausar: "Pausar el video", tocar: "Reproducir el video",
   },
   menu: { automacoes: "Automatizaciones", solucoes: "Soluciones", planos: "Planes", sobre: "Nosotros", blog: "Blog", todas: "Ver todas las automatizaciones" },
 
@@ -40,7 +40,7 @@ export default {
     itens: ["Tu logo, tus colores y las páginas con los nombres de tu sector", "Se abre en el navegador y se instala como aplicación en el celular del equipo", "Los números del mes en una pantalla, sin armar planillas"],
     botao: "Lo quiero en mi negocio", alt: "Vista general del sistema en la computadora, con facturación, contactos, citas y embudo de ventas", altCelular: "El mismo sistema abierto en el celular",
   },
-  videos: { texto: "Grabaciones del sistema real, con empresas y datos de ejemplo.", link: "Conocer el sistema de este sector", abas: "Mira el sistema en tu sector" },
+  videos: { texto: "Las pantallas son del sistema real, con empresas y datos de ejemplo." },
   metodo: {
     selo: "El método VCA", titulo: "Más que una agencia. Un", destaque: "sistema de escala.", texto: "VCA desarrolla los sistemas y la automatización de tu negocio sobre tres pilares que se complementan y que son también su nombre: Visão, Clareza, Ação.",
     passos: [

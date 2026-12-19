@@ -4,7 +4,7 @@
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { ic } from "./icones.mjs";
-import { MARCAS, INTEGRACOES, DEMOS, logoMarca, demonstracao, linkNicho, ed } from "./inicio.mjs";
+import { MARCAS, INTEGRACOES, DEMOS, logoMarca, filme, linkNicho, ed } from "./inicio.mjs";
 import { DEPOIMENTOS } from "./depoimentos.mjs";
 import pt from "./textos/pt.mjs";
 import en from "./textos/en.mjs";
@@ -176,14 +176,17 @@ export function topo(T, { ativo = "", versoes = null, automacao = "" } = {}) {
 </div>`;
 }
 
-/* ---------- rodapé e fim do documento ---------- */
+/* ---------- rodapé e fim do documento ----------
+   Os logos oficiais do WhatsApp, do Instagram e do LinkedIn. Enquanto o link da página da VCA no LinkedIn não é preenchido no
+   painel (rodape.linkedin), o logo dele compartilha o site; com o link, o vca.js troca o endereço. */
+export const COMPARTILHA_LI = "https://www.linkedin.com/sharing/share-offsite/?url=";
 export function rodape(T, { vico = true, nicho = "" } = {}) {
   const R = T.rodape, M = T.menu, so = T.geral.soPt ? ` <small>(${esc(T.geral.soPt)})</small>` : "", a = (h, t, x = "") => `<a href="${h}"${x}>${t}</a>`, fora = ' target="_blank" rel="noopener"';
   const col = (tit, links) => `<nav class="pe-col" aria-label="${esc(tit)}"><p>${esc(tit)}</p>${links.join("")}</nav>`;
   return `<footer class="pe">
     <div class="cx">
         <div class="pe-marca"><img src="/imagens/logo-vca.webp" alt="VCA Company" width="157" height="54" loading="lazy"><p${ed(T, "rodape.frase", R.frase)}>${esc(R.frase)}</p>
-            <div class="pe-redes"><a href="${esc(waDe(T))}"${fora} data-cta="whatsapp" aria-label="WhatsApp">${ic("whatsapp")}</a><a href="${INSTA}"${fora} aria-label="Instagram">${ic("instagram")}</a><a href="mailto:vcacompanyofficial@gmail.com" aria-label="${esc(R.email)}">${ic("carta")}</a></div></div>
+            <ul class="pe-redes rv">${[["whatsapp", esc(waDe(T)), "WhatsApp", ' data-cta="whatsapp"'], ["instagram", INSTA, "Instagram", ""], ["linkedin", COMPARTILHA_LI + encodeURIComponent(SITE + "/"), T.geral.linkedin, " data-linkedin"]].map(([k, h, nome, x]) => `<li><a href="${h}"${fora}${x} aria-label="${esc(nome)}">${logoMarca(MARCAS[k])}</a></li>`).join("")}</ul></div>
         <ul class="pe-vca">${T.metodo.passos.map(([t]) => `<li>${esc(t)}</li>`).join("")}</ul>
         <div class="pe-g">
             ${col(R.empresa, [a(rota(T, "sobre"), esc(M.sobre)), a(rota(T, "solucoes"), esc(M.solucoes)), a(rota(T, "planos"), esc(M.planos)), a("/blog", esc(M.blog) + so), a("/revendedores", esc(R.revenda) + so)])}
@@ -256,12 +259,10 @@ ${corpo}
 ${rodape(T)}`;
 }
 
-/* ---------- integrações: cada ferramenta ligada por uma linha ao logo da VCA ----------
-   Posições em porcentagem da área (1000 x 440). Em tela pequena as linhas somem e vira uma fileira. */
-const LUGAR = [[25, 8], [8.500, 27], [23.500, 39], [23.500, 61], [8.500, 73], [25, 92], [75, 8], [91.500, 27], [76.500, 39], [76.500, 61], [91.500, 73], [75, 92]];
-function redeDeIntegracoes(T) {
-  const linha = ([x, y], i) => { const X = x * 10, Y = y * 4.4, m = (X + 500) / 2, d = `M${X} ${Y}C${m} ${Y} ${m} 220 500 220`; return `<path d="${d}"/><path class="corre" d="${d}" style="animation-delay:${(-(i * 1.7) % 4.8).toFixed(1)}s"/>`; };
-  return `<div class="rede"><svg viewBox="0 0 1000 440" aria-hidden="true">${LUGAR.map(linha).join("")}</svg><div class="rede-vca"><img src="/imagens/logo-vca.webp" alt="VCA" width="99" height="34" loading="lazy"></div><ul>${INTEGRACOES.map((k, i) => `<li style="--x:${LUGAR[i][0]}%;--y:${LUGAR[i][1]}%">${logoMarca(MARCAS[k], T.integra.marcas[k])}${esc(T.integra.marcas[k])}</li>`).join("")}</ul></div>`;
+/* ---------- integrações: os logos oficiais passando em uma fileira só, sumindo nas pontas ---------- */
+function filaDeMarcas(T) {
+  const lista = (copia) => `<ul${copia ? ' aria-hidden="true"' : ""}>${INTEGRACOES.map((k) => `<li>${logoMarca(MARCAS[k], T.integra.marcas[k])}<span>${esc(T.integra.marcas[k])}</span></li>`).join("")}</ul>`;
+  return `<div class="fila"><div class="fila-c">${lista(false)}${lista(true)}</div></div>`;
 }
 
 /* as duas telas reais que aparecem ao lado de cada automação no início */
@@ -279,27 +280,26 @@ const ORG_COMPLETA = {
   makesOffer: ["Sistemas e CRM com IA", "Automação de atendimento no WhatsApp", "Automação de processos", "Integração de ferramentas", "Site integrado ao sistema"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
   sameAs: [INSTA],
 };
+/* um artigo em destaque (início e lista do blog): o primeiro é grande, os outros dois ficam ao lado */
+export const destaque = (T, p) => { const so = T.cod === "pt" ? "" : ' hreflang="pt-BR" lang="pt-BR"'; return `<a class="pt-c" href="/blog/${p.slug}"${so}><span class="pt-img">${p.capa ? img(p.capa, "") : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span><span class="pt-d"><span class="etiqueta">${esc(p.categoria)}</span><time datetime="${p.data}" lang="${T.lang}">${esc(dataLonga(T, p.data))}</time></span><b>${esc(p.titulo)}</b></a>`; };
 export function paginaInicio(T, posts) {
-  const H = T.hero, A = T.automSec, S = T.sistema, V = T.videos, I = T.integra, M = T.metodo, so = T.cod === "pt" ? "" : ' hreflang="pt-BR" lang="pt-BR"';
+  const H = T.hero, A = T.automSec, S = T.sistema, V = T.videos, I = T.integra, M = T.metodo;
   const ld = [jsonLd({ "@context": "https://schema.org", "@graph": [
     ...(T.cod === "pt" ? [ORG_COMPLETA, { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "VCA Company", inLanguage: LINGUAS.map((L) => L.lang), publisher: { "@id": SITE + "/#organizacao" } }]
       : [{ "@type": "WebPage", url: absoluto(T.rotas.inicio), name: T.seo.inicio[0], description: T.seo.inicio[1], inLanguage: T.lang, isPartOf: { "@id": SITE + "/#site" }, about: { "@id": SITE + "/#organizacao" } }]),
     { "@type": "FAQPage", "@id": absoluto(T.rotas.inicio) + "#faq", inLanguage: T.lang, mainEntity: pergLd(T.faq.itens) },
   ] })];
-  const post = (p) => `<a class="pt-c" href="/blog/${p.slug}"${so}><span class="pt-img">${p.capa ? img(p.capa, "") : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span><time datetime="${p.data}" lang="${T.lang}">${esc(dataLonga(T, p.data))}</time><b>${esc(p.titulo)}</b></a>`;
+  const post = (p) => destaque(T, p);
   const automacao = (id, i) => { const a = T.automacoes.lista[id], [x, y] = RECORTES[id]; return `<li class="au-item${i ? "" : " on"}"><h3><button type="button" class="au-bt" id="au-bt-${id}" aria-expanded="${!i}" aria-controls="au-${id}">${ic(ICONE[id])}${esc(a.nome)}<span class="mais" aria-hidden="true"></span></button></h3><div class="au-abre" id="au-${id}" role="region" aria-labelledby="au-bt-${id}"><div><p>${esc(a.frase)}</p><a class="seta" href="${rota(T, "automacoes", id)}">${esc(T.geral.verAutomacao)}<span class="so-leitor">: ${esc(a.nome)}</span>${ic("seta")}</a></div></div><div class="au-tela">${[x, y].map((n, j) => img(`/imagens/painel/${n}.webp`, j ? "" : `${a.nome}: ${T.geral.telaReal}`, { escala: 2 })).join("")}</div></li>`; };
-  const corpo = `<section class="hero" id="home"><div class="cx hero-l">
-    <div class="hero-txt">
+  const corpo = `<section class="hero" id="home">
+    <div class="cx hero-txt">
         <h1 class="h1"><span${ed(T, "hero.titulo", H.titulo)}>${esc(H.titulo)}</span> <span${ed(T, "hero.destaque", H.destaque)}>${esc(H.destaque)}</span></h1>
         <p class="sub"${ed(T, "hero.subtitulo", H.subtitulo)}>${esc(H.subtitulo)}</p>
         <div class="hero-bts">${btGrande(T, H.botao, { k: "hero.botao" })}<a class="seta" href="${rota(T, "automacoes")}"><span${ed(T, "hero.botao2", H.botao2)}>${esc(H.botao2)}</span>${ic("seta")}</a></div>
     </div>
-    <div class="hero-img"><div class="hero-painel">${img("/imagens/painel/topo.webp", S.alt, { classe: "so-claro", cedo: true })}${img("/imagens/painel/topo-escuro.webp", S.alt, { classe: "so-escuro" })}</div></div>
-</div></section>
-
-<section class="sec" id="videos"><div class="cx"><div class="sec-cab centro"><h2 class="h2">${esc(V.abas)}</h2><p class="sub"${ed(T, "videos.texto", V.texto)}>${esc(V.texto)}</p></div>
-    ${demonstracao(DEMOS.map((d) => d.id), T)}
-</div></section>
+    ${filme("geral", T, { cedo: true, gira: true, nome: S.alt })}
+    <p class="tela-nota"${ed(T, "videos.texto", V.texto)}>${esc(V.texto)}</p>
+</section>
 
 <section class="sec palco" id="metodo"><canvas class="pontos" aria-hidden="true"></canvas><div class="cx trindade">
     <div><p class="metodo-selo">${esc(M.selo)}</p><h2 class="h2">${esc(M.titulo)} <span>${esc(M.destaque)}</span></h2><p class="sub">${esc(M.texto)}</p>
@@ -314,9 +314,9 @@ export function paginaInicio(T, posts) {
 <div class="aparelhos rv"><div class="ap-pc">${img("/imagens/painel/visao.webp", S.alt)}</div><div class="ap-cel">${img("/imagens/painel/celular.webp", S.altCelular)}</div></div>
 <ul class="sis-pontos">${S.itens.map((t, i) => `<li${ed(T, "sistema.item" + (i + 1), t)}>${esc(t)}</li>`).join("")}</ul></div></section>
 
-<section class="sec" id="integracoes"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "integra.titulo", I.titulo)}>${esc(I.titulo)}</h2><p class="sub"${ed(T, "integra.texto", I.texto)}>${esc(I.texto)}</p></div>
-${redeDeIntegracoes(T)}
-<p class="rede-nota"${ed(T, "integra.nota", I.nota)}>${esc(I.nota)}</p></div></section>
+<section class="sec" id="integracoes"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "integra.titulo", I.titulo)}>${esc(I.titulo)}</h2><p class="sub"${ed(T, "integra.texto", I.texto)}>${esc(I.texto)}</p></div></div>
+${filaDeMarcas(T)}
+<p class="cx fila-nota"${ed(T, "integra.nota", I.nota)}>${esc(I.nota)}</p></section>
 
 ${secDepoimentos(T)}
 
@@ -382,7 +382,7 @@ export function paginaSolucoes(T) {
   const um = (d) => {
     const n = S.nichos[d.id];
     return `<section class="sol" id="${d.id}"><div class="sol-txt"><h2>${esc(n.titulo)}</h2><p>${esc(n.texto)}</p><ul class="lista-c">${n.pontos.map((t) => `<li>${ic("certo")}<span>${esc(t)}</span></li>`).join("")}</ul><div class="sol-bts">${btVico(T, S.falar, { nicho: d.id })}${T.cod === "pt" && d.slug ? `<a class="seta" href="/${d.slug}">${esc(S.ver)}${ic("seta")}</a>` : ""}</div></div>
-${demonstracao([d.id], T)}</section>`;
+${filme(d.id, T, { nome: n.titulo + ": " + n.frase })}</section>`;
   };
   const corpo = `<div class="pag"><div class="cx"><div class="pag-cab"><h1 class="h1">${esc(S.titulo)}</h1><p class="sub">${esc(S.texto)}</p></div>
 ${DEMOS.map(um).join("\n")}

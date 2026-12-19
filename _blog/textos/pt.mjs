@@ -12,7 +12,7 @@ export default {
     tema: "Alternar entre claro e escuro", lingua: "Escolher o idioma", login: "Login", breve: "Em breve", exemplo: "Exemplo",
     falar: "Fale conosco", especialista: "Falar com o especialista", falarCom: "Fale com o Vico", verAutomacao: "Ver como funciona", verTodas: "Ver todas",
     anterior: "Anterior", proximo: "Próximo", ferramentas: "Ferramentas", telaReal: "Tela real do sistema da VCA, com empresa e dados de exemplo.",
-    whatsapp: "Prefiro falar no WhatsApp", soPt: "", pausar: "Pausar o vídeo", tocar: "Tocar o vídeo",
+    whatsapp: "Prefiro falar no WhatsApp", soPt: "", linkedin: "Compartilhar no LinkedIn", pausar: "Pausar o vídeo", tocar: "Tocar o vídeo",
   },
   menu: { automacoes: "Automações", solucoes: "Soluções", planos: "Planos", sobre: "Sobre nós", blog: "Blog", todas: "Ver todas as automações" },
 
@@ -42,7 +42,7 @@ export default {
     itens: ["O seu logo, as suas cores e as páginas com os nomes do seu segmento", "Abre no navegador e vira aplicativo no celular da equipe", "Os números do mês em uma tela, sem montar planilha"],
     botao: "Quero no meu negócio", alt: "Visão geral do sistema no computador, com faturamento, contatos, agendamentos e funil de vendas", altCelular: "O mesmo sistema aberto no celular",
   },
-  videos: { texto: "Gravações do sistema de verdade, com empresas e dados de exemplo.", link: "Conhecer o sistema desse nicho", abas: "Veja o sistema no seu nicho" },
+  videos: { texto: "As telas são do sistema de verdade, com empresas e dados de exemplo." },
   metodo: {
     selo: "O método VCA", titulo: "Mais do que uma agência. Um", destaque: "sistema de escala.", texto: "A VCA desenvolve os sistemas e a automação do seu negócio sobre três pilares que se complementam: éticos, claros e orientados a resultado.",
     passos: [

@@ -1,5 +1,5 @@
 /* Grava a demonstração de um nicho do painel REAL (código da main) com empresa e dados inventados (dados.cjs).
-   node gravar-demo.cjs <nicho>          grava e deixa midia/<nicho>.mp4, .webm e .webp no site
+   node gravar-demo.cjs <nicho>          grava e deixa <nicho>.mp4, .webm e .webp em ../olhar/gravacoes (o site usa os filmes de _blog/filme)
    node gravar-demo.cjs <nicho> --fotos  só abre as páginas do roteiro e fotografa (conferência), sem gravar
    Antes, quando o painel mudar: node congelar-painel.cjs  (compila uma cópia particular da main no rascunho)
    Nada sai daqui: o banco é um objeto na memória (banco-falso.js), a conta é inventada e a rede de fora é bloqueada,
@@ -7,7 +7,7 @@
 const p = require("puppeteer-core"), fs = require("fs"), path = require("path"), http = require("http"), cp = require("child_process"), { pathToFileURL } = require("url");
 const id = process.argv[2], soFotos = process.argv.includes("--fotos");
 const { montar, HORA } = require("./dados.cjs"), { ROTEIROS } = require("./roteiros.cjs");
-const PAINEL = path.join(__dirname, "../painel-congelado/vercel"), SAIDA = "C:/Users/joaonardezz/Desktop/Sites/_repos/Site-VCA-Company/midia", TMP = path.join(__dirname, "../quadros", id || "x");
+const PAINEL = path.join(__dirname, "../painel-congelado/vercel"), SAIDA = path.join(__dirname, "../olhar/gravacoes"), TMP = path.join(__dirname, "../quadros", id || "x");
 const FF = "C:/Users/joaonardezz/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin/";
 if (!ROTEIROS[id]) { console.error("nicho: " + Object.keys(ROTEIROS).join(", ")); process.exit(1); }
 const L = +(process.env.LARG || 1280), A = L * .625, DSF = 1280 / L, dorme = (ms) => new Promise((r) => setTimeout(r, ms));

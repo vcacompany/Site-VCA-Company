@@ -6,6 +6,10 @@ descricao: O Muse chega ao país pelo WhatsApp e executa compras, compara preço
 resumo: Agente de IA da Meta estreia no Brasil via WhatsApp e permite que o consumidor compre, compare e agende sem sair da conversa.
 categoria: Notícias
 palavra_chave: Muse Meta WhatsApp Brasil
+capa: /blog/img/whatsapp-business-ou-api-oficial/capa.webp
+capa_alt: Mãos digitando uma mensagem no celular
+capa_credito: Foto: RDNE Stock project / Pexels
+capa_link: https://www.pexels.com/photo/6669795/
 data: 2026-12-08
 ---
 Na quinta-feira, 3 de dezembro, a Meta disponibilizou no Brasil o Muse, seu agente pessoal de inteligência artificial. O lançamento foi noticiado pela [Exame](https://exame.com/inteligencia-artificial/agente-pessoal-de-ia-da-meta-muse-chega-ao-brasil/) e pela [Forbes Brasil](https://forbes.com.br/forbes-tech/2026/12/meta-lanca-no-brasil-o-muse-agente-de-ia-que-executa-tarefas-pelo-usuario/). A ferramenta roda em português, exige idade mínima de 18 anos e funciona dentro do WhatsApp, no site muse.ai e em aplicativos para Android e iOS.

@@ -109,7 +109,8 @@ Apague o `.md` em `_blog/posts` e rode `node _blog/gerar.mjs`: a página sai do 
 - `imagens.mjs`: logo leve (`imagens/logo-vca.webp`) e imagens de compartilhamento do site e do blog
 - `icones.mjs`: os desenhos de linha usados no site
 - `../servidor.conf`: as regras do servidor na VPS (endereços sem `.html`, tempo de cache)
-- `gravador/`: grava os vídeos e fotografa as telas do painel com dados inventados
+- `filme/`: os filmes em motion do início e de cada nicho (Remotion)
+- `gravador/`: fotografa as telas do painel com dados inventados e testa o site
 
 ## Desenho
 
