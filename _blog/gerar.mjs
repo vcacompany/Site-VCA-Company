@@ -16,7 +16,7 @@ import { REVENDA } from "./revenda.mjs";
 import { TERMOS, PRIVACIDADE, EMAIL_CONTATO } from "./legais.mjs";
 import { CAMPOS, usados, demonstracao, integraNicho } from "./inicio.mjs";
 import { ic } from "./icones.mjs";
-import { SITE, OG_PADRAO, ORG, LINGUAS, esc, jsonLd, tamanhoImg, cabeca, topo, rodape, btVico, btGrande, BOLA, migalhas, faqLd, secFaq, secFinal, cartaoAutomacao, larguraBloco, paginasDasLinguas, arquivoChat, waDe } from "./modelo.mjs";
+import { SITE, OG_PADRAO, ORG, LINGUAS, esc, jsonLd, tamanhoImg, comVersao, cabeca, topo, rodape, btVico, btGrande, BOLA, migalhas, faqLd, secFaq, secFinal, cartaoAutomacao, larguraBloco, paginasDasLinguas, arquivoChat, waDe } from "./modelo.mjs";
 import pt from "./textos/pt.mjs";
 
 if (process.argv.includes("--campos")) {   // a lista que o painel mostra em Site > Editar o site
@@ -55,8 +55,8 @@ function lerPost(arq) {
 function figura(src, alt, legenda, { classe = "post-fig", prioridade = false } = {}) {
   const t = tamanhoImg(src);
   if (!t) throw new Error("imagem não encontrada: " + src);
-  const img = `<img src="${esc(src)}" alt="${esc(alt)}" width="${t.w}" height="${t.h}"${prioridade ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
-  return `<figure class="${classe}"><a href="${esc(src)}" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho maior">${img}</a>${legenda ? `<figcaption>${legenda}</figcaption>` : ""}</figure>`;
+  const img = `<img src="${esc(comVersao(src))}" alt="${esc(alt)}" width="${t.w}" height="${t.h}"${prioridade ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  return `<figure class="${classe}"><a href="${esc(comVersao(src))}" target="_blank" rel="noopener" aria-label="Abrir a imagem em tamanho maior">${img}</a>${legenda ? `<figcaption>${legenda}</figcaption>` : ""}</figure>`;
 }
 
 /* ---------- Markdown simples → HTML ----------

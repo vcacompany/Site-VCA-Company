@@ -2,6 +2,7 @@
    de _blog/textos) e devolve HTML. O visual está em /vca.css; o blog, as páginas de nicho, a revenda e as legais usam também
    /conteudo.css. O comportamento está em /vca.js e a conversa com o Vico em /agente.js (aberta por qualquer [data-vico]). */
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { ic } from "./icones.mjs";
 import { MARCAS, INTEGRACOES, DEMOS, logoMarca, demonstracao, linkNicho, ed } from "./inicio.mjs";
 import { DEPOIMENTOS } from "./depoimentos.mjs";
@@ -69,11 +70,18 @@ export function tamanhoImg(src) {
   }
   return null;
 }
+/* as telas do painel são refeitas com o mesmo nome: a versão no endereço evita que quem já visitou veja a antiga (o navegador guarda por 7 dias) */
+const versoes = new Map();
+export function comVersao(src) {
+  if (!/^\/imagens\/(painel|nichos)\//.test(src)) return src;
+  if (!versoes.has(src)) versoes.set(src, createHash("md5").update(fs.readFileSync(new URL(src.slice(1), RAIZ))).digest("hex").slice(0, 8));
+  return `${src}?v=${versoes.get(src)}`;
+}
 /* escala: 2 para os recortes feitos no dobro do tamanho (aparecem no tamanho real da tela) */
 export function img(src, alt, { classe = "", cedo = false, escala = 1 } = {}) {
   const t = tamanhoImg(src);
   if (!t) throw new Error("imagem não encontrada: " + src);
-  return `<img src="${esc(src)}" alt="${esc(alt)}"${classe ? ` class="${classe}"` : ""} width="${Math.round(t.w / escala)}" height="${Math.round(t.h / escala)}"${cedo ? "" : ' loading="lazy"'} decoding="async">`;
+  return `<img src="${esc(comVersao(src))}" alt="${esc(alt)}"${classe ? ` class="${classe}"` : ""} width="${Math.round(t.w / escala)}" height="${Math.round(t.h / escala)}"${cedo ? "" : ' loading="lazy"'} decoding="async">`;
 }
 /* o logo em um círculo branco: a "foto" do assistente do site */
 export const BOLA = '<span class="vca-bola"><img src="/imagens/logo-vca.webp" alt="" width="99" height="34"></span>';
