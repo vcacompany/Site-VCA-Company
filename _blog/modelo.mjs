@@ -83,8 +83,8 @@ export const BOLA = '<span class="vca-bola"><img src="/imagens/logo-vca.webp" al
 export function btVico(T, texto, { classe = "bt bt-p", automacao = "", plano = "", nicho = "", k = "", antes = "", depois = "" } = {}) {
   return `<a class="${classe}" href="${esc(waDe(T))}" target="_blank" rel="noopener" data-vico data-cta="diagnostico"${automacao ? ` data-automacao="${automacao}"` : ""}${plano ? ` data-plano="${plano}"` : ""}${nicho ? ` data-nicho="${nicho}"` : ""}>${antes}<span${k ? ed(T, k, texto) : ""}>${esc(texto)}</span>${depois}</a>`;
 }
-/* o botão grande, um por dobra: o círculo branco com o ícone e a luz que passa */
-export const btGrande = (T, texto, o = {}) => btVico(T, texto, { ...o, classe: "bt bt-p bt-g", antes: `<span class="bt-bola">${ic("balao")}</span>`, depois: ic("seta") });
+/* o botão principal, um por dobra: liso, com a seta */
+export const btGrande = (T, texto, o = {}) => btVico(T, texto, { ...o, classe: "bt bt-p bt-g", depois: ic("seta") });
 const setas = (T, alvo) => `<div class="setas" data-setas="${alvo}"><button type="button" aria-label="${esc(T.geral.anterior)}">${ic("volta")}</button><button type="button" aria-label="${esc(T.geral.proximo)}">${ic("seta")}</button></div>`;
 
 /* ---------- cabeçalho do documento ----------
@@ -206,7 +206,7 @@ const pergunta = ([q, r], aberta) => `<details${aberta ? " open" : ""}><summary>
 export const secFaq = (T, titulo, itens) => `<section class="sec" id="faq"><div class="cx faq-l"><h2 class="h2">${esc(titulo)}</h2><div class="faq">${itens.map((x, i) => pergunta(x, !i)).join("\n")}</div></div></section>`;
 export function secFinal(T, { nicho = "", automacao = "" } = {}) {
   const F = T.final;
-  return `<section class="sec" id="agendar"><div class="cx"><div class="fim"><svg class="fim-tri" viewBox="0 0 400 350" preserveAspectRatio="none" aria-hidden="true"><path d="M200 5 395 345H5Z"/><circle cx="200" cy="5" r="5"/><circle cx="395" cy="345" r="5"/><circle cx="5" cy="345" r="5"/></svg><h2 class="h2"${ed(T, "final.titulo", F.titulo)}>${esc(F.titulo)}</h2><p class="sub"${ed(T, "final.texto", F.texto)}>${esc(F.texto)}</p>${btGrande(T, F.botao, { k: "final.botao", nicho, automacao })}</div></div></section>`;
+  return `<section class="sec" id="agendar"><div class="cx"><div class="fim"><h2 class="h2"${ed(T, "final.titulo", F.titulo)}>${esc(F.titulo)}</h2><p class="sub"${ed(T, "final.texto", F.texto)}>${esc(F.texto)}</p>${btGrande(T, F.botao, { k: "final.botao", nicho, automacao })}</div></div></section>`;
 }
 const ESCUDO = "M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.200-2.700a1.200 1.200 0 0 1 1.500 0C14.500 3.800 17 5 19 5a1 1 0 0 1 1 1z";
 function secSeguranca(T) {
@@ -233,7 +233,7 @@ function secDepoimentos(T) {
     ? `<li class="dep"><svg class="dep-aspas" viewBox="0 0 38 28" aria-hidden="true"><path d="M0 28V16C0 7 5 1.500 15 0v6c-4.500 1-7 3.500-7 8h7v14H0Zm22 0V16C22 7 27 1.500 37 0v6c-4.500 1-7 3.500-7 8h7v14H22Z"/></svg><p>${esc(frase(d))}</p><footer>${marca(d.icone)}<b>${esc(d.nicho[i])}</b><span class="dep-ex">${esc(T.geral.exemplo)}</span></footer></li>`
     : `<li class="dep video"><img src="${esc(d.capa)}" alt="" loading="lazy" decoding="async"><p>${esc(frase(d))}</p><footer><span><b>${esc(d.nome)}</b>${esc([d.cargo, d.empresa].filter(Boolean).join(", "))}</span></footer><button type="button" data-video="${esc(d.video)}" aria-label="${esc(D.assistir + ": " + d.nome)}"><span>${ic("toca")}</span></button></li>`;
   return `<section class="sec" id="depoimentos"><div class="cx sec-cab"><div><h2 class="h2"${ed(T, "depo.titulo", D.titulo)}>${esc(D.titulo)}</h2>${DEPOIMENTOS.some((d) => d.exemplo) ? `<p class="sub">${esc(D.aviso)}</p>` : ""}</div>${setas(T, "deps")}</div>
-<svg class="so-leitor" aria-hidden="true"><defs><linearGradient id="dep-ouro" x1="0" x2="1"><stop stop-color="#C2912C"/><stop offset="1" stop-color="#EBD08C"/></linearGradient></defs></svg><ul class="trilho" id="deps" tabindex="0" aria-label="${esc(D.titulo)}">${DEPOIMENTOS.map(cartao).join("\n")}</ul>
+<ul class="trilho" id="deps" tabindex="0" aria-label="${esc(D.titulo)}">${DEPOIMENTOS.map(cartao).join("\n")}</ul>
 <dialog class="dep-video" aria-label="${esc(D.assistir)}"><button type="button" aria-label="${esc(D.fechar)}">${ic("x")}</button></dialog></section>`;
 }
 /* uma página que existe nas três línguas */
@@ -253,7 +253,7 @@ ${rodape(T)}`;
 const LUGAR = [[25, 8], [8.500, 27], [23.500, 39], [23.500, 61], [8.500, 73], [25, 92], [75, 8], [91.500, 27], [76.500, 39], [76.500, 61], [91.500, 73], [75, 92]];
 function redeDeIntegracoes(T) {
   const linha = ([x, y], i) => { const X = x * 10, Y = y * 4.4, m = (X + 500) / 2, d = `M${X} ${Y}C${m} ${Y} ${m} 220 500 220`; return `<path d="${d}"/><path class="corre" d="${d}" style="animation-delay:${(-(i * 1.7) % 4.8).toFixed(1)}s"/>`; };
-  return `<div class="rede"><svg viewBox="0 0 1000 440" aria-hidden="true"><defs><linearGradient id="rede-ouro" gradientUnits="userSpaceOnUse" x1="0" x2="1000"><stop stop-color="#C2912C"/><stop offset=".5" stop-color="#EBD08C"/><stop offset="1" stop-color="#C2912C"/></linearGradient></defs>${LUGAR.map(linha).join("")}</svg><div class="rede-vca"><img src="/imagens/logo-vca.webp" alt="VCA" width="99" height="34" loading="lazy"></div><ul>${INTEGRACOES.map((k, i) => `<li style="--x:${LUGAR[i][0]}%;--y:${LUGAR[i][1]}%">${logoMarca(MARCAS[k], T.integra.marcas[k])}${esc(T.integra.marcas[k])}</li>`).join("")}</ul></div>`;
+  return `<div class="rede"><svg viewBox="0 0 1000 440" aria-hidden="true">${LUGAR.map(linha).join("")}</svg><div class="rede-vca"><img src="/imagens/logo-vca.webp" alt="VCA" width="99" height="34" loading="lazy"></div><ul>${INTEGRACOES.map((k, i) => `<li style="--x:${LUGAR[i][0]}%;--y:${LUGAR[i][1]}%">${logoMarca(MARCAS[k], T.integra.marcas[k])}${esc(T.integra.marcas[k])}</li>`).join("")}</ul></div>`;
 }
 
 /* as duas telas reais que aparecem ao lado de cada automação no início */
@@ -280,22 +280,24 @@ export function paginaInicio(T, posts) {
   ] })];
   const post = (p) => `<a class="pt-c" href="/blog/${p.slug}"${so}><span class="pt-img">${p.capa ? img(p.capa, "") : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span><time datetime="${p.data}" lang="${T.lang}">${esc(dataLonga(T, p.data))}</time><b>${esc(p.titulo)}</b></a>`;
   const automacao = (id, i) => { const a = T.automacoes.lista[id], [x, y] = RECORTES[id]; return `<li class="au-item${i ? "" : " on"}"><h3><button type="button" class="au-bt" id="au-bt-${id}" aria-expanded="${!i}" aria-controls="au-${id}">${ic(ICONE[id])}${esc(a.nome)}<span class="mais" aria-hidden="true"></span></button></h3><div class="au-abre" id="au-${id}" role="region" aria-labelledby="au-bt-${id}"><div><p>${esc(a.frase)}</p><a class="seta" href="${rota(T, "automacoes", id)}">${esc(T.geral.verAutomacao)}<span class="so-leitor">: ${esc(a.nome)}</span>${ic("seta")}</a></div></div><div class="au-tela">${[x, y].map((n, j) => img(`/imagens/painel/${n}.webp`, j ? "" : `${a.nome}: ${T.geral.telaReal}`, { escala: 2 })).join("")}</div></li>`; };
-  const corpo = `<div class="palco"><canvas class="pontos" aria-hidden="true"></canvas>
-<section class="hero" id="home"><div class="cx">
+  const corpo = `<section class="hero" id="home"><div class="cx hero-l">
     <div class="hero-txt">
-        <h1 class="h1"><span${ed(T, "hero.titulo", H.titulo)}>${esc(H.titulo)}</span> <span class="ouro"${ed(T, "hero.destaque", H.destaque)}>${esc(H.destaque)}</span></h1>
+        <h1 class="h1"><span${ed(T, "hero.titulo", H.titulo)}>${esc(H.titulo)}</span> <span${ed(T, "hero.destaque", H.destaque)}>${esc(H.destaque)}</span></h1>
         <p class="sub"${ed(T, "hero.subtitulo", H.subtitulo)}>${esc(H.subtitulo)}</p>
         <div class="hero-bts">${btGrande(T, H.botao, { k: "hero.botao" })}<a class="seta" href="${rota(T, "automacoes")}"><span${ed(T, "hero.botao2", H.botao2)}>${esc(H.botao2)}</span>${ic("seta")}</a></div>
     </div>
-    ${demonstracao(DEMOS.map((d) => d.id), T, { cedo: true })}
-    <p class="tela-nota"${ed(T, "videos.texto", V.texto)}>${esc(V.texto)}</p>
+    <div class="hero-img"><div class="hero-painel">${img("/imagens/painel/topo.webp", S.alt, { classe: "so-claro", cedo: true })}${img("/imagens/painel/topo-escuro.webp", S.alt, { classe: "so-escuro" })}</div></div>
 </div></section>
 
-<section class="sec" id="metodo"><div class="cx trindade">
-    <div><p class="metodo-selo">${esc(M.selo)}</p><h2 class="h2">${esc(M.titulo)} <span class="ouro">${esc(M.destaque)}</span></h2><p class="sub">${esc(M.texto)}</p>
+<section class="sec" id="videos"><div class="cx"><div class="sec-cab centro"><h2 class="h2">${esc(V.abas)}</h2><p class="sub"${ed(T, "videos.texto", V.texto)}>${esc(V.texto)}</p></div>
+    ${demonstracao(DEMOS.map((d) => d.id), T)}
+</div></section>
+
+<section class="sec palco" id="metodo"><canvas class="pontos" aria-hidden="true"></canvas><div class="cx trindade">
+    <div><p class="metodo-selo">${esc(M.selo)}</p><h2 class="h2">${esc(M.titulo)} <span>${esc(M.destaque)}</span></h2><p class="sub">${esc(M.texto)}</p>
         <ol class="metodo-lista">${M.passos.map(([t, p]) => `<li><h3>${esc(t)}</h3><p>${esc(p)}</p></li>`).join("")}</ol></div>
     <div class="triangulo" aria-hidden="true"><div class="triangulo-c"><svg viewBox="0 0 400 400"><path class="tri-linha" d="M200 50 50 320H350Z"/><path class="tri-luz" d="M200 50 50 320H350Z"/></svg>${["cima", "esq", "dir"].map((v, i) => `<div class="vertice v-${v}"><i></i><span>${esc(M.passos[i][0])}</span></div>`).join("")}</div></div>
-</div></section></div>
+</div></section>
 
 <section class="sec" id="automacoes"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "automacoes.titulo", A.titulo)}>${esc(A.titulo)}</h2><p class="sub"${ed(T, "automacoes.texto", A.texto)}>${esc(A.texto)}</p></div>
 <ul class="au">${IDS.map(automacao).join("\n")}</ul></div></section>
@@ -396,7 +398,7 @@ export function paginaSobre(T) {
     jsonLd({ "@context": "https://schema.org", "@type": "AboutPage", name: T.seo.sobre[0], url: absoluto(url), description: T.seo.sobre[1], inLanguage: T.lang, about: { "@id": SITE + "/#organizacao" } }), migalhas(T, [[T.menu.sobre, url]]),
     jsonLd({ "@context": "https://schema.org", "@type": "VideoObject", name: "VCA Company: tecnologia para cada operação", description: "Sistemas personalizados, automações, inteligência artificial e integrações para restaurantes, clínicas, contabilidade, imobiliárias, comércio, indústrias e prestadores de serviços. A tecnologia deve se adaptar à sua empresa. Não o contrário.", thumbnailUrl: SITE + "/videos/vca-institucional-capa.webp", contentUrl: SITE + "/videos/vca-institucional.mp4", uploadDate: "2026-11-03", duration: "PT71S", inLanguage: "pt-BR", publisher: { "@id": SITE + "/#organizacao" } }),
   ];
-  const corpo = `<section class="pag"><div class="cx"><div class="pag-cab"><p class="mono"${ed(T, "sobre.selo", S.selo)}>${esc(S.selo)}</p><h1 class="h1"><span${ed(T, "sobre.titulo", S.titulo)}>${esc(S.titulo)}</span> <span class="ouro"${ed(T, "sobre.destaque", S.destaque)}>${esc(S.destaque)}</span></h1></div>
+  const corpo = `<section class="pag"><div class="cx"><div class="pag-cab"><p class="mono"${ed(T, "sobre.selo", S.selo)}>${esc(S.selo)}</p><h1 class="h1"><span${ed(T, "sobre.titulo", S.titulo)}>${esc(S.titulo)}</span> <span${ed(T, "sobre.destaque", S.destaque)}>${esc(S.destaque)}</span></h1></div>
 <div class="sb"><h2 class="sb-tit">${esc(S.videoTitulo)}</h2><div class="sb-video"><video preload="none" playsinline poster="/videos/vca-partners-capa.webp?v=3" width="1920" height="1080"><source src="/videos/vca-institucional.mp4" type="video/mp4"></video><button type="button"><span>${ic("toca")}${esc(S.assistir)}</span></button></div>${S.idiomaVideo ? `<p class="tela-nota">${esc(S.idiomaVideo)}</p>` : ""}</div>
 <div class="sb-fatos">${S.fatos.map((t, i) => `<p${ed(T, "sobre.fato" + (i + 1), t)}>${esc(t)}</p>`).join("")}</div></div></section>
 ${secFinal(T)}`;

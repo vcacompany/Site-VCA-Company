@@ -113,7 +113,29 @@ Apague o `.md` em `_blog/posts` e rode `node _blog/gerar.mjs`: a página sai do 
 
 ## Desenho
 
-O desenho é da VCA e não segue o de outro site (o João recusou em 19/12/2026 a versão parecida com a squad.com). Fundo branco, botões
-em pílula no dourado da marca em degradê, o triângulo Visão, Clareza e Ação do método, linhas finas e o rodapé em dourado claro. Nada de
-preto em botão nem de laranja. No site se fala em automações, não em agentes; o Vico é só o nome de quem conversa e marca a reunião.
+Minimalista: fundo branco, letra preta, muito espaço e o dourado só onde conduz (botão, ícone de linha fina, triângulo do método, rodapé
+em dourado bem claro). O início segue a referência que o João deu: texto à esquerda e a tela real do sistema aparecendo à direita.
+
+**Botão é sempre liso**: `--bt` (#D8B86B) com letra quase preta e canto de 12px. Nunca degradê, brilho, relevo ou sombra dourada: ele recusou
+isso em 19/12/2026, e o teste `tela` reprova. Nada de preto nem de laranja em botão. Título não tem palavra em degradê.
+
+### Tipografia
+
+Uma família só, a Geist (a que o João mandou), em dois pesos: 400 no texto e 500 em título, botão e rótulo. 600 só em negrito dentro de
+texto. O espaço entre letras aperta pouco e só no que é grande; texto corrido e botão ficam no natural.
+
+| Uso | Tamanho (celular a computador) | Altura da linha | Peso | Entre letras |
+|---|---|---|---|---|
+| Título do início | 40 a 68px | 1,04 | 500 | `--ap-g` (-3,5%) |
+| Título das páginas internas | 38 a 64px | 1,04 | 500 | `--ap-g` |
+| Título de seção (`.h2`) | 32 a 50px | 1,08 | 500 | `--ap-m` (-2,8%) |
+| Subtítulo e nome de item | 18 a 31px | 1,1 a 1,3 | 500 | `--ap-p` (-1,8%) |
+| Rótulo curto | 14 a 19px | 1,3 | 500 | `--ap-mini` (-1%) |
+| Texto de apoio (`.sub`) | 17 a 19px | 1,55 | 400 | 0 |
+| Texto e botão | 16px | 1,6 | 400 e 500 | 0 |
+| Selo de página (Geist Mono) | 12px | 1,6 | 500 | +6%, caixa alta |
+
+Largura da linha: até 36em no apoio e 720px nos artigos. Para mudar o aperto das letras no site todo, mexa só nas variáveis `--ap-*` no
+começo do `vca.css`.
+ No site se fala em automações, não em agentes; o Vico é só o nome de quem conversa e marca a reunião.
 Os endereços antigos (`/agentes` e as páginas de cada um) são redirecionados em `servidor.conf`.

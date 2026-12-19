@@ -10,9 +10,15 @@ const so = process.argv.slice(2), dorme = (ms) => new Promise((r) => setTimeout(
 fs.mkdirSync(SAIDA, { recursive: true });
 process.env.SUPABASE_SERVICE_ROLE = "exemplo";
 
+/* liga o modo escuro pelo botão do próprio painel */
+const escurecer = async (C) => { await C.pg.evaluate(() => { const b = [...document.querySelectorAll("aside button, button")].find((x) => /modo escuro/i.test(x.textContent + " " + (x.title || "") + " " + (x.getAttribute("aria-label") || ""))); if (!b) throw new Error("sem o botão do modo escuro"); b.click(); }); await C.calma(); };
+
 /* cada foto: nicho, página do painel e, se precisar, o que fazer antes do clique */
 const FOTOS = [
+  { nome: "topo", nicho: "clinicas", pagina: "dashboard", antes: async (C) => { await C.pg.mouse.move(30, 748); await C.dorme(900); } },
   { nome: "visao", nicho: "clinicas", pagina: "dashboard" },
+  { nome: "topo-escuro", nicho: "clinicas", pagina: "dashboard", antes: async (C) => { await escurecer(C); await C.pg.mouse.move(30, 748); await C.dorme(900); } },
+  { nome: "visao-escuro", nicho: "clinicas", pagina: "dashboard", antes: async (C) => { await escurecer(C); await C.pg.mouse.move(900, 20); await C.dorme(900); } },
   { nome: "chat", nicho: "clinicas", pagina: "whatsapp", antes: async (C) => { await C.conversa(); } },
   { nome: "agenda", nicho: "clinicas", pagina: "calendario" },
   { nome: "crm", nicho: "clinicas", pagina: "crm" },
@@ -25,6 +31,17 @@ const FOTOS = [
   { nome: "processos", nicho: "advocacia", pagina: "processos" },
   { nome: "documentos", nicho: "contabilidade", pagina: "documentos" },
   { nome: "certidoes", nicho: "contabilidade", pagina: "certidoes" },
+  // as telas das páginas de nicho
+  { nome: "impostos", nicho: "contabilidade", pagina: "impostos" },
+  { nome: "est-crm", nicho: "estetica", pagina: "crm" },
+  { nome: "est-agenda", nicho: "estetica", pagina: "calendario" },
+  { nome: "est-financeiro", nicho: "estetica", pagina: "financeiro" },
+  { nome: "eventos-visao", nicho: "eventos", pagina: "dashboard" },
+  { nome: "eventos-crm", nicho: "eventos", pagina: "crm" },
+  { nome: "mesas", nicho: "restaurantes", pagina: "mesas" },
+  { nome: "rest-caixa", nicho: "restaurantes", pagina: "caixa" },
+  { nome: "rest-prazo", nicho: "restaurantes", pagina: "clientes" },
+  { nome: "sem-internet", nicho: "restaurantes", pagina: "mesas", antes: async (C) => { await C.pg.evaluate(() => { Object.defineProperty(navigator, "onLine", { get: () => false, configurable: true }); window.dispatchEvent(new Event("offline")); }); await C.dorme(1200); } },
   { nome: "celular-visao", nicho: "clinicas", pagina: "dashboard", larg: 390, alt: 800 },
   { nome: "celular-assistente", nicho: "clinicas", pagina: "assistente", larg: 390, alt: 800, antes: async (C) => { await C.perguntar("Quem vem hoje?"); } },
   { nome: "celular-chat", nicho: "clinicas", pagina: "whatsapp", larg: 390, alt: 800 },
@@ -34,6 +51,12 @@ const FOTOS = [
 function completar(db) {
   const c = db.clients[0], C = { client_id: c.id }, d = (n) => { const x = new Date(HORA("clinicas") + n * 864e5); return x.toISOString().slice(0, 10); }; let k = 0; const id = () => "foto-" + (++k), r = (a, b, i) => a + ((i * 7919) % 97) / 97 * (b - a);
   c.primary_color = "#B0832A"; c.exemplo = true;
+  if (c.slug === "cantina-modelo") {   // clientes com conta a prazo: nomes e telefones inventados
+    const q = (dias) => new Date(HORA("restaurantes") - dias * 864e5).toISOString();
+    [["Loja Central Calçados", "lojista", 10, 3000, "(11) 90000-0221", [[21, 1180.4], [12, 742.9], [3, 306.07]]], ["Mercado Bom Preço", "lojista", 25, 1500, "(11) 90000-0334", [[29, 611.2], [9, 762.81]]], ["Clínica Sorriso", "empresa", 15, 2000, "(11) 90000-0440", [[18, 352.82]]], ["Carla Mendes", "pessoa", null, null, "(11) 90000-0321", [[9, 319.6]]]]
+      .forEach(([nome, tipo, dia_acerto, limite, telefone, vendas]) => { const cid = id(); db.rest_clientes.push({ id: cid, ...C, nome, tipo, dia_acerto, limite, telefone, ativo: true, origem: "manual", criado_em: q(90) });
+        vendas.forEach(([n, valor]) => db.rest_pagamentos.push({ id: id(), ...C, atendimento_id: null, forma: "prazo", valor, troco: 0, criado_em: q(n), cliente_id: cid, cliente_nome: nome })); });
+  }
   if (c.slug !== "bella-vita") return;
   c.ajustes = { paginas: [{ id: "social", on: true }] }; db["rpc:client_instagram_status"] = { conectado: true, username: "clinicabellavita" };
   db.ad_metrics = []; db.ad_campaigns = []; const CAMP = [["facebook", "Limpeza de pele, primeira visita", 34, 4], ["facebook", "Avaliação com a nutricionista", 21, 2], ["google", "Dermatologista perto de mim", 27, 3], ["facebook", "Peeling de inverno", 15, 1]];

@@ -14,7 +14,7 @@ export const NICHOS = [
     descricao: "Sistema para clínicas e consultórios com agenda, CRM, lembretes no WhatsApp e financeiro em um só lugar. Implantação pela VCA e diagnóstico gratuito.",
     h1: "Sistema para clínicas e consultórios",
     sub: "Agenda, CRM, lembretes automáticos no WhatsApp e financeiro em um só lugar. Menos faltas, nenhum paciente esquecido e a recepção livre para cuidar de quem está na clínica.",
-    hero: ["/blog/img/automacao-para-empresas-caraguatatuba-litoral-norte/painel.webp", "Painel inicial do sistema da clínica com faturamento, contatos recebidos, consultas agendadas e sugestões da IA"],
+    hero: ["/imagens/painel/visao.webp", "Painel inicial do sistema da clínica com faturamento, contatos recebidos, consultas agendadas e funil de vendas"],
     dores: [
       ["Paciente que some no WhatsApp", "Mensagem respondida tarde, orçamento sem retorno e contato que esfria antes de agendar."],
       ["Faltas e horários vazios", "Paciente que esquece a consulta e horário que ninguém consegue preencher a tempo."],
@@ -28,9 +28,9 @@ export const NICHOS = [
     ],
     recursos: [
       ["CRM com o caminho de cada paciente", "Cada contato vira um cartão com a origem marcada e anda pelas etapas, do primeiro contato ao retorno. Orçamento parado tem aviso, para ninguém ficar sem resposta.",
-        "/blog/img/crm-para-clinicas/crm-quadro.webp", "Quadro do CRM da clínica com os pacientes divididos por etapa"],
+        "/imagens/nichos/clinica-crm.webp", "Quadro do CRM da clínica com os pacientes divididos por etapa"],
       ["Agenda por profissional, com confirmação automática", "Consultas na agenda de cada profissional, sincronizada com o Google Agenda. Na véspera, o paciente recebe a confirmação no WhatsApp, e quem falta recebe a mensagem para remarcar.",
-        "/blog/img/crm-para-clinicas/agenda.webp", "Agenda da semana da clínica com as consultas de cada profissional"],
+        "/imagens/nichos/clinica-agenda.webp", "Agenda da semana da clínica com as consultas de cada profissional"],
       ["Financeiro e relatórios da clínica", "Recebimentos por Pix, cartão ou boleto com baixa automática, despesas, resultado do mês e os canais que trazem os pacientes que mais fecham.",
         "/imagens/nichos/clinica-financeiro.webp", "Financeiro da clínica com saldo, entradas, saídas e resultado do mês"],
     ],
@@ -58,7 +58,7 @@ export const NICHOS = [
     descricao: "Sistema para clínica de estética e espaço de beleza: agenda por profissional e sala, pacotes e sessões, CRM do Instagram e WhatsApp e cobrança automática.",
     h1: "Sistema para clínica de estética e beleza",
     sub: "Do primeiro contato no Instagram até a cliente voltar para a próxima sessão: agenda, pacotes, lembretes e cobrança no automático.",
-    hero: ["/imagens/nichos/estetica-crm.webp", "CRM de uma clínica de estética com os pedidos de design de sobrancelha, maquiagem e micropigmentação"],
+    hero: ["/imagens/nichos/estetica-crm.webp", "CRM de uma clínica de estética com os contatos separados por etapa"],
     dores: [
       ["Mensagens do Instagram que não viram horário", "A cliente pergunta o valor, recebe e some. Ninguém volta a falar com ela."],
       ["Pacotes no caderno", "Sessões usadas, saldo e validade anotados à mão, com espaço para erro e discussão."],
@@ -72,9 +72,9 @@ export const NICHOS = [
     ],
     recursos: [
       ["Funil do Instagram e do WhatsApp até o agendamento", "Cada pedido vira um cartão com o procedimento e o valor. A IA responde as dúvidas mais comuns e marca quem já está pronta para agendar.",
-        "/blog/img/automacao-whatsapp-para-empresas/crm-whatsapp-ia.webp", "Contatos do WhatsApp e do formulário no CRM, com os procedimentos de interesse"],
+        "/imagens/nichos/estetica-crm.webp", "Contatos do WhatsApp, do Instagram e do site no CRM, com os procedimentos de interesse"],
       ["Agenda por profissional e por sala", "Sem dois atendimentos na mesma sala. A cliente recebe o lembrete antes do horário, e a remarcação fica fácil para os dois lados.",
-        "/blog/img/crm-para-clinicas/agenda.webp", "Agenda da semana com os atendimentos de cada profissional"],
+        "/imagens/nichos/estetica-agenda.webp", "Agenda da semana com os atendimentos de cada profissional"],
       ["Pacotes, sessões e cobrança", "Cada pacote mostra o que já foi feito e o que falta. A cobrança sai por Pix ou cartão, com baixa automática, e o financeiro fica sempre atualizado.",
         "/imagens/nichos/clinica-financeiro.webp", "Financeiro com entradas, saídas e resultado do mês"],
     ],
@@ -102,7 +102,7 @@ export const NICHOS = [
     descricao: "Sistema para restaurante e bar que funciona sem internet: mapa de mesas, comanda no celular, cozinha, caixa, clientes a prazo, estoque e relatórios.",
     h1: "Sistema para restaurante e bar que não para quando a internet cai",
     sub: "Mesas, comanda no celular do garçom, cozinha, caixa, estoque e clientes a prazo em um só sistema, instalado no computador do caixa e funcionando mesmo sem internet.",
-    hero: ["/blog/img/sistema-para-restaurante-sem-internet/mesas.webp", "Mapa de mesas do restaurante com as mesas livres, ocupadas, com pedido pronto e pedindo a conta"],
+    hero: ["/imagens/nichos/restaurante-mesas.webp", "Mapa de mesas do restaurante com as mesas livres, ocupadas, com pedido pronto e pedindo a conta"],
     dores: [
       ["Pedido que se perde no caminho", "Comanda de papel, pedido esquecido e cozinha sem saber o que veio primeiro."],
       ["Caixa que não fecha", "Diferença na gaveta, cancelamento sem motivo e desconto que ninguém autorizou."],
@@ -116,9 +116,9 @@ export const NICHOS = [
     ],
     recursos: [
       ["Funciona sem internet", "O sistema fica instalado no computador do caixa. Sem internet, ele avisa, guarda os lançamentos no aparelho e sincroniza tudo quando a rede volta. A conta continua saindo na impressora.",
-        "/blog/img/sistema-para-restaurante-sem-internet/sem-internet.webp", "Aviso de sem internet com um lançamento guardado no aparelho"],
+        "/imagens/nichos/restaurante-sem-internet.webp", "Mapa de mesas com o aviso de que está sem internet e dá para continuar lançando"],
       ["Caixa conferido, sem surpresa", "Formas de pagamento, sangrias, despesas, itens cancelados com motivo e vendas por garçom. No fechamento, você conta a gaveta e o sistema mostra se faltou ou sobrou.",
-        "/blog/img/sistema-para-restaurante-sem-internet/caixa.webp", "Caixa do dia com formas de pagamento, resumo do turno e vendas por garçom"],
+        "/imagens/nichos/restaurante-caixa.webp", "Caixa do dia com formas de pagamento, resumo do turno e vendas por garçom"],
       ["Clientes a prazo e fiado sob controle", "Lojistas, empresas e clientes da casa com limite, dia do acerto e extrato. A cobrança sai pelo WhatsApp, e só o gerente libera venda a prazo.",
         "/imagens/nichos/restaurante-a-prazo.webp", "Contas a prazo em aberto com limite, data do acerto e botões de receber e cobrar"],
     ],
@@ -146,7 +146,7 @@ export const NICHOS = [
     descricao: "Portal do cliente, guias com aviso de vencimento, controle de certidões e documentos no Google Drive: o sistema para escritório de contabilidade da VCA.",
     h1: "Sistema para escritório de contabilidade",
     sub: "Portal do cliente, guias com aviso automático, certidões sob controle e documentos organizados no Google Drive. O escritório para de correr atrás de cliente.",
-    hero: ["/blog/img/sistema-para-escritorio-de-contabilidade/portal-do-cliente.webp", "Portal do cliente com impostos do período, faturamento e carga tributária da empresa"],
+    hero: ["/imagens/nichos/contabilidade-impostos.webp", "Impostos dos clientes do escritório com valor, vencimento e situação"],
     dores: [
       ["Guia mandada uma por uma", "Baixar, renomear, anexar e enviar para cada empresa, todo mês, e ainda confirmar se chegou."],
       ["Certidão vencida descoberta tarde", "O cliente só lembra da certidão quando precisa dela, e ela já venceu."],
@@ -160,9 +160,9 @@ export const NICHOS = [
     ],
     recursos: [
       ["Guias e impostos de cada empresa", "Os impostos lançados por competência, com o vencimento e o status. O que venceu e não foi pago aparece em destaque, e o aviso sai sozinho.",
-        "/imagens/nichos/contabilidade-impostos.webp", "Impostos dos clientes com os atrasados em destaque"],
+        "/imagens/nichos/contabilidade-impostos.webp", "Impostos dos clientes com valor, vencimento e situação de cada guia"],
       ["Certidões com a validade acompanhada", "Cada certidão de cada empresa com a data de validade. O sistema mostra o que vence logo e o que está pendente, antes de o cliente precisar.",
-        "/blog/img/sistema-para-escritorio-de-contabilidade/certidoes.webp", "Controle de certidões dos clientes com as pendentes em vermelho"],
+        "/imagens/nichos/contabilidade-certidoes.webp", "Controle de certidões dos clientes com as vencidas e as que vencem logo em destaque"],
       ["Documentos direto do Google Drive", "O escritório continua salvando nas pastas de sempre. O sistema lê o Google Drive e organiza os arquivos no portal de cada empresa.", "", ""],
     ],
     demo: "contabilidade",
@@ -230,7 +230,7 @@ export const NICHOS = [
     descricao: "Sistema para casa de eventos e buffet: pedidos do Instagram e WhatsApp no funil, orçamento rápido, contrato, parcelas e calendário de datas sem conflito.",
     h1: "Sistema para casa de eventos e buffet",
     sub: "Do pedido de orçamento no Instagram ao contrato assinado: funil de vendas, visitas, parcelas com lembrete e calendário de datas livres em um só lugar.",
-    hero: ["/blog/img/funil-de-vendas-no-whatsapp/funil-crm.webp", "Funil de eventos no CRM com os pedidos de orçamento por etapa"],
+    hero: ["/imagens/nichos/eventos-crm.webp", "Funil de eventos no CRM com os pedidos de orçamento por etapa"],
     dores: [
       ["Orçamento que demora", "Enquanto a resposta não sai, o cliente fecha com o espaço que respondeu primeiro."],
       ["Data reservada em dois lugares", "Agenda no caderno, no WhatsApp e na cabeça de alguém, com risco de conflito."],
@@ -244,7 +244,7 @@ export const NICHOS = [
     ],
     recursos: [
       ["Painel com os pedidos e a conversão", "Pedidos recebidos no mês, visitas agendadas, taxa de conversão e o canal que mais traz orçamento. A IA aponta o que melhorar.",
-        "/imagens/nichos/eventos-painel.webp", "Painel da casa de eventos com leads recebidos, taxa de conversão e o canal com mais pedidos"],
+        "/imagens/nichos/eventos-painel.webp", "Painel da casa de eventos com faturamento, leads recebidos, visitas agendadas e taxa de conversão"],
       ["Contrato, sinal e parcelas", "O contrato sai com os dados do evento, e cada parcela tem lembrete antes do vencimento e baixa automática quando o cliente paga.", "", ""],
       ["Calendário de datas sem conflito", "Antes de responder um orçamento, você vê se a data está livre. As datas vagas ficam à vista para virar campanha.", "", ""],
     ],

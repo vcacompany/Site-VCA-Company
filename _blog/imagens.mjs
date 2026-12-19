@@ -41,11 +41,11 @@ const geist = base64("fontes/geist-latin.woff2", "font/woff2"), telaInicial = ba
 const quadro = ({ etiqueta, titulo, destaque = "", tela }) => `<!doctype html><html><head><meta charset="utf-8"><style>
   @font-face{font-family:Geist;src:url(${geist}) format("woff2");font-weight:100 900}
   *{margin:0;box-sizing:border-box}
-  body{width:1200px;height:630px;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#FEFBF3 45%,#FBF3DC 80%,#F4E3B4 100%);color:#17150F;font-family:Geist;padding:60px 72px;position:relative}
+  body{width:1200px;height:630px;overflow:hidden;background:#fff;color:#17150F;font-family:Geist;padding:60px 72px;position:relative}
   .topo{display:flex;align-items:center;justify-content:space-between;font-size:22px;font-weight:500;letter-spacing:-.02em;color:#86651A}
   .topo img{height:46px}
-  h1{font-weight:600;letter-spacing:-.05em;line-height:1;text-wrap:balance;margin-top:${tela ? 44 : 110}px;font-size:${tela ? 70 : titulo.length > 70 ? 64 : titulo.length > 48 ? 74 : 86}px;max-width:1010px}
-  h1 b{font-weight:600;background:linear-gradient(95deg,#B2831F 0%,#CA9E35 42%,#DDB95B 74%,#C2912C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.12em}
+  h1{font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance;margin-top:${tela ? 44 : 110}px;font-size:${tela ? 70 : titulo.length > 70 ? 64 : titulo.length > 48 ? 74 : 86}px;max-width:1010px}
+  h1 b{font-weight:500}
   .tela{position:absolute;left:150px;right:150px;bottom:-330px;padding:8px;border:1px solid rgba(202,158,53,.42);border-radius:26px;background:#fff;box-shadow:0 30px 80px -24px rgba(92,68,12,.3)}
   .tela img{display:block;width:100%;border-radius:18px}
   .tri{position:absolute;right:-60px;bottom:-120px;width:560px;fill:none;stroke:rgba(202,158,53,.45);stroke-width:1.500}

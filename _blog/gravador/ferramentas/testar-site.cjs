@@ -72,6 +72,7 @@ async function tela() {
     const e = (f, ...a) => pg.evaluate(f, ...a);
     ok(!pedidos.some((u) => /\.(mp4|webm)/.test(u)), "nenhum vídeo baixa na abertura"); ok(!pedidos.some((u) => /agente\.js|chat\/pt/.test(u)), "a conversa só carrega no clique"); ok(!pedidos.some((u) => /fonts\.g/.test(u)), "nada do Google Fonts");
     ok(await e(() => document.fonts.check('16px "Geist"') && getComputedStyle(document.body).fontFamily.includes("Geist")), "fonte Geist carregada");
+    ok(await e(() => [...document.querySelectorAll(".bt, .vico, .demo-abas button, .blog-filtro")].every((x) => { const c = getComputedStyle(x); return c.backgroundImage === "none" && !/inset/.test(c.boxShadow); })), "botão liso: sem degradê e sem brilho");
     await pg.hover(".topo .mn > button"); await espera(300); ok(await e(() => document.querySelector(".topo .mn").classList.contains("aberto")), "menu Automações abre com o mouse");
     await pg.click(".topo .mn > button"); ok(await e(() => document.querySelector(".topo .mn").classList.contains("aberto")), "clicar com o mouse em cima não fecha");
     await pg.keyboard.press("Escape"); ok(await e(() => !document.querySelector(".topo .mn").classList.contains("aberto")), "Esc fecha o menu");
