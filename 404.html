@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-cod="pt">
 <head>
-    <script defer src="https://dashboard.vcacompany.com/p.js" data-site="s_5c30880f08d74c9bb3b6"></script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' data:; media-src 'self' https:; object-src 'none'; base-uri 'self'">
     <title>Página não encontrada | VCA Company</title>
     <meta name="description" content="Essa página não existe ou mudou de endereço.">
-        <meta name="theme-color" content="#F6F7F9">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#FFFFFF">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/Favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -24,149 +25,80 @@
     <meta name="twitter:title" content="Página não encontrada | VCA Company">
     <meta name="twitter:description" content="Essa página não existe ou mudou de endereço.">
     <meta name="twitter:image" content="https://www.vcacompany.com/imagens/og-vca.png">
-    <meta name="robots" content="noindex">
-    <script>/* modo claro é o padrão; só fica escuro quem escolheu escuro no botão */(function(){var t=null;try{t=localStorage.getItem('vca-theme');}catch(e){}if(t!=='dark'){document.documentElement.setAttribute('data-theme','light');}})();</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Space+Grotesk:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="/style.css">
+    <script>/* claro é o padrão; escuro só para quem escolheu no botão */(function(d){var t=null;try{t=localStorage.getItem('vca-theme');}catch(e){}if(t!=='dark')d.setAttribute('data-theme','light');d.className='js';})(document.documentElement);</script>
+    <link rel="preload" href="/fontes/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/vca.css">
+    <link rel="stylesheet" href="/conteudo.css">
+    <script defer src="/vca.js"></script>
+    <script defer src="https://dashboard.vcacompany.com/p.js" data-site="s_5c30880f08d74c9bb3b6"></script>
 </head>
-<body class="blog-page">
-
-    <canvas id="particleCanvas" aria-hidden="true"></canvas>
-    <nav class="navbar">
-        <div class="container">
-            <a href="/" class="logo"><img src="/imagens/logo-vca.webp" alt="VCA Company" width="123" height="42" style="height: 42px; width: auto;"></a>
-            <div class="nav-links">
-                <a href="/solucoes" class="nav-link">Soluções</a>
-                <a href="/sobre-nos" class="nav-link">Sobre nós</a>
-                <a href="/#metodo" class="nav-link">Método</a>
-                <a href="/#depoimentos" class="nav-link">Depoimentos</a>
-                <a href="/blog" class="nav-link">Blog</a>
-                <a href="/#agendar" class="nav-link">Agendar</a>
-                <a href="/#faq" class="nav-link">Dúvidas</a>
-            </div>
-            <div class="nav-actions">
-                <a href="/#agendar" class="btn btn-primary" style="padding: 0.75rem 2rem;" data-cta="diagnostico">Diagnóstico Gratuito</a>
-                <a href="/revendedores" class="btn btn-outline nav-revenda" style="padding: 0.75rem 1.5rem;">Seja revendedor</a>
-                <button class="theme-toggle" type="button" aria-label="Alternar modo claro/escuro"><svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
-            </div>
-            <button class="theme-toggle theme-toggle-mobile" type="button" aria-label="Alternar modo claro/escuro"><svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg><svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
-            <button class="nav-toggle" id="menuToggle" type="button" aria-label="Abrir o menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"></path><path d="M4 6h16"></path><path d="M4 18h16"></path></svg></button>
-        </div>
-    </nav>
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-header">
-            <a href="/" class="logo"><img src="/imagens/logo-vca.webp" alt="VCA Company" width="117" height="40" style="height: 40px; width: auto;"></a>
-            <button class="menu-close" id="menuClose" type="button" aria-label="Fechar o menu"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
-        </div>
-        <div class="mobile-menu-links">
-            <a href="/solucoes" class="mobile-nav-link">Soluções</a>
-                <a href="/sobre-nos" class="mobile-nav-link">Sobre nós</a>
-                <a href="/#metodo" class="mobile-nav-link">Método</a>
-                <a href="/#depoimentos" class="mobile-nav-link">Depoimentos</a>
-                <a href="/blog" class="mobile-nav-link">Blog</a>
-                <a href="/#agendar" class="mobile-nav-link">Agendar</a>
-                <a href="/#faq" class="mobile-nav-link">Dúvidas</a>
-            <a href="/#agendar" class="btn btn-primary" style="width: 100%; margin-top: 2rem;" data-cta="diagnostico">Diagnóstico Gratuito</a>
-            <a href="/revendedores" class="btn btn-outline nav-revenda" style="width: 100%; margin-top: 0.75rem; justify-content: center;">Seja revendedor</a>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+<header class="topo" id="topo">
+    <div class="cx topo-l">
+        <a href="/" class="logo"><img src="/imagens/logo-vca.webp" alt="VCA Company" width="99" height="34"></a>
+        <nav class="topo-nav" aria-label="Menu">
+            <div class="mn"><button type="button" aria-expanded="false">Agentes<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mn-caixa"><div class="mn-agentes"><a href="/agentes/vico"><img src="/imagens/agentes/vico-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Atendimento</b><small>Vico</small></span></a><a href="/agentes/clara"><img src="/imagens/agentes/clara-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Vendas</b><small>Clara</small></span></a><a href="/agentes/nina"><img src="/imagens/agentes/nina-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Conteúdo</b><small>Nina</small></span></a><a href="/agentes/theo"><img src="/imagens/agentes/theo-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Anúncios</b><small>Theo</small></span></a><a href="/agentes/otto"><img src="/imagens/agentes/otto-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Financeiro</b><small>Otto</small></span></a><a href="/agentes/lia"><img src="/imagens/agentes/lia-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Gestão</b><small>Lia</small></span></a><a href="/agentes/ivo"><img src="/imagens/agentes/ivo-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Documentos e prazos</b><small>Ivo</small></span></a><a class="mn-todos" href="/agentes">Ver todos os agentes</a></div></div></div>
+            <a href="/solucoes">Soluções</a>
+            <a href="/planos">Planos</a>
+            <a href="/sobre-nos">Sobre nós</a>
+            <a href="/blog">Blog</a>
+        </nav>
+        <div class="topo-a">
+            <button class="bt-ic tema" type="button" aria-label="Alternar entre claro e escuro"><svg class="ic i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.930 4.930 1.410 1.410"/><path d="m17.660 17.660 1.410 1.410"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.340 17.660-1.410 1.410"/><path d="m19.070 4.930-1.410 1.410"/></svg><svg class="ic i-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+            <div class="mn mn-lingua"><button type="button" aria-expanded="false" aria-label="Escolher o idioma"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.500 14.500 0 0 0 0 20 14.500 14.500 0 0 0 0-20"/><path d="M2 12h20"/></svg>PT<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="mn-caixa"><a href="/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a><a href="/en" hreflang="en" lang="en">English</a><a href="/es" hreflang="es" lang="es">Español</a></div></div>
+            <a class="bt bt-s bt-m" href="https://dashboard.vcacompany.com/">Login</a>
+            <a class="bt bt-p bt-m" href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." target="_blank" rel="noopener" data-vico data-cta="diagnostico"><span>Fale conosco</span></a>
+            <button class="bt-ic abre-menu" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="gaveta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 17h16"/></svg></button>
         </div>
     </div>
-    <main class="blog-main">
-        <header class="blog-cab">
-            <span class="section-badge">Erro 404</span>
-            <h1 class="blog-cab-tit">Essa página não existe</h1>
-            <p class="blog-cab-sub">O endereço pode ter mudado. Volte para o <a href="/">início</a> ou veja os artigos mais recentes do blog.</p>
-        </header>
-        <div class="blog-grid">
-            <article class="blog-card" data-cat="noticias">
-    <a class="blog-card-link" href="/blog/google-ads-reajuste-e-tributos-em-2027">
-        <span class="blog-card-img"><img src="/blog/img/google-ads-reajuste-e-tributos-em-2027/capa.webp" alt="" width="960" height="640" loading="lazy" decoding="async"></span>
-        <span class="blog-card-cat">Notícias</span>
-        <h2 class="blog-card-tit">Google anuncia reajuste de 2,9% no Google Ads e YouTube para 2027: o que muda para quem anuncia</h2>
-        <p class="blog-card-resumo">Google vai reajustar preços do Google Ads e YouTube em 2,9% em 2027, com repasse da CBS podendo levar o aumento total a quase 15% para quem não tem crédito tributário.</p>
-        <span class="blog-card-meta"><time datetime="2026-12-10">10 de dezembro de 2026</time> · 4 min de leitura</span>
-    </a>
-</article>
-            <article class="blog-card" data-cat="noticias">
-    <a class="blog-card-link" href="/blog/meta-limita-ia-sem-aviso-no-instagram-e-facebook">
-        <span class="blog-card-img"><img src="/blog/img/meta-limita-ia-sem-aviso-no-instagram-e-facebook/capa.webp" alt="" width="960" height="642" loading="lazy" decoding="async"></span>
-        <span class="blog-card-cat">Notícias</span>
-        <h2 class="blog-card-tit">Meta limita alcance de posts de IA sem aviso no Instagram e Facebook</h2>
-        <p class="blog-card-resumo">A Meta começou a limitar a recomendação de posts realistas criados por IA sem aviso; saiba como adaptar seus anúncios e conteúdos.</p>
-        <span class="blog-card-meta"><time datetime="2026-12-10">10 de dezembro de 2026</time> · 4 min de leitura</span>
-    </a>
-</article>
-            <article class="blog-card" data-cat="noticias">
-    <a class="blog-card-link" href="/blog/muse-no-brasil-agente-de-ia-da-meta-no-whatsapp">
-        
-        <span class="blog-card-cat">Notícias</span>
-        <h2 class="blog-card-tit">Meta lança no Brasil o Muse, agente de IA que faz compras e tarefas pelo WhatsApp</h2>
-        <p class="blog-card-resumo">Agente de IA da Meta estreia no Brasil via WhatsApp e permite que o consumidor compre, compare e agende sem sair da conversa.</p>
-        <span class="blog-card-meta"><time datetime="2026-12-08">8 de dezembro de 2026</time> · 4 min de leitura</span>
-    </a>
-</article>
+</header>
+<div class="gaveta" id="gaveta" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="gaveta-topo"><a href="/" class="logo"><img src="/imagens/logo-vca.webp" alt="VCA Company" width="99" height="34"></a><button class="bt-ic fecha-menu" type="button" aria-label="Fechar o menu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+    <nav><details><summary>Agentes<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="mn-agentes"><a href="/agentes/vico"><img src="/imagens/agentes/vico-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Atendimento</b><small>Vico</small></span></a><a href="/agentes/clara"><img src="/imagens/agentes/clara-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Vendas</b><small>Clara</small></span></a><a href="/agentes/nina"><img src="/imagens/agentes/nina-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Conteúdo</b><small>Nina</small></span></a><a href="/agentes/theo"><img src="/imagens/agentes/theo-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Anúncios</b><small>Theo</small></span></a><a href="/agentes/otto"><img src="/imagens/agentes/otto-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Financeiro</b><small>Otto</small></span></a><a href="/agentes/lia"><img src="/imagens/agentes/lia-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Gestão</b><small>Lia</small></span></a><a href="/agentes/ivo"><img src="/imagens/agentes/ivo-p.webp" alt="" width="112" height="112" loading="lazy" decoding="async"><span><b>Documentos e prazos</b><small>Ivo</small></span></a><a class="mn-todos" href="/agentes">Ver todos os agentes</a></div></details><a href="/solucoes">Soluções</a><a href="/planos">Planos</a><a href="/sobre-nos">Sobre nós</a><a href="/blog">Blog</a></nav>
+    <div class="gaveta-linguas" role="group" aria-label="Escolher o idioma"><a href="/" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a><a href="/en" hreflang="en" lang="en">English</a><a href="/es" hreflang="es" lang="es">Español</a></div>
+    <div class="gaveta-bts"><a class="bt bt-p" href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." target="_blank" rel="noopener" data-vico data-cta="diagnostico"><span>Falar com o especialista</span></a><a class="bt bt-s" href="https://dashboard.vcacompany.com/">Login</a><button class="seta tema" type="button"><svg class="ic i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.930 4.930 1.410 1.410"/><path d="m17.660 17.660 1.410 1.410"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.340 17.660-1.410 1.410"/><path d="m19.070 4.930-1.410 1.410"/></svg><svg class="ic i-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>Alternar entre claro e escuro</button></div>
+</div>
+<main id="conteudo">
+<section class="pag"><div class="cx"><div class="pag-cab"><p class="mono">Erro 404</p><h1 class="h1">Essa página não existe</h1><p class="sub">O endereço pode ter mudado.</p><a class="bt bt-p" href="/">Voltar para o início</a>
+<p class="erro-linguas"><span lang="en">This page doesn't exist. <a href="/en">Back to the home page</a></span><span lang="es">Esta página no existe. <a href="/es">Volver al inicio</a></span></p></div>
+<div class="blog-grid">
+<article class="blog-card" data-cat="noticias"><a href="/blog/google-ads-reajuste-e-tributos-em-2027">
+    <span class="blog-card-img"><img src="/blog/img/google-ads-reajuste-e-tributos-em-2027/capa.webp" alt="" width="960" height="640" loading="lazy" decoding="async"></span>
+    <span class="blog-card-meta">Notícias · 4 min</span>
+    <h2 class="blog-card-tit">Google anuncia reajuste de 2,9% no Google Ads e YouTube para 2027: o que muda para quem anuncia</h2>
+    <p class="blog-card-resumo">Google vai reajustar preços do Google Ads e YouTube em 2,9% em 2027, com repasse da CBS podendo levar o aumento total a quase 15% para quem não tem crédito tributário.</p>
+    <time datetime="2026-12-10">10 de dezembro de 2026</time>
+</a></article>
+<article class="blog-card" data-cat="noticias"><a href="/blog/meta-limita-ia-sem-aviso-no-instagram-e-facebook">
+    <span class="blog-card-img"><img src="/blog/img/meta-limita-ia-sem-aviso-no-instagram-e-facebook/capa.webp" alt="" width="960" height="642" loading="lazy" decoding="async"></span>
+    <span class="blog-card-meta">Notícias · 4 min</span>
+    <h2 class="blog-card-tit">Meta limita alcance de posts de IA sem aviso no Instagram e Facebook</h2>
+    <p class="blog-card-resumo">A Meta começou a limitar a recomendação de posts realistas criados por IA sem aviso; saiba como adaptar seus anúncios e conteúdos.</p>
+    <time datetime="2026-12-10">10 de dezembro de 2026</time>
+</a></article>
+<article class="blog-card" data-cat="noticias"><a href="/blog/muse-no-brasil-agente-de-ia-da-meta-no-whatsapp">
+    <span class="blog-card-img"><span class="sem-foto" aria-hidden="true">Notícias</span></span>
+    <span class="blog-card-meta">Notícias · 4 min</span>
+    <h2 class="blog-card-tit">Meta lança no Brasil o Muse, agente de IA que faz compras e tarefas pelo WhatsApp</h2>
+    <p class="blog-card-resumo">Agente de IA da Meta estreia no Brasil via WhatsApp e permite que o consumidor compre, compare e agende sem sair da conversa.</p>
+    <time datetime="2026-12-08">8 de dezembro de 2026</time>
+</a></article>
+</div></div></section>
+</main>
+<footer class="pe">
+    <div class="pe-c">
+        <div class="pe-g">
+            <div class="pe-marca"><img src="/imagens/logo-vca.webp" alt="VCA Company" width="99" height="34" loading="lazy"><p data-ed="rodape.frase">Sistemas, automação e CRM com inteligência artificial que colocam o atendimento e as vendas da sua empresa no automático.</p></div>
+            <nav class="pe-col" aria-label="Empresa"><p>Empresa</p><a href="/sobre-nos">Sobre nós</a><a href="/solucoes">Soluções</a><a href="/planos">Planos</a><a href="/blog">Blog</a><a href="/revendedores">Seja revendedor</a></nav>
+            <nav class="pe-col" aria-label="Agentes"><p>Agentes</p><a href="/agentes/vico">Atendimento</a><a href="/agentes/clara">Vendas</a><a href="/agentes/nina">Conteúdo</a><a href="/agentes/theo">Anúncios</a><a href="/agentes/otto">Financeiro</a><a href="/agentes/lia">Gestão</a><a href="/agentes/ivo">Documentos e prazos</a></nav>
+            <nav class="pe-col" aria-label="Sistemas por nicho"><p>Sistemas por nicho</p><a href="/sistema-para-clinicas">Clínicas e consultórios</a><a href="/sistema-para-restaurantes">Restaurantes e bares</a><a href="/sistema-para-advocacia">Escritórios de advocacia</a><a href="/sistema-para-contabilidade">Escritórios de contabilidade</a><a href="/sistema-para-clinicas-de-estetica">Estética e beleza</a><a href="/sistema-para-casa-de-eventos">Casas de eventos</a><a href="/solucoes#lojas">Comércio e lojas</a></nav>
+            <nav class="pe-col" aria-label="Contato"><p>Contato</p><a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." target="_blank" rel="noopener" data-cta="whatsapp">+55 (12) 97403-0135</a><a href="mailto:vcacompanyofficial@gmail.com">E-mail</a><a href="https://www.instagram.com/vcacompany_/" target="_blank" rel="noopener">Instagram</a><a href="https://dashboard.vcacompany.com/">Login</a><a href="/termos">Termos de uso</a><a href="/privacidade">Privacidade</a></nav>
         </div>
-    </main>
-
-    <footer class="site-footer rodape2">
-        <div class="rd-bloco">
-            <div class="container">
-                <div class="rd-topo">
-                    <div class="rd-marca">
-                        <span class="rd-logo"><img src="/imagens/logo-vca.webp" alt="VCA Company" width="123" height="42" loading="lazy"></span>
-                        <p class="rd-frase" data-ed="rodape.frase">Sistemas, automação e CRM com inteligência artificial que colocam o atendimento e as vendas da sua empresa no automático.</p>
-                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." class="btn-esp" target="_blank" rel="noopener" data-cta="whatsapp"><span class="btn-esp-luz" aria-hidden="true"></span><span class="btn-esp-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.87 9.87 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 1.67c2.2 0 4.27.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24ZM8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.85-.87 2.07 0 1.22.89 2.39 1.01 2.56.13.16 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.28-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43l-.48-.01Z"/></svg></span><span data-ed="rodape.botao">Falar com o especialista</span><svg class="btn-esp-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
-                    </div>
-                    <nav class="rd-col" aria-label="Navegação do rodapé">
-                        <p>Navegação</p>
-                        <a href="/sobre-nos">Sobre nós</a>
-                        <a href="/solucoes">Soluções</a>
-                        <a href="/#metodo">Método VCA</a>
-                        <a href="/#depoimentos">Depoimentos</a>
-                        <a href="/blog">Blog</a>
-                        <a href="/#agendar">Agendar</a>
-                        <a href="/#faq">Dúvidas</a>
-                    </nav>
-                    <nav class="rd-col" aria-label="Sistemas por nicho">
-                        <p>Sistemas por nicho</p>
-                        <a href="/sistema-para-clinicas">Clínicas e consultórios</a>
-                        <a href="/sistema-para-clinicas-de-estetica">Estética e beleza</a>
-                        <a href="/sistema-para-restaurantes">Restaurantes e bares</a>
-                        <a href="/sistema-para-contabilidade">Contabilidade</a>
-                        <a href="/sistema-para-advocacia">Advocacia</a>
-                        <a href="/sistema-para-casa-de-eventos">Eventos e buffets</a>
-                    </nav>
-                    <div class="rd-col">
-                        <p>Fale conosco</p>
-                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." target="_blank" rel="noopener" data-cta="whatsapp">(12) 97403-0135</a>
-                        <a href="mailto:vcacompanyofficial@gmail.com">vcacompanyofficial@gmail.com</a>
-                        <a href="/revendedores">Seja revendedor</a>
-                    </div>
-                    <nav class="rd-col" aria-label="Legal">
-                        <p>Legal</p>
-                        <a href="/termos">Termos de uso</a>
-                        <a href="/privacidade">Privacidade</a>
-                    </nav>
-                </div>
-                <p class="rd-lema" data-ed="rodape.lema">Visão Clareza Ação</p>
-                <div class="rd-redes">
-                    <p data-ed="rodape.redes">Siga a VCA nas redes sociais</p>
-                    <div class="rd-redes-l">
-                        <a href="https://www.instagram.com/vcacompany_/" aria-label="Instagram" target="_blank" rel="noopener"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg></a>
-                        <a href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." aria-label="WhatsApp" target="_blank" rel="noopener" data-cta="whatsapp"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg></a>
-                        <a href="mailto:vcacompanyofficial@gmail.com" aria-label="E-mail"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
-                    </div>
-                </div>
-                <div class="rd-legal">
-                    <span>VCA Company · CNPJ: 65.431.552/0001-08</span>
-                    <span>Caraguatatuba e Litoral Norte de SP</span>
-                    <span>© <span id="year">2026</span> VCA Company. Todos os direitos reservados.</span>
-                </div>
-            </div>
-        </div>
-    </footer>
-    <script src="/blog/blog.js" defer></script>
-    <script src="/inicio.js" defer></script>
+        <p class="pe-lema" data-ed="rodape.lema" lang="pt-BR">Visão Clareza Ação</p>
+    </div>
+    <div class="pe-fim"><span>© 2026 VCA Company. Todos os direitos reservados.</span><span>CNPJ: 65.431.552/0001-08</span><span>Caraguatatuba, SP</span></div>
+</footer>
+<a class="vico" href="https://wa.me/5512974030135?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20VCA%20e%20quero%20saber%20mais%20sobre%20o%20sistema." target="_blank" rel="noopener" data-vico data-cta="diagnostico"><img src="/imagens/agentes/vico-p.webp" alt="" width="44" height="44"><span>Fale com o Vico</span></a>
 </body>
 </html>

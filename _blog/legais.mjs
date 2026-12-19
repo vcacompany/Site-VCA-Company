@@ -88,7 +88,7 @@ export const PRIVACIDADE = {
   nome: "Política de Privacidade",
   titulo_seo: "Política de Privacidade",
   descricao: "Como a VCA Company coleta, usa, guarda e protege dados pessoais no site, no WhatsApp e nos sistemas, de acordo com a LGPD.",
-  atualizado: "2026-11-02",
+  atualizado: "2026-12-19",
   selos: ["De acordo com a LGPD", "Não vendemos dados", "Sem cookies de publicidade", "Você pede a exclusão quando quiser"],
   intro: "Esta política explica como a VCA Company (CNPJ 65.431.552/0001-08) trata dados pessoais de quem visita o site, conversa com a gente, agenda um diagnóstico, é cliente ou revendedor, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018).",
   secoes: [
@@ -96,7 +96,7 @@ export const PRIVACIDADE = {
       "A VCA Company desenvolve sistemas, CRM com inteligência artificial e automações para empresas de todo o Brasil. Para os dados de quem visita o site e fala com a gente, a VCA é a controladora. Para os dados que os nossos clientes colocam nos sistemas, a VCA é operadora e segue as instruções de cada cliente.",
     ], []],
     ["2. Dados que coletamos", [], [
-      "Formulário de diagnóstico: nome, empresa, ramo, quantidade de clientes, WhatsApp, e-mail e o que mais atrapalha hoje (este campo é opcional).",
+      "Conversa com o Vico, o assistente do site: nome, empresa, ramo, quantidade de clientes, o que mais atrapalha hoje, WhatsApp e e-mail. Ele responde por regras prontas, sem inteligência artificial de terceiros, e os dados só são enviados para a VCA quando você confirma a reunião.",
       "Conversas: o que você escreve para a VCA no WhatsApp ou por e-mail.",
       "Navegação no site: páginas vistas, de onde a visita veio e tipo de aparelho, por uma medição própria, sem cookies de publicidade.",
       "Clientes e revendedores: dados de cadastro, contrato e cobrança.",
@@ -156,7 +156,7 @@ export const PRIVACIDADE = {
     ["12. Cookies e armazenamento no navegador", [], [
       "O site não usa cookies de publicidade de terceiros.",
       "Guardamos no seu navegador só a preferência de tema (claro ou escuro), a página por onde a visita começou e um identificador anônimo da medição própria de visitas.",
-      "As fontes do site são carregadas do Google Fonts.",
+      "As fontes ficam no nosso próprio servidor. Alguns logos de plataformas são carregados de um serviço público de arquivos (jsDelivr) e do Google.",
     ]],
     ["13. Mudanças nesta política", [], [
       "Esta política pode ser atualizada. A data da última versão fica no topo da página, e mudanças importantes são avisadas aos clientes.",

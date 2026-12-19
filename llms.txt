@@ -8,6 +8,15 @@
 - Automação de processos e integração com as ferramentas que a empresa já usa (Google Drive, Gmail, Google Agenda, planilhas, cobrança)
 - Site integrado ao sistema, com captura de contatos e agendamento
 
+## Agentes
+- [Vico, Atendimento](https://www.vcacompany.com/agentes/vico): Responde quem chama no WhatsApp a qualquer hora, tira dúvidas, marca na agenda e chama a equipe quando precisa.
+- [Clara, Vendas](https://www.vcacompany.com/agentes/clara): Organiza cada contato no funil, mostra de onde ele veio e mede a chance de fechar, para você saber quem chamar primeiro.
+- [Nina, Conteúdo](https://www.vcacompany.com/agentes/nina): Organiza as postagens, sugere ideias e publica no Instagram no dia e no horário marcados.
+- [Theo, Anúncios](https://www.vcacompany.com/agentes/theo): Lê as campanhas do Meta Ads e do Google Ads, mostra o custo por contato e aponta o que vale ajustar.
+- [Otto, Financeiro](https://www.vcacompany.com/agentes/otto): Cobra por Pix, boleto ou cartão, avisa o vencimento e mostra o que entrou, o que saiu e o que ainda vem.
+- [Lia, Gestão](https://www.vcacompany.com/agentes/lia): Responde em segundos perguntas sobre a sua empresa, por texto ou por voz, e cria tarefas e cadastros para você.
+- [Ivo, Documentos e prazos](https://www.vcacompany.com/agentes/ivo): Acompanha processos, certidões e documentos de escritórios, avisa o que vence e prepara os rascunhos.
+
 ## Sistemas por nicho
 - [Sistema para clínicas e consultórios](https://www.vcacompany.com/sistema-para-clinicas): Sistema para clínicas e consultórios com agenda, CRM, lembretes no WhatsApp e financeiro em um só lugar. Implantação pela VCA e diagnóstico gratuito.
 - [Sistema para clínica de estética e beleza](https://www.vcacompany.com/sistema-para-clinicas-de-estetica): Sistema para clínica de estética e espaço de beleza: agenda por profissional e sala, pacotes e sessões, CRM do Instagram e WhatsApp e cobrança automática.
@@ -16,8 +25,11 @@
 - [Sistema para escritório de advocacia](https://www.vcacompany.com/sistema-para-advocacia): Sistema para escritório de advocacia: processos, prazos e audiências, honorários com cobrança automática, triagem de novos casos e cliente informado.
 - [Sistema para casa de eventos e buffet](https://www.vcacompany.com/sistema-para-casa-de-eventos): Sistema para casa de eventos e buffet: pedidos do Instagram e WhatsApp no funil, orçamento rápido, contrato, parcelas e calendário de datas sem conflito.
 
+## Planos
+- [Planos](https://www.vcacompany.com/planos): o que entra em cada plano. O valor depende do projeto e sai depois do diagnóstico gratuito
+
 ## Sobre a empresa
-- [Sobre a VCA Company](https://www.vcacompany.com/sobre-nos): quem somos, o método (Visão, Clareza, Ação) e os nichos atendidos
+- [Sobre a VCA Company](https://www.vcacompany.com/sobre-nos): quem somos e onde estamos
 
 ## Programa de revenda
 - [Seja revendedor](https://www.vcacompany.com/revendedores): Seja parceiro comercial da VCA: prospecte e feche empresas e ganhe 20% da mensalidade de cada cliente ativo, todo mês. Cadastro grátis, contrato e painel próprio.
@@ -26,6 +38,10 @@
 - [Diagnóstico gratuito de 30 minutos](https://www.vcacompany.com/#agendar): conversa por vídeo, sem compromisso
 - WhatsApp: +55 12 97403-0135
 - E-mail: vcacompanyofficial@gmail.com
+
+## Outras línguas
+- [English](https://www.vcacompany.com/en): The complete solution for your business: CRM, calendar, finance and AI agents that answer on WhatsApp, in one tailor-made system. Free assessment.
+- [Español](https://www.vcacompany.com/es): La solución completa para tu negocio: CRM, agenda, finanzas y agentes de IA que atienden en WhatsApp, en un sistema hecho a medida. Diagnóstico gratuito.
 
 ## Blog
 - [Google anuncia reajuste de 2,9% no Google Ads e YouTube para 2027: o que muda para quem anuncia](https://www.vcacompany.com/blog/google-ads-reajuste-e-tributos-em-2027): Google sobe preços do Ads e YouTube em 2,9% em 2027. CBS e IBS podem levar alta total a quase 15%. Veja o que muda para pequenos negócios.

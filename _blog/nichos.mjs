@@ -5,7 +5,7 @@
    - demo: a gravação do topo (DEMOS em inicio.mjs, arquivos em /midia). Sem o arquivo, fica a imagem do hero
    - integra: integrações que a VCA pode fazer no projeto (marca em inicio.mjs, texto, nome se for outro). São possíveis,
      não prometa como pronto o que ainda depende de avaliar
-   - passos: os mesmos do "Escolha o seu negócio" da página inicial (nichos.js) */
+   - passos: os mesmos do "Escolha o seu negócio" da página inicial (site antigo) */
 export const NICHOS = [
   {
     slug: "sistema-para-clinicas", id: "clinica", sel: "Clínica / consultório", categoria: "Clínicas",
@@ -38,7 +38,7 @@ export const NICHOS = [
     integra: [
       ["whatsapp", "O número que a clínica já usa, com confirmação, lembrete e resposta da IA."],
       ["agenda", "As consultas de cada profissional na agenda do Google."],
-      ["instagram", "Mensagens e contatos do perfil entrando no CRM com a origem marcada."],
+      ["instagram", "Posts do mês agendados no painel e publicados no perfil da clínica."],
       ["meta", "Quanto cada anúncio trouxe de pacientes."],
       ["pix", "Cobrança por Pix, cartão ou boleto com baixa no financeiro.", "Pix, cartão e boleto"],
       ["drive", "Arquivos e documentos guardados na pasta certa."],
@@ -80,7 +80,7 @@ export const NICHOS = [
     ],
     demo: "estetica",
     integra: [
-      ["instagram", "Os pedidos do direct entrando no funil com o procedimento."],
+      ["instagram", "Posts agendados no painel e publicados no perfil, no dia e na hora marcados."],
       ["whatsapp", "Lembrete antes do horário e resposta da IA para as dúvidas mais comuns."],
       ["agenda", "Os horários de cada profissional também na agenda do Google."],
       ["meta", "Qual campanha trouxe cada cliente."],
@@ -251,7 +251,7 @@ export const NICHOS = [
     demo: "eventos",
     integra: [
       ["whatsapp", "A IA responde o pedido de orçamento e marca a visita."],
-      ["instagram", "Os pedidos que chegam pelo perfil entrando no funil."],
+      ["instagram", "Fotos dos eventos agendadas no painel e publicadas no perfil."],
       ["meta", "Campanhas para as datas livres, com o resultado no painel."],
       ["agenda", "Visitas, degustações e eventos na agenda do Google."],
       ["pix", "Sinal e parcelas com lembrete antes do vencimento.", "Pix e boleto"],
