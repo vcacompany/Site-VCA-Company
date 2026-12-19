@@ -59,7 +59,7 @@ export default {
       ["pessoa", "Access per person", "Everyone signs in with their own login and only sees the pages their role allows."],
       ["camadas", "Data separated by company", "The separation happens in the database, not just on screen. Each login only receives its own company's data."],
       ["cadeado", "Encrypted connection", "Everything travels encrypted between the device and the server, and the data is stored encrypted."],
-      ["trava", "Sign-in lockout", "After five wrong passwords, the login is locked for 15 minutes."],
+      ["trava", "Sign-in lockout", "After five wrong passwords, that device has to wait 15 minutes to try again."],
       ["copia", "Daily backup", "The database is backed up every day."],
       ["olho", "Monitored automations", "If an automation fails, the VCA team is alerted to fix it."],
     ],

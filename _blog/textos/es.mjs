@@ -59,7 +59,7 @@ export default {
       ["pessoa", "Acceso por persona", "Cada persona entra con su propio usuario y ve solo las páginas que su función permite."],
       ["camadas", "Datos separados por empresa", "La separación se hace en la base de datos, no solo en la pantalla. Cada usuario recibe únicamente lo de su empresa."],
       ["cadeado", "Conexión cifrada", "Todo viaja cifrado entre el dispositivo y el servidor, y los datos se guardan con cifrado."],
-      ["trava", "Bloqueo por intentos", "Después de cinco contraseñas incorrectas, el acceso se bloquea por 15 minutos."],
+      ["trava", "Bloqueo por intentos", "Después de cinco contraseñas incorrectas, ese dispositivo espera 15 minutos para volver a intentar."],
       ["copia", "Copia de seguridad diaria", "La base de datos tiene copia de seguridad todos los días."],
       ["olho", "Automatizaciones vigiladas", "Si una automatización falla, el equipo de VCA recibe un aviso para corregirla."],
     ],

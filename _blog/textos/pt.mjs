@@ -60,7 +60,7 @@ export default {
       ["pessoa", "Acesso por pessoa", "Cada pessoa entra com o próprio login e vê só as páginas que a função dela permite."],
       ["camadas", "Dados separados por empresa", "A separação é feita no banco de dados, não só na tela. Cada login recebe apenas o que é da empresa dele."],
       ["cadeado", "Conexão criptografada", "Tudo trafega criptografado entre o aparelho e o servidor, e os dados ficam guardados com criptografia."],
-      ["trava", "Trava de tentativas", "Depois de cinco senhas erradas, o login trava por 15 minutos."],
+      ["trava", "Trava de tentativas", "Depois de cinco senhas erradas, o aparelho fica 15 minutos sem poder tentar de novo."],
       ["copia", "Cópia de segurança diária", "O banco de dados tem cópia de segurança todos os dias."],
       ["olho", "Automações vigiadas", "Se uma automação falha, a equipe da VCA é avisada para corrigir."],
     ],
