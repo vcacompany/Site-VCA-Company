@@ -1,14 +1,14 @@
 # Site da VCA Company
 
 O site inteiro é HTML pronto (o Google lê sem rodar JavaScript), gerado a partir dos textos desta pasta com `node _blog/gerar.mjs`.
-Não edite os arquivos `.html` da raiz, de `/en`, `/es`, `/agentes` e `/blog`: eles são refeitos a cada geração.
+Não edite os arquivos `.html` da raiz, de `/en`, `/es`, `/automacoes` e `/blog`: eles são refeitos a cada geração.
 Esta pasta `_blog` fica no GitHub, mas não vai para o servidor.
 
 ## Onde mexer
 
 | O que | Onde |
 | --- | --- |
-| Textos do início, agentes, soluções, planos, sobre nós, rodapé e conversa com o Vico | `textos/pt.mjs`, `textos/en.mjs` e `textos/es.mjs` (os três têm os mesmos campos; se faltar um, o gerador para) |
+| Textos do início, automações, soluções, planos, sobre nós, rodapé e conversa com o Vico | `textos/pt.mjs`, `textos/en.mjs` e `textos/es.mjs` (os três têm os mesmos campos; se faltar um, o gerador para) |
 | Desenho dessas páginas | `modelo.mjs` e `../vca.css` |
 | Depoimentos | `depoimentos.mjs` |
 | Páginas de nicho, revenda, termos e privacidade | `nichos.mjs`, `revenda.mjs`, `legais.mjs` (estilo em `../conteudo.css`) |
@@ -110,3 +110,10 @@ Apague o `.md` em `_blog/posts` e rode `node _blog/gerar.mjs`: a página sai do 
 - `icones.mjs`: os desenhos de linha usados no site
 - `../servidor.conf`: as regras do servidor na VPS (endereços sem `.html`, tempo de cache)
 - `gravador/`: grava os vídeos e fotografa as telas do painel com dados inventados
+
+## Desenho
+
+O desenho é da VCA e não segue o de outro site (o João recusou em 19/12/2026 a versão parecida com a squad.com). Fundo branco, botões
+em pílula no dourado da marca em degradê, o triângulo Visão, Clareza e Ação do método, linhas finas e o rodapé em dourado claro. Nada de
+preto em botão nem de laranja. No site se fala em automações, não em agentes; o Vico é só o nome de quem conversa e marca a reunião.
+Os endereços antigos (`/agentes` e as páginas de cada um) são redirecionados em `servidor.conf`.

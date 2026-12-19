@@ -1,5 +1,5 @@
 /* Gerador do site da VCA Company, sem dependências (só Node). Escreve páginas estáticas, que o Google lê sem rodar JavaScript:
-     index.html, agentes, solucoes, planos, sobre-nos   em português, e as mesmas em /en e /es  (textos em _blog/textos,
+     index.html, automacoes, solucoes, planos, sobre-nos   em português, e as mesmas em /en e /es  (textos em _blog/textos,
                                                         desenho em _blog/modelo.mjs)
      blog/<slug>.html   → www.vcacompany.com/blog/<slug>   (artigos de _blog/posts/*.md, só em português)
      blog/index.html    → www.vcacompany.com/blog
@@ -16,7 +16,7 @@ import { REVENDA } from "./revenda.mjs";
 import { TERMOS, PRIVACIDADE, EMAIL_CONTATO } from "./legais.mjs";
 import { CAMPOS, usados, demonstracao, integraNicho } from "./inicio.mjs";
 import { ic } from "./icones.mjs";
-import { SITE, OG_PADRAO, ORG, LINGUAS, esc, jsonLd, tamanhoImg, cabeca, topo, rodape, btVico, migalhas, faqLd, secFaq, secFinal, cartaoDoAgente, paginasDasLinguas, arquivoChat, waDe } from "./modelo.mjs";
+import { SITE, OG_PADRAO, ORG, LINGUAS, esc, jsonLd, tamanhoImg, cabeca, topo, rodape, btVico, btGrande, BOLA, migalhas, faqLd, secFaq, secFinal, cartaoAutomacao, larguraBloco, paginasDasLinguas, arquivoChat, waDe } from "./modelo.mjs";
 import pt from "./textos/pt.mjs";
 
 if (process.argv.includes("--campos")) {   // a lista que o painel mostra em Site > Editar o site
@@ -136,7 +136,7 @@ const nichoDe = (slug) => slug ? NICHOS.find((n) => n.slug === slug) : null;
 function caixaCta(final, nichoSlug) {
   const n = nichoDe(nichoSlug);
   return `<aside class="post-cta${final ? " post-cta-final" : ""}">
-    <img src="/imagens/agentes/vico-p.webp" alt="" width="56" height="56" loading="lazy">
+    ${BOLA}
     <p class="post-cta-tit">${final ? (n ? `Quer ver o sistema funcionando em ${esc(n.curto)}?` : "Quer ver isso funcionando na sua empresa?") : "Quer saber o que dá para automatizar na sua empresa?"}</p>
     <p>Converse com o Vico, escolha um horário e fale por vídeo com a nossa equipe. São 30 minutos, de graça e sem compromisso.</p>
     <div class="post-cta-botoes">${btVico(pt, "Falar com o especialista", { nicho: n ? n.id : "" })}${n ? `<a class="seta" href="/${n.slug}">Conhecer o sistema para ${esc(n.curto)}${ic("seta")}</a>` : ""}</div>
@@ -236,23 +236,23 @@ ${posts.slice(0, 3).map((p) => cartao(p, "h2")).join("\n")}
 }
 
 /* ---------- páginas por nicho (www.vcacompany.com/<slug>) ----------
-   Página de venda para quem pesquisa "sistema para <nicho>": o problema, como funciona, telas reais, os agentes que
-   trabalham nele, implantação, perguntas frequentes, artigos do mesmo assunto e a conversa com o nicho já escolhido. */
+   Página de venda para quem pesquisa "sistema para <nicho>": o problema, como funciona, telas reais, as automações
+   que entram nele, implantação, perguntas frequentes, artigos do mesmo assunto e a conversa com o nicho já escolhido. */
 const IMPLANTACAO = [
   ["Diagnóstico gratuito", "Em 30 minutos, por vídeo, olhamos a sua operação e onde a automação traz mais resultado."],
   ["Montagem sob medida", "Estruturamos o sistema, as integrações e as automações para o jeito de trabalhar do seu negócio."],
   ["Ativação e treinamento", "Colocamos tudo no ar junto com a sua equipe, migrando o que você já usa sem travar o dia a dia."],
   ["Acompanhamento", "Ajustamos as automações com os primeiros dados e expandimos mês após mês."],
 ];
-const AGENTES_DO_NICHO = { clinica: ["vico", "clara", "otto"], estetica: ["vico", "nina", "clara"], restaurante: ["lia", "otto", "vico"], contabilidade: ["ivo", "lia", "otto"], advocacia: ["ivo", "vico", "lia"], eventos: ["clara", "vico", "otto"] };
+const AUTOMACOES_DO_NICHO = { clinica: ["atendimento", "vendas", "financeiro"], estetica: ["atendimento", "conteudo", "vendas"], restaurante: ["gestao", "financeiro", "atendimento"], contabilidade: ["documentos", "gestao", "financeiro"], advocacia: ["documentos", "atendimento", "gestao"], eventos: ["vendas", "atendimento", "financeiro"] };
 const SELOS = ["WhatsApp oficial (API da Meta)", "Implantação e treinamento pela VCA", "Diagnóstico gratuito de 30 minutos"];
 const artigosDo = (n, posts) => posts.filter((p) => p.nicho === n.slug || p.categoria === n.categoria);
 const passos = (lista) => `<ol class="passos quatro">${lista.map(([t, p]) => `<li class="rv"><h3>${esc(t)}</h3><p>${esc(p)}</p></li>`).join("")}</ol>`;
 
 function paginaNicho(n, posts) {
-  const url = `/${n.slug}`, artigos = artigosDo(n, posts), agentes = AGENTES_DO_NICHO[n.id];
-  if (!agentes) throw new Error("nicho sem agentes em AGENTES_DO_NICHO: " + n.id);
-  const recurso = ([t, p, img, alt]) => `<div class="ap-bloco${img ? "" : " so-texto"}"><div class="ap-bl-txt rv"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>${img ? figura(img, alt, "", { classe: "ap-bl-img rv" }) : ""}</div>`;
+  const url = `/${n.slug}`, artigos = artigosDo(n, posts), automacoes = AUTOMACOES_DO_NICHO[n.id];
+  if (!automacoes) throw new Error("nicho sem automações em AUTOMACOES_DO_NICHO: " + n.id);
+  const recurso = ([t, p, img, alt], i, l) => `<div class="ap-bloco${larguraBloco(i, l.length)}${img ? "" : " so-texto"} rv"><div class="ap-bl-txt"><h2>${esc(t)}</h2><p>${esc(p)}</p></div>${img ? figura(img, alt, "", { classe: "ap-bl-img" }) : ""}</div>`;
   const demo = demonstracao([n.demo], pt, { cedo: true });
   return documento({
     titulo: `${n.titulo_seo} | VCA Company`, descricao: n.descricao, url, ativo: "solucoes", nicho: n.id,
@@ -267,7 +267,7 @@ function paginaNicho(n, posts) {
       migalhas(pt, [["Soluções", "/solucoes"], [n.nome, url]]), faqLd(n.faq),
     ],
     corpo: `<section class="pag"><div class="cx"><div class="pag-cab">${trilha([["Soluções", "/solucoes"], [n.nome]])}
-<h1 class="h1">${esc(n.h1)}</h1><p class="sub">${esc(n.sub)}</p>${btVico(pt, "Falar com o especialista", { nicho: n.id })}
+<h1 class="h1">${esc(n.h1)}</h1><p class="sub">${esc(n.sub)}</p>${btGrande(pt, "Falar com o especialista", { nicho: n.id })}
 <ul class="nicho-selos">${SELOS.map((s) => `<li>${ic("certo")}${esc(s)}</li>`).join("")}</ul></div>
 ${demo || figura(n.hero[0], n.hero[1], "", { prioridade: true })}
 <p class="tela-nota">${esc(pt.geral.telaReal)}</p></div></section>
@@ -280,8 +280,8 @@ ${passos(n.passos)}</div></section>
 
 <section class="cx ap-blocos" aria-label="O que muda no dia a dia">${n.recursos.map(recurso).join("\n")}</section>
 
-<section class="sec"><div class="cx"><div class="sec-cab"><h2 class="h2">Os agentes que trabalham com você</h2><a class="seta" href="/agentes">Ver todos${ic("seta")}</a></div>
-<ul class="ag-grade">${agentes.map((id) => cartaoDoAgente(pt, id)).join("\n")}</ul></div></section>
+<section class="sec"><div class="cx"><div class="sec-cab"><h2 class="h2">As automações que entram no seu sistema</h2><a class="seta" href="/automacoes">Ver todas${ic("seta")}</a></div>
+<ul class="au-cartoes">${automacoes.map((id) => cartaoAutomacao(pt, id)).join("\n")}</ul></div></section>
 
 <section class="sec" id="integracoes"><div class="cx"><div class="sec-cab"><div><h2 class="h2">Integrações que podemos fazer no seu projeto</h2><p class="sub">No diagnóstico gratuito a gente confere quais fazem sentido para o seu negócio e o que cada uma exige. Usa outra ferramenta? Avaliamos também.</p></div></div>
 <ul class="nicho-integra">${integraNicho(n.integra)}</ul></div></section>
@@ -341,7 +341,7 @@ ${passos(R.passos)}</div></section>
 
 ${secFaq(pt, "Perguntas sobre a revenda", R.faq)}
 
-<section class="sec"><div class="cx"><div class="fim fim-simples"><h2 class="h2">${esc(R.final.tit)}</h2><p class="sub">${esc(R.final.sub)}</p>
+<section class="sec"><div class="cx"><div class="fim"><h2 class="h2">${esc(R.final.tit)}</h2><p class="sub">${esc(R.final.sub)}</p>
 <div class="rv-botoes">${linkWa(R.wa_quero, "Quero ser revendedor", "bt bt-p", "revenda")}${linkWa(R.wa_duvida, "Tirar uma dúvida antes", "bt bt-s", "revenda-duvida")}</div></div></div></section>`,
   });
 }
@@ -420,8 +420,8 @@ function llms(posts) {
 - Automação de processos e integração com as ferramentas que a empresa já usa (Google Drive, Gmail, Google Agenda, planilhas, cobrança)
 - Site integrado ao sistema, com captura de contatos e agendamento
 
-## Agentes
-${Object.entries(pt.agentes.lista).map(([id, a]) => `- [${a.nome}, ${a.papel}](${SITE}/agentes/${id}): ${a.frase}`).join("\n")}
+## Automações
+${Object.values(pt.automacoes.lista).map((a) => `- [${a.nome}](${SITE}/automacoes/${a.slug}): ${a.frase}`).join("\n")}
 
 ## Sistemas por nicho
 ${NICHOS.map((n) => `- [${n.h1}](${SITE}/${n.slug}): ${n.descricao}`).join("\n")}

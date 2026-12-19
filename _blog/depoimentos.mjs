@@ -1,4 +1,5 @@
-/* Depoimentos do início. Cada item vira um cartão em pé, na ordem desta lista.
+/* Depoimentos do início. Cada item vira um cartão, na ordem desta lista. O exemplo é um cartão branco com a frase; o vídeo
+   de cliente vira um cartão em pé com a capa e o botão de tocar. icone = o nicho (os mesmos nomes de DEMOS, em inicio.mjs).
 
    COMO TROCAR UM EXEMPLO PELO VÍDEO DE UM CLIENTE DE VERDADE
    1. Salve o vídeo em pé (1080x1920, .mp4) em /videos/depoimentos/<cliente>.mp4 e uma foto dele em /videos/depoimentos/<cliente>.webp.
@@ -11,16 +12,16 @@
 
    exemplo: true = situação inventada para mostrar como a seção vai ficar. Leva a etiqueta "Exemplo" e não tem nome de pessoa nem de empresa. */
 export const DEPOIMENTOS = [
-  { exemplo: true, agente: "vico", nicho: ["Clínica", "Clinic", "Clínica"],
+  { exemplo: true, icone: "clinicas", nicho: ["Clínica", "Clinic", "Clínica"],
     frase: "O paciente chama à noite, tira a dúvida e já sai com o horário marcado.", frase_en: "A patient messages at night, gets an answer and leaves with a booked time.", frase_es: "El paciente escribe de noche, resuelve su duda y ya queda con su hora reservada." },
-  { exemplo: true, agente: "otto", nicho: ["Restaurante", "Restaurant", "Restaurante"],
+  { exemplo: true, icone: "restaurantes", nicho: ["Restaurante", "Restaurant", "Restaurante"],
     frase: "No fim do dia, o caixa confere com o que foi vendido em cada mesa.", frase_en: "At the end of the day, the till matches what was sold at each table.", frase_es: "Al final del día, la caja coincide con lo vendido en cada mesa." },
-  { exemplo: true, agente: "ivo", nicho: ["Escritório de advocacia", "Law firm", "Estudio jurídico"],
+  { exemplo: true, icone: "advocacia", nicho: ["Escritório de advocacia", "Law firm", "Estudio jurídico"],
     frase: "O prazo aparece com aviso antes de vencer, com o responsável ao lado.", frase_en: "Each deadline shows up with a warning before it is due, next to the person in charge.", frase_es: "El plazo aparece con aviso antes de vencer, junto al responsable." },
-  { exemplo: true, agente: "clara", nicho: ["Estética", "Beauty clinic", "Estética"],
+  { exemplo: true, icone: "estetica", nicho: ["Estética", "Beauty clinic", "Estética"],
     frase: "Quem pediu o valor entra no funil e alguém volta a falar.", frase_en: "People who asked for a price enter the pipeline, and someone follows up.", frase_es: "Quien pidió el precio entra en el embudo y alguien retoma el contacto." },
-  { exemplo: true, agente: "lia", nicho: ["Contabilidade", "Accounting firm", "Contabilidad"],
+  { exemplo: true, icone: "contabilidade", nicho: ["Contabilidade", "Accounting firm", "Contabilidad"],
     frase: "Uma pergunta ao assistente mostra o que falta entregar no mês.", frase_en: "One question to the assistant shows what is still due this month.", frase_es: "Una pregunta al asistente muestra lo que falta entregar en el mes." },
-  { exemplo: true, agente: "nina", nicho: ["Loja", "Store", "Tienda"],
+  { exemplo: true, icone: "lojas", nicho: ["Loja", "Store", "Tienda"],
     frase: "As postagens da semana ficam agendadas e saem no horário.", frase_en: "The week's posts are scheduled and go out on time.", frase_es: "Las publicaciones de la semana quedan programadas y salen a su hora." },
 ];

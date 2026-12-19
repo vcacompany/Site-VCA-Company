@@ -11,24 +11,21 @@ import pt from "./textos/pt.mjs";
 
 const campo = (g, k, r, p, t) => ({ g, k, r, ...(t ? { t } : {}), p });
 export const CAMPOS = [
-  campo("Início", "hero.selo", "Selo acima do título", pt.hero.selo),
   campo("Início", "hero.titulo", "Título", pt.hero.titulo),
   campo("Início", "hero.destaque", "Segunda linha do título", pt.hero.destaque),
   campo("Início", "hero.subtitulo", "Texto abaixo do título", pt.hero.subtitulo, "longo"),
   campo("Início", "hero.botao", "Botão principal (abre a conversa com o Vico)", pt.hero.botao),
   campo("Início", "hero.botao2", "Segundo botão", pt.hero.botao2),
+  campo("Início", "videos.texto", "Linha abaixo do vídeo do sistema", pt.videos.texto),
 
-  campo("Agentes", "agentes.titulo", "Título", pt.agentesSec.titulo),
-  campo("Agentes", "agentes.texto", "Texto", pt.agentesSec.texto, "longo"),
+  campo("Automações", "automacoes.titulo", "Título", pt.automSec.titulo),
+  campo("Automações", "automacoes.texto", "Texto", pt.automSec.texto, "longo"),
 
   campo("Sistema", "sistema.titulo", "Título", pt.sistema.titulo),
   campo("Sistema", "sistema.item1", "Ponto 1", pt.sistema.itens[0]),
   campo("Sistema", "sistema.item2", "Ponto 2", pt.sistema.itens[1]),
   campo("Sistema", "sistema.item3", "Ponto 3", pt.sistema.itens[2]),
   campo("Sistema", "sistema.botao", "Botão", pt.sistema.botao),
-
-  campo("Vídeos por nicho", "videos.titulo", "Título", pt.videos.titulo),
-  campo("Vídeos por nicho", "videos.texto", "Texto", pt.videos.texto, "longo"),
 
   campo("Integrações", "integra.titulo", "Título", pt.integra.titulo),
   campo("Integrações", "integra.texto", "Texto", pt.integra.texto, "longo"),
@@ -46,8 +43,7 @@ export const CAMPOS = [
   campo("Chamada final", "final.texto", "Texto", pt.final.texto, "longo"),
   campo("Chamada final", "final.botao", "Botão", pt.final.botao),
 
-  campo("Rodapé", "rodape.frase", "Frase ao lado do logo", pt.rodape.frase, "longo"),
-  campo("Rodapé", "rodape.lema", "Frase grande", pt.rodape.lema),
+  campo("Rodapé", "rodape.frase", "Frase abaixo do logo", pt.rodape.frase, "longo"),
 
   campo("Sobre nós", "sobre.selo", "Selo", pt.sobre.selo),
   campo("Sobre nós", "sobre.titulo", "Título", pt.sobre.titulo),
@@ -111,9 +107,9 @@ export function demonstracao(ids, T, { cedo = false } = {}) {
         ${lista.map((d, i) => `<button type="button" role="tab" id="demo-aba-${d.id}" aria-controls="demo-janela" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""} data-nicho="${d.id}" data-frase="${esc(N[d.id].frase)}" data-link="${linkNicho(T, d)}">${linhaFina(d.ic)}${esc(N[d.id].aba)}</button>`).join("\n        ")}
     </div>
     ` : ""}<div class="demo-janela"${varios ? ` id="demo-janela" role="tabpanel" aria-labelledby="demo-aba-${lista[0].id}"` : ""}>
+        <div class="demo-barra"><i></i><i></i><i></i><button type="button" class="demo-pausa" aria-label="${esc(T.geral.pausar)}">${PAUSA}</button></div>
         <div class="demo-tela">
             ${lista.map(video).join("\n            ")}
-            <button type="button" class="demo-pausa" aria-label="${esc(T.geral.pausar)}">${PAUSA}</button>
         </div>
     </div>${varios ? `
     <p class="demo-frase"><span>${esc(N[lista[0].id].frase)}</span> <a href="${linkNicho(T, lista[0])}">${esc(T.videos.link)}</a></p>` : ""}
@@ -123,7 +119,7 @@ export function demonstracao(ids, T, { cedo = false } = {}) {
 /* ---------- logos das plataformas ----------
    Vêm de endereço público com a versão travada (nada de logo guardado no repositório). "cor" é para o desenho de uma
    cor só (Pix e iFood): o arquivo entra como máscara e a cor oficial da marca preenche. Se a imagem não carregar,
-   aparece a inicial, discreta. Sem endereço = ícone de linha fina no âmbar da VCA. */
+   aparece a inicial, discreta. Sem endereço = ícone de linha fina no dourado da VCA. */
 const GB = "https://cdn.jsdelivr.net/gh/gilbarbara/logos@875d71c5a8e4aa90a33f8b3ea15b8945de9cc183/logos/";
 const SK = "https://cdn.jsdelivr.net/gh/tandpfun/skill-icons@7f7e691e71aec64e8354bf697835e009d1ad80f8/icons/";
 const SI = "https://cdn.jsdelivr.net/npm/simple-icons@15.22.0/icons/";

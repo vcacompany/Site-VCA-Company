@@ -24,7 +24,7 @@
   })();
 
   /* ---------- claro e escuro ---------- */
-  function corDaBarra() { var m = um('meta[name="theme-color"]'); if (m) m.content = raiz.getAttribute('data-theme') === 'light' ? '#FFFFFF' : '#0B0B0C'; }
+  function corDaBarra() { var m = um('meta[name="theme-color"]'); if (m) m.content = raiz.getAttribute('data-theme') === 'light' ? '#FFFFFF' : '#0D0C0A'; }
   corDaBarra();
   todos('.tema').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -65,7 +65,7 @@
       var f = todos('a, button, summary', gaveta).filter(function (x) { return x.offsetParent; }), p = f[0], u = f[f.length - 1];
       if (e.shiftKey && d.activeElement === p) { e.preventDefault(); u.focus(); } else if (!e.shiftKey && d.activeElement === u) { e.preventDefault(); p.focus(); }
     });
-    if (w.matchMedia) matchMedia('(min-width: 1021px)').addEventListener('change', function (e) { if (e.matches && !gaveta.hidden) fechaGaveta(); });
+    if (w.matchMedia) matchMedia('(min-width: 1041px)').addEventListener('change', function (e) { if (e.matches && !gaveta.hidden) fechaGaveta(); });
   }
 
   /* ---------- textos editados no painel da VCA (só português) ----------
@@ -94,6 +94,45 @@
     var agenda; t.addEventListener('scroll', function () { cancelAnimationFrame(agenda); agenda = requestAnimationFrame(ver); }, { passive: true });
     w.addEventListener('resize', ver); ver();
   });
+
+  /* ---------- automações: abre uma, mostra a tela dela ----------
+     Enquanto ninguém mexe, passa para a próxima sozinho (só com a seção na tela e no computador). */
+  var au = um('.au');
+  if (au) (function () {
+    var itens = todos('.au-item', au), vez = 0, mexeu = parado || !(w.matchMedia && matchMedia('(min-width: 1041px)').matches), vendo = false;
+    function mostra(n, fecha) { itens.forEach(function (li, i) { var s = i === n && !fecha; li.classList.toggle('on', s); um('.au-bt', li).setAttribute('aria-expanded', String(s)); }); vez = n; }
+    itens.forEach(function (li, i) { um('.au-bt', li).addEventListener('click', function () { mexeu = true; mostra(i, li.classList.contains('on') && !matchMedia('(min-width: 1041px)').matches); }); });
+    au.addEventListener('pointerenter', function () { mexeu = true; }); au.addEventListener('focusin', function () { mexeu = true; });
+    if (mexeu || !('IntersectionObserver' in w)) return;
+    new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; }, { threshold: .5 }).observe(au);
+    var t = setInterval(function () { if (mexeu) return clearInterval(t); if (vendo && !d.hidden) mostra((vez + 1) % itens.length); }, 4600);
+  })();
+
+  /* ---------- os pontos dourados ligados por linhas, atrás do começo da página ----------
+     Só no computador, sem economia de dados e sem pedido de menos movimento. Para quando sai da tela. */
+  var pontos = um('.pontos');
+  if (pontos && !parado && !economia && w.matchMedia && matchMedia('(min-width: 1041px) and (hover: hover)').matches && pontos.getContext) (function () {
+    var x = pontos.getContext('2d'), L, A, lista = [], mouse = null, vendo = false, rodando = false;
+    function mede() { var r = Math.min(w.devicePixelRatio || 1, 2); L = pontos.clientWidth; A = pontos.clientHeight; pontos.width = L * r; pontos.height = A * r; x.setTransform(r, 0, 0, r, 0, 0); }
+    function semeia() { lista = []; for (var i = 0; i < 38; i++) lista.push({ x: Math.random() * L, y: Math.random() * A, vx: (Math.random() - .5) * .34, vy: (Math.random() - .5) * .34, r: 1.2 + Math.random() * 1.5 }); }
+    function quadro() {
+      if (!vendo || d.hidden) { rodando = false; return; }
+      x.clearRect(0, 0, L, A);
+      lista.forEach(function (p, i) {
+        p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > L) p.vx *= -1; if (p.y < 0 || p.y > A) p.vy *= -1;
+        if (mouse) { var mx = p.x - mouse.x, my = p.y - mouse.y, q = Math.sqrt(mx * mx + my * my) || 1; if (q < 130) { p.x += mx / q * .9; p.y += my / q * .9; } }
+        for (var j = i + 1; j < lista.length; j++) { var o = lista[j], dx = p.x - o.x, dy = p.y - o.y, dist = Math.sqrt(dx * dx + dy * dy); if (dist < 190) { x.strokeStyle = 'rgba(202,158,53,' + (1 - dist / 190) * .3 + ')'; x.lineWidth = 1; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(o.x, o.y); x.stroke(); } }
+        x.fillStyle = 'rgba(202,158,53,.6)'; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.283); x.fill();
+      });
+      requestAnimationFrame(quadro);
+    }
+    function liga() { if (!rodando && vendo && !d.hidden) { rodando = true; requestAnimationFrame(quadro); } }
+    mede(); semeia();
+    w.addEventListener('resize', function () { mede(); semeia(); });
+    w.addEventListener('mousemove', function (e) { mouse = { x: e.clientX, y: e.clientY }; }, { passive: true });
+    d.addEventListener('visibilitychange', liga);
+    if ('IntersectionObserver' in w) new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; liga(); }).observe(pontos.parentNode); else { vendo = true; liga(); }
+  })();
 
   /* ---------- vídeos do painel por nicho: tocam só quando aparecem na tela ---------- */
   todos('.demo').forEach(function (demo) {
@@ -206,7 +245,7 @@
     e.preventDefault();
     var n = /[?&]nicho=([a-z-]+)/.exec(a.getAttribute('href') || ''), veio = a.closest('#gaveta') ? abridor : a;
     a.setAttribute('aria-busy', 'true');
-    abreVico({ agente: a.dataset.agente, plano: a.dataset.plano, nicho: a.dataset.nicho || (n && n[1]), de: veio }, function () { location.href = a.hasAttribute('data-vico') ? a.href : 'https://wa.me/5512974030135'; }).then(function () { a.removeAttribute('aria-busy'); });
+    abreVico({ automacao: a.dataset.automacao, plano: a.dataset.plano, nicho: a.dataset.nicho || (n && n[1]), de: veio }, function () { location.href = a.hasAttribute('data-vico') ? a.href : 'https://wa.me/5512974030135'; }).then(function () { a.removeAttribute('aria-busy'); });
   });
   todos('[data-vico]').forEach(function (a) { a.removeAttribute('target'); a.setAttribute('role', 'button'); a.setAttribute('aria-haspopup', 'dialog'); a.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); a.click(); } }); });
   var pedido = /[?&]nicho=([a-z-]+)/.exec(location.search);

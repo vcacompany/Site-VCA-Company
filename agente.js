@@ -1,7 +1,7 @@
 /* O Vico, assistente do site (19/12/2026): conversa por regras prontas, sem IA. Pergunta, tira dúvidas comuns, mostra os
    horários reais da agenda da VCA e marca a reunião só depois que a pessoa confirma. Nada do que ela escreve sai do navegador
    antes dessa confirmação, e o único destino é a agenda da VCA. Os textos vêm de /chat/<língua>.json (feitos em _blog/textos).
-   Carregado pelo /vca.js no primeiro clique. vcaAgente.abrir({ agente, plano, nicho, de }) */
+   Carregado pelo /vca.js no primeiro clique. vcaAgente.abrir({ automacao, plano, nicho, de }) */
 (function () {
   'use strict';
   var API = 'https://webbhook.vcacompany.com/webhook/', FUSO = 'America/Sao_Paulo';
@@ -24,7 +24,7 @@
   /* ---------- a janela ---------- */
   function monta() {
     caixa = cria('dialog', 'vc'); caixa.setAttribute('aria-label', T.nome + ', ' + T.papel);
-    caixa.innerHTML = '<div class="vc-topo"><img class="vc-logo" src="/imagens/logo-vca.webp" alt="VCA Company" width="87" height="30"><div class="vc-quem"><img src="/imagens/agentes/vico-p.webp" alt="" width="44" height="44"><span><b></b><small></small></span></div><div class="vc-acoes"><button type="button" class="bt-ic vc-zera">' + svg('volta') + '</button><button type="button" class="bt-ic vc-fecha">' + svg('x') + '</button></div><div class="vc-linha"><i></i></div></div>' +
+    caixa.innerHTML = '<div class="vc-topo"><img class="vc-logo" src="/imagens/logo-vca.webp" alt="VCA Company" width="87" height="30"><div class="vc-quem"><i class="vca-bola"><img src="/imagens/logo-vca.webp" alt="" width="99" height="34"></i><span><b></b><small></small></span></div><div class="vc-acoes"><button type="button" class="bt-ic vc-zera">' + svg('volta') + '</button><button type="button" class="bt-ic vc-fecha">' + svg('x') + '</button></div><div class="vc-linha"><i></i></div></div>' +
       '<div class="vc-rola" tabindex="-1"><div class="vc-col vc-msgs" role="log" aria-live="polite"></div></div>' +
       '<div class="vc-pe"><div class="vc-col"><div class="vc-ops"></div><form class="vc-form" novalidate><label for="vc-campo"></label><input id="vc-campo" name="resposta" maxlength="300" autocomplete="off" aria-describedby="vc-erro"><span class="vc-site" aria-hidden="true"><input name="site" tabindex="-1" autocomplete="off"></span><button type="submit" class="vc-manda" disabled>' + svg('sobe') + '</button></form><p class="vc-erro" id="vc-erro" role="alert"></p></div></div>';
     var q = function (x) { return caixa.querySelector(x); };
@@ -43,7 +43,7 @@
   function hora() { return new Intl.DateTimeFormat(T.lang, { hour: '2-digit', minute: '2-digit' }).format(new Date()); }
 
   /* ---------- mensagens ---------- */
-  function balao(junto) { var m = cria('div', 'vc-m' + (junto ? ' junto' : '')), f = cria('img'); f.src = '/imagens/agentes/vico-p.webp'; f.alt = ''; m.appendChild(f); return m; }
+  function balao(junto) { var m = cria('div', 'vc-m' + (junto ? ' junto' : '')), f = cria('i', 'vca-bola'), g = cria('img'); g.src = '/imagens/logo-vca.webp'; g.alt = ''; f.appendChild(g); m.appendChild(f); return m; }
   /* o Vico fala uma ou mais frases, com uma pequena pausa antes de cada uma. Devolve falso se a conversa recomeçou no meio */
   async function fala(frases, extra) {
     var minha = vez; s.ocupado = true;
@@ -76,7 +76,7 @@
     msgs.textContent = ''; ops.textContent = ''; avisa(''); msgs.appendChild(cria('span', 'vc-dia', T.hoje)); progresso();
     if (dados.nicho && RAMO[dados.nicho] !== undefined) s.nicho = T.nichos[RAMO[dados.nicho]];
     form.hidden = false; caixaPara(T.nome_rot, T.nome_ph, 'nome');
-    var ola = dados.agente && dados.agente !== 'vico' && T.nomes[dados.agente] ? poe(T.olaAgente, { agente: T.nomes[dados.agente] }) : dados.plano && T.planos[dados.plano] ? poe(T.olaPlano, { plano: T.planos[dados.plano] }) : T.ola;
+    var ola = dados.automacao && T.nomes[dados.automacao] ? poe(T.olaAutomacao, { automacao: T.nomes[dados.automacao] }) : dados.plano && T.planos[dados.plano] ? poe(T.olaPlano, { plano: T.planos[dados.plano] }) : T.ola;
     if (await fala(ola)) duvidaPronta();
   }
   function duvidaPronta() { opcao(T.duvida, duvidas, 'leve'); }
@@ -254,7 +254,7 @@
   async function fechaFim() {
     if (!(await fala(T.depois))) return;
     ops.textContent = ''; form.hidden = true;
-    opcao(T.ver_agentes, function () { location.href = T.agentes; }, 'forte'); opcao(T.fechar, function () { caixa.close(); }); duvidaPronta(); desce();
+    opcao(T.ver_automacoes, function () { location.href = T.automacoes; }, 'forte'); opcao(T.fechar, function () { caixa.close(); }); duvidaPronta(); desce();
   }
 
   /* ---------- abrir ---------- */
@@ -263,8 +263,8 @@
     if (!T) { var r = await fetch('/chat/' + (d.documentElement.getAttribute('data-cod') || 'pt') + '.json'); if (!r.ok) throw new Error('chat ' + r.status); T = await r.json(); monta(); if (window.vcaParceiro) T.link += encodeURIComponent(' (indicação: ' + window.vcaParceiro + ')'); }
     if (caixa.open) return;
     ultimoFoco = dados.de || d.activeElement; d.documentElement.classList.add('conversa'); d.body.style.overflow = 'hidden'; caixa.showModal();
-    /* quem fechou no meio volta de onde parou, a não ser que tenha clicado em outro agente, plano ou nicho */
-    var mesmo = s && ['agente', 'plano', 'nicho'].every(function (k) { return !dados[k] || dados[k] === s.veio[k]; });
+    /* quem fechou no meio volta de onde parou, a não ser que tenha clicado em outra automação, plano ou nicho */
+    var mesmo = s && ['automacao', 'plano', 'nicho'].every(function (k) { return !dados[k] || dados[k] === s.veio[k]; });
     if (mesmo) { desce(); if (!form.hidden) campo.focus(); } else comeca(dados);
   }
   window.vcaAgente = { abrir: abrir };

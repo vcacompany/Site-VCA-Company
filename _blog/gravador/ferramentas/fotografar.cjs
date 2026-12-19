@@ -1,5 +1,5 @@
 /* Fotografa páginas do painel REAL com empresa e dados inventados, para as imagens paradas do site (topo do início e páginas
-   dos agentes). Usa o mesmo painel congelado e o mesmo banco falso do gravar-demo.cjs; nada sai daqui.
+   das automações). Usa o mesmo painel congelado e o mesmo banco falso do gravar-demo.cjs; nada sai daqui.
    node fotografar.cjs            todas as fotos em ../olhar/fotos (PNG, 2x)
    node fotografar.cjs crm chat   só as que têm o nome pedido
    O recorte e o webp que vai para /imagens/painel são feitos por recortar.cjs. */
@@ -10,15 +10,9 @@ const so = process.argv.slice(2), dorme = (ms) => new Promise((r) => setTimeout(
 fs.mkdirSync(SAIDA, { recursive: true });
 process.env.SUPABASE_SERVICE_ROLE = "exemplo";
 
-/* liga o modo escuro pelo botão do próprio painel */
-const escurecer = async (C) => { await C.pg.evaluate(() => { const b = [...document.querySelectorAll("aside button, button")].find((x) => /modo escuro/i.test(x.textContent + " " + (x.title || "") + " " + (x.getAttribute("aria-label") || ""))); if (!b) throw new Error("sem o botão do modo escuro"); b.click(); }); await C.calma(); };
-
 /* cada foto: nicho, página do painel e, se precisar, o que fazer antes do clique */
 const FOTOS = [
-  { nome: "topo", nicho: "clinicas", pagina: "dashboard", antes: async (C) => { await C.pg.mouse.move(30, 300); await C.dorme(900); } },
   { nome: "visao", nicho: "clinicas", pagina: "dashboard" },
-  { nome: "topo-escuro", nicho: "clinicas", pagina: "dashboard", antes: async (C) => { await escurecer(C); await C.pg.mouse.move(30, 300); await C.dorme(900); } },
-  { nome: "visao-escuro", nicho: "clinicas", pagina: "dashboard", antes: async (C) => { await escurecer(C); await C.pg.mouse.move(900, 20); await C.dorme(900); } },
   { nome: "chat", nicho: "clinicas", pagina: "whatsapp", antes: async (C) => { await C.conversa(); } },
   { nome: "agenda", nicho: "clinicas", pagina: "calendario" },
   { nome: "crm", nicho: "clinicas", pagina: "crm" },
@@ -31,12 +25,15 @@ const FOTOS = [
   { nome: "processos", nicho: "advocacia", pagina: "processos" },
   { nome: "documentos", nicho: "contabilidade", pagina: "documentos" },
   { nome: "certidoes", nicho: "contabilidade", pagina: "certidoes" },
+  { nome: "celular-visao", nicho: "clinicas", pagina: "dashboard", larg: 390, alt: 800 },
+  { nome: "celular-assistente", nicho: "clinicas", pagina: "assistente", larg: 390, alt: 800, antes: async (C) => { await C.perguntar("Quem vem hoje?"); } },
+  { nome: "celular-chat", nicho: "clinicas", pagina: "whatsapp", larg: 390, alt: 800 },
 ];
 
-/* o que falta no banco dos vídeos para estas páginas terem o que mostrar: a cor da marca (âmbar, a do site), anúncios, postagens e despesas */
+/* o que falta no banco dos vídeos para estas páginas terem o que mostrar: a cor da marca (o dourado da VCA), anúncios, postagens e despesas */
 function completar(db) {
   const c = db.clients[0], C = { client_id: c.id }, d = (n) => { const x = new Date(HORA("clinicas") + n * 864e5); return x.toISOString().slice(0, 10); }; let k = 0; const id = () => "foto-" + (++k), r = (a, b, i) => a + ((i * 7919) % 97) / 97 * (b - a);
-  c.primary_color = "#C97A12"; c.exemplo = true;
+  c.primary_color = "#B0832A"; c.exemplo = true;
   if (c.slug !== "bella-vita") return;
   c.ajustes = { paginas: [{ id: "social", on: true }] }; db["rpc:client_instagram_status"] = { conectado: true, username: "clinicabellavita" };
   db.ad_metrics = []; db.ad_campaigns = []; const CAMP = [["facebook", "Limpeza de pele, primeira visita", 34, 4], ["facebook", "Avaliação com a nutricionista", 21, 2], ["google", "Dermatologista perto de mim", 27, 3], ["facebook", "Peeling de inverno", 15, 1]];
@@ -45,7 +42,7 @@ function completar(db) {
   [["Aluguel", "Estrutura", 3800, 5], ["Energia e internet", "Estrutura", 640, 8], ["Produtos e descartáveis", "Materiais", 1920, 9], ["Anúncios", "Marketing", 1450, 10], ["Contador", "Serviços", 690, 12]].forEach(([desc, cat, v, dia]) => { for (let m = 0; m < 4; m++) { const x = new Date(HORA("clinicas")); x.setDate(dia); x.setMonth(x.getMonth() - m); db.financial_records.push({ id: id(), ...C, type: "expense", patient: desc, description: desc, category: cat, service: cat, amount: v, pay_method: "Pix", installments: 1, status_label: "Pago", date: x.toISOString().slice(0, 10) }); } });
   const POST = [["Carrossel", "5 cuidados com a pele no verão", 1, "18:30"], ["Story", "Bastidores da sala nova", 0, "11:00"], ["Reels", "Como é a primeira consulta", 2, "12:00"], ["Story", "Pergunta da semana", 1, "11:00"], ["Carrossel", "O que comer antes do exame", 4, "18:30"], ["Feed", "Equipe completa na recepção", 5, "18:30"], ["Reels", "Três mitos sobre o peeling", 6, "12:00"], ["Story", "Agenda aberta de janeiro", 3, "11:00"]];
   // capa de exemplo de cada postagem: só o título sobre um degradê
-  const capa = (t, i) => { const [a, b] = [["#F6C76B", "#E98A1C"], ["#FFE9C2", "#F3B04A"], ["#2A2118", "#8A5310"], ["#F9D9A0", "#D9791B"]][i % 4], esc = i % 4 === 2, l = []; t.split(" ").forEach((p) => { if (l.length && (l[l.length - 1] + " " + p).length < 13) l[l.length - 1] += " " + p; else l.push(p); });
+  const capa = (t, i) => { const [a, b] = [["#EBD08C", "#C2912C"], ["#FBF3DC", "#E3C069"], ["#2A2312", "#8A6A1C"], ["#F3DFA6", "#CA9E35"]][i % 4], esc = i % 4 === 2, l = []; t.split(" ").forEach((p) => { if (l.length && (l[l.length - 1] + " " + p).length < 13) l[l.length - 1] += " " + p; else l.push(p); });
     return "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><circle cx="330" cy="90" r="120" fill="#fff" opacity=".12"/>' + l.map((x, j) => '<text x="34" y="' + (466 - (l.length - 1 - j) * 48) + '" font-family="Segoe UI,Arial" font-weight="700" font-size="42" fill="' + (esc ? "#FFE9C2" : "#22160A") + '">' + x + "</text>").join("") + "</svg>"); };
   db.content_calendar = POST.map(([format, title, n, h], i) => ({ capa_url: capa(title, i),  id: id(), ...C, kind: "conteudo", status: n === 0 ? "publicado" : "agendado", format, title, canal: "Instagram", legenda: "", event_date: d(n), event_time: h + ":00", created_at: new Date().toISOString() }));
 }
@@ -87,7 +84,7 @@ async function umNicho(nav, nicho, lista) {
   await new Promise((ok) => srv.listen(0, "127.0.0.1", ok)); const base = "http://localhost:" + srv.address().port;
   try {
     for (const f of lista) {
-      const pg = await nav.newPage(), erros = []; await pg.setViewport({ width: f.larg || 1440, height: f.alt || 900, deviceScaleFactor: 2 });
+      const pg = await nav.newPage(), erros = []; await pg.setViewport({ width: f.larg || 1440, height: f.alt || 900, deviceScaleFactor: 2, isMobile: (f.larg || 1440) < 800, hasTouch: (f.larg || 1440) < 800 });
       pg.on("pageerror", (e) => erros.push(e.message.slice(0, 120)));
       await pg.setRequestInterception(true);
       pg.on("request", (q) => { const u = q.url(); if (u.startsWith(base) || /^(data|blob):/.test(u) || (/^https:\/\/(esm\.sh|fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.tailwindcss\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)\//.test(u) && !/supabase/.test(u))) return q.continue(); q.abort(); });

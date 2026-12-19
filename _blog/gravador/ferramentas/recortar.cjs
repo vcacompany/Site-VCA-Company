@@ -4,9 +4,9 @@ const path = require("path"), fs = require("fs"), cp = require("child_process");
 const FF = "C:/Users/joaonardezz/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin/ffmpeg.exe";
 const F = path.join(__dirname, "../olhar/fotos"), S = path.join(__dirname, "../../../imagens/painel"); fs.mkdirSync(S, { recursive: true });
 const ff = (...a) => cp.execFileSync(FF, ["-y", "-v", "error", ...a], { stdio: "inherit" }), w = (n) => path.join(S, n + ".webp"), f = (n) => path.join(F, n + ".png");
-// o topo do início: o menu aberto (nítido) e, ao lado, a visão geral. O esmaecido é feito no CSS.
-for (const t of ["", "-escuro"]) ff("-i", f("topo" + t), "-i", f("visao" + t), "-filter_complex", "[0:v]crop=512:1800:0:0[a];[1:v]crop=2300:1800:156:0[b];[a][b]hstack,scale=1600:-2:flags=lanczos", "-frames:v", "1", "-quality", "84", w("topo" + t));
-// telas inteiras das páginas dos agentes (1440x900)
+// o celular do início: a tela inteira do sistema em 390x800
+ff("-i", f("celular-visao"), "-vf", "scale=624:-2:flags=lanczos", "-frames:v", "1", "-quality", "84", w("celular"));
+// telas inteiras das páginas das automações (1440x900)
 for (const n of ["chat", "crm", "social", "trafego", "financeiro", "relatorios", "assistente", "processos", "visao"]) ff("-i", f(n), "-vf", "scale=1440:900:flags=lanczos", "-frames:v", "1", "-quality", "82", w(n));
 // recortes: [nome, foto, x, y, largura, altura]
 const R = [
