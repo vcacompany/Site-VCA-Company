@@ -11,11 +11,11 @@
   var PISTA = [[4, /advog|advoc|juridic|abogad|lawyer|law ?firm|adv(?![a-z])|\blaw\b/], [3, /contab|contador|account|fiscal/], [7, /imob|imoveis|imovel|inmobil|realty|real ?estate|corretor/],
     [5, /event|festa|buffet|casamento|cerimonial|wedding/], [0, /clinic|consultori|odont|dentist|(^|[^ci])dental|medic|fisio|psico|saude|veterin|\bdra?\b/],
     [1, /estetic|beleza|beauty|salao|barbe|barber|cabel|(^|[^c])hair|nail|\bunhas?|sobrancelh|depil|\bspa\b/], [2, /restaur|pizz|burger|burgue|lanch|padari|panific|cafeter|coffee|\bcafe\b|sushi|churrasc|bistro|confeit|doceri|acai|\bbar\b/],
-    [6, /loja|\bstore|shop|modas?(?![a-z])|boutique|calcad|joalher|mercad|papelari|tienda/], [9, /agencia|agency|marketing|publicid|infoprod/]];
+    [6, /loja|\bstore|shop|modas?(?![a-z])|boutique|calcad|joalher|mercad|papelari|tienda/], [9, /agencia|agency|marketing|publicid|infoprod/],
+    [10, /engenh|engineer|ingenier|eletric|eletrot|electric|subestac|energia|energy|solar|fotovolt|\bobras?\b/]];
   /* ?nicho= e data-nicho → a posição do ramo em T.nichos (o valor que vai para a agenda é sempre o português) */
-  var RAMO = { clinica: 0, clinicas: 0, estetica: 1, restaurante: 2, restaurantes: 2, contabilidade: 3, advocacia: 4, eventos: 5, loja: 6, lojas: 6, imobiliaria: 7 };
+  var RAMO = { clinica: 0, clinicas: 0, estetica: 1, restaurante: 2, restaurantes: 2, contabilidade: 3, advocacia: 4, eventos: 5, loja: 6, lojas: 6, imobiliaria: 7, engenharia: 10 };
   var d = document, parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vivo, prontas = {}, querida = '', descanso = 0;   // o boneco
   var T, caixa, msgs, rola, resp, ops, alt, form, links, campo, rot, erro, manda, linha;   // pedaços da tela
   var s, vez = 0, ultimoFoco = null, horarios = null;
 
@@ -59,41 +59,21 @@
   function hora() { return new Intl.DateTimeFormat(T.lang, { hour: T.cod === 'en' ? 'numeric' : '2-digit', minute: '2-digit' }).format(new Date()); }
 
   /* ---------- mensagens ---------- */
-  function balao(junto) { var m = cria('div', 'vc-m' + (junto ? ' junto' : '')); if (!junto) { if (vivo.parentNode) vivo.parentNode.replaceChild(retrato(['feliz']), vivo); m.appendChild(vivo); } return m; }
-  /* ---------- o boneco ----------
-     Um só fica vivo, na última fala, trocando de pose; nas falas de cima ele fica sorrindo, parado. As seis imagens são buscadas e
-     abertas quando a conversa abre, e uma pose só entra depois de pronta: nada pisca nem carrega no meio. */
-  function retrato(poses) {
-    var b = cria('span', 'bon'), q = cria('span'); b.setAttribute('aria-hidden', 'true'); b.appendChild(q);
-    poses.forEach(function (k) { var i = cria('img', k === 'piscando' ? 'pisca' : k); i.alt = ''; i.width = 240; i.height = 300; i.decoding = 'sync'; i.src = T.bonecos[k]; if (k === 'feliz') i.classList.add('on'); q.appendChild(i); });
-    return b;
-  }
-  function montaBoneco() {
-    vivo = retrato(parado ? ['feliz'] : ['feliz', 'piscando', 'ola', 'pensando', 'falando', 'apontando']);
-    Array.prototype.forEach.call(vivo.querySelectorAll('img'), function (i) { var k = i.className.split(' ')[0]; (i.decode ? i.decode() : Promise.resolve()).then(function () { prontas[k] = true; if (querida === k) pose(k); }, function () { }); });
-  }
-  function pose(k) {
-    querida = k; clearTimeout(descanso); if (parado || !prontas[k]) return;
-    Array.prototype.forEach.call(vivo.querySelectorAll('img:not(.pisca)'), function (i) { i.classList.toggle('on', i.classList.contains(k)); });
-    vivo.classList.toggle('vivo', k === 'feliz' && !!prontas.pisca);   // só pisca quando está parado, sorrindo
-  }
-  /* terminou de falar: aponta se há o que escolher, senão fica sorrindo */
-  function descansa() { clearTimeout(descanso); descanso = setTimeout(function () { pose(s.passo !== 'fim' && (ops.children.length || (s.passo === 'agenda' && horarios)) ? 'apontando' : 'feliz'); }, 1100); }
+  function retrato() { var f = cria('span', 'ft'), i = cria('img'); f.setAttribute('aria-hidden', 'true'); i.alt = ''; i.width = i.height = 56; i.decoding = 'sync'; i.src = T.foto; f.appendChild(i); return f; }
+  function balao(junto) { var m = cria('div', 'vc-m' + (junto ? ' junto' : '')); if (!junto) m.appendChild(retrato()); return m; }
   /* o assistente fala uma ou mais frases, com uma pequena pausa antes de cada uma. Devolve falso se a conversa recomeçou no meio */
   async function fala(frases, extra) {
     var minha = vez, antes = msgs.querySelector('.marco'); s.ocupado = true; caixa.classList.add('escrevendo');
     frases = [].concat(frases); if (antes) antes.classList.remove('marco');
-    var chega = !msgs.querySelector('.vc-m'), fim = s.passo === 'fim';
     for (var i = 0; i < frases.length; i++) {
       var m = balao(i > 0), p = cria('span', 'vc-pontos'); if (!i) m.classList.add('marco'); p.innerHTML = '<i></i><i></i><i></i>'; p.setAttribute('role', 'img'); p.setAttribute('aria-label', T.digitando);
-      if (!i) pose(fim ? 'feliz' : chega ? 'ola' : 'pensando');
       if (!parado) { m.appendChild(p); msgs.appendChild(m); desce(); await espera(Math.min(1150, 380 + frases[i].length * 6)); if (minha !== vez) return false; p.remove(); }
-      m.appendChild(cria('p', '', frases[i])); if (!fim && !(chega && !i)) pose('falando');
+      m.appendChild(cria('p', '', frases[i]));
       if (i === frases.length - 1) { if (extra) m.appendChild(extra); m.appendChild(cria('time', '', hora())); }
       if (parado) msgs.appendChild(m);
       desce();
     }
-    s.ocupado = false; caixa.classList.remove('escrevendo'); descansa(); return true;
+    s.ocupado = false; caixa.classList.remove('escrevendo'); return true;
   }
   function eu(t) { msgs.appendChild(cria('div', 'vc-eu', t)); desce(); }
   function opcao(txt, fazer, classe) { var b = cria('button', 'vc-op' + (classe ? ' ' + classe : ''), txt); b.type = 'button'; b.addEventListener('click', function () { if (!s.ocupado) fazer(b); }); (classe === 'leve' ? alt : ops).appendChild(b); if (ops.children.length > 4) ops.classList.add('duas'); return b; }
@@ -327,7 +307,7 @@
   /* ---------- abrir ---------- */
   async function abrir(dados) {
     dados = dados || {};
-    if (!T) { var r = await fetch('/chat/' + (d.documentElement.getAttribute('data-cod') || 'pt') + '.json'); if (!r.ok) throw new Error('chat ' + r.status); T = await r.json(); montaBoneco(); monta(); if (window.vcaParceiro) T.link += encodeURIComponent(' (indicação: ' + window.vcaParceiro + ')'); }
+    if (!T) { var r = await fetch('/chat/' + (d.documentElement.getAttribute('data-cod') || 'pt') + '.json'); if (!r.ok) throw new Error('chat ' + r.status); T = await r.json(); monta(); if (window.vcaParceiro) T.link += encodeURIComponent(' (indicação: ' + window.vcaParceiro + ')'); }
     if (caixa.open) return;
     ultimoFoco = dados.de || d.activeElement; d.documentElement.classList.add('conversa'); d.body.style.overflow = 'hidden'; caixa.showModal();
     /* quem fechou no meio volta de onde parou, a não ser que tenha clicado em outra automação, plano ou nicho */

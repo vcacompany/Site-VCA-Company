@@ -51,6 +51,13 @@ export const FILMES = {
     ficha: ["Pedido da mesa 14", "2 × Lasanha da casa"],
     post: { legenda: "Lasanha da casa, feita em camadas, hoje no jantar. Reserve a sua mesa.", curtidas: 268 },
   },
+  engenharia: {
+    empresa: "Modelo Engenharia", marca: { cor: "#262B31", claro: "#EFEDE6", destaque: "#FF6A2B" }, sigla: "ME", arroba: "modeloengenharia", hora: "10:05",
+    legendas: { zap: ["A equipe avisa", "pelo WhatsApp."], destino: ["O serviço entra", "no dia certo."], assist: ["Todas as obras", "em uma pergunta."], post: ["A empresa aparece", "toda semana."] },
+    falas: ["c:Terminei a troca do disjuntor da cabine no Edifício Aurora", "i:Boa, Caio! Quem foi com você nesse serviço?", "c:O Igor", "i:Lançado em Atividades: Edifício Aurora, hoje, com Caio e Igor."],
+    ficha: ["Serviço lançado", "Edifício Aurora"],
+    post: { legenda: "Três pontos que a vistoria do para-raios confere, do telhado ao aterramento.", curtidas: 173 },
+  },
   lojas: {
     empresa: "Boutique Modelo", marca: { cor: "#1A1426", claro: "#CDBBF7", destaque: "#E3F25C" }, sigla: "BM", arroba: "boutiquemodelo", hora: "21:20",
     legendas: { zap: ["A cliente pergunta,", "a IA responde."], destino: ["O estoque certo,", "por tamanho e cor."], assist: ["As vendas do mês", "em uma pergunta."], post: ["A vitrine da semana", "sai sozinha."] },

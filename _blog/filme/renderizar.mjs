@@ -1,5 +1,5 @@
 /* Renderiza os vídeos em motion do site. As telas precisam existir: node ../gravador/ferramentas/fotos-filme.cjs e, para os altos, com CEL=1.
-   node renderizar.mjs                         os oito filmes deitados e os oito altos (celular), em /midia. De cada um:
+   node renderizar.mjs                         os nove filmes deitados e os nove altos (celular), em /midia. De cada um:
                                               <id>-4k.mp4, <id>.webm e <id>.mp4 (a metade, como reserva) e o cartaz <id>.webp
    node renderizar.mjs geral lojas-alto        só os pedidos
    node renderizar.mjs geral --olhar 0,3,9     só quadros parados nesses segundos, em saida/ (conferência)
@@ -46,7 +46,7 @@ if (!ARTES) for (const id of ids) {   // "destino1" só existe quando algo entra
   const f = path.join(TELAS, id, "medidas.json"), M = JSON.parse(fs.readFileSync(f, "utf8")), tem = fs.existsSync(path.join(TELAS, id, "destino1.png")); if (M.destino1 !== tem) fs.writeFileSync(f, JSON.stringify({ ...M, destino1: tem }, null, 1));
 }
 const serveUrl = await bundle({ entryPoint: path.join(AQUI, "src/index.jsx"), publicDir: TELAS, symlinkPublicDir: false });
-if (ARTES) {   // as 24 páginas, paradas
+if (ARTES) {   // as páginas dos carrosséis, paradas
   const pasta = path.join(TELAS, "_artes"), puppeteerInstance = await openBrowser("chrome", { browserExecutable, chromeMode, chromiumOptions }), comum = { serveUrl, browserExecutable, chromeMode, chromiumOptions, puppeteerInstance }; fs.mkdirSync(pasta, { recursive: true });
   try { for (const id of so.length ? so : Object.keys(roteiros.FILMES)) for (const n of [1, 2, 3]) await renderStill({ ...comum, composition: await selectComposition({ ...comum, id: `arte-${id}-${n}` }), output: path.join(pasta, `${id}-${n}.png`), imageFormat: "png", scale: 2 }); console.log("artes em " + pasta); }
   finally { await puppeteerInstance.close({ silent: true }); fs.rmSync(serveUrl, { recursive: true, force: true }); } process.exit(0);

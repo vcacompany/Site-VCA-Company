@@ -1,9 +1,12 @@
-/* Das fotos (../olhar/fotos, feitas por fotografar.cjs) para os webp do site em /imagens/painel.
+/* node recortar.cjs engenharia faz só os recortes de nicho com esse começo de nome.
+   Das fotos (../olhar/fotos, feitas por fotografar.cjs) para os webp do site em /imagens/painel.
    node recortar.cjs   ·   medidas em pixels de tela (a foto tem o dobro) */
 const path = require("path"), fs = require("fs"), cp = require("child_process");
 const FF = "C:/Users/joaonardezz/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin/ffmpeg.exe";
 const F = path.join(__dirname, "../olhar/fotos"), S = path.join(__dirname, "../../../imagens/painel"); fs.mkdirSync(S, { recursive: true });
 const ff = (...a) => cp.execFileSync(FF, ["-y", "-v", "error", ...a], { stdio: "inherit" }), w = (n) => path.join(S, n + ".webp"), f = (n) => path.join(F, n + ".png");
+const SO = process.argv[2];
+if (!SO) {
 // o celular do início: a tela inteira do sistema em 390x800
 ff("-i", f("celular-visao"), "-vf", "scale=624:-2:flags=lanczos", "-frames:v", "1", "-quality", "84", w("celular"));
 // telas inteiras das páginas das automações (1440x900)
@@ -19,6 +22,7 @@ const R = [
   ["r-processos", "processos", 92, 280, 1336, 500], ["r-certidoes", "certidoes", 92, 244, 1336, 560], ["r-documentos", "documentos", 92, 270, 1336, 402],
 ];
 for (const [n, de, x, y, l, a] of R) ff("-i", f(de), "-vf", `crop=${l * 2}:${a * 2}:${x * 2}:${y * 2}${l > 760 ? ",scale=1400:-2:flags=lanczos" : ""}`, "-frames:v", "1", "-quality", "84", w(n));
+}
 // as telas das páginas de nicho, em /imagens/nichos
 const N = path.join(S, "../nichos"); fs.mkdirSync(N, { recursive: true });
 const RN = [
@@ -26,7 +30,8 @@ const RN = [
   ["estetica-crm", "est-crm", 92, 78, 1000, 560], ["estetica-agenda", "est-agenda", 396, 12, 1032, 700],
   ["restaurante-mesas", "mesas", 92, 12, 1336, 600], ["restaurante-sem-internet", "sem-internet", 92, 374, 1336, 514], ["restaurante-caixa", "rest-caixa", 92, 342, 1336, 396], ["restaurante-a-prazo", "rest-prazo", 92, 378, 1336, 330],
   ["contabilidade-impostos", "impostos", 92, 222, 1336, 600], ["contabilidade-certidoes", "certidoes", 92, 244, 1336, 620], ["advocacia-processos", "processos", 92, 280, 1336, 500],
+  ["engenharia-obras", "eng-obras", 92, 130, 1336, 692], ["engenharia-concessionarias", "eng-concessionarias", 92, 290, 1336, 482], ["engenharia-laudos", "eng-laudos", 92, 288, 1336, 610], ["engenharia-manutencao", "eng-manutencao", 92, 300, 1336, 530],
   ["eventos-crm", "eventos-crm", 92, 78, 1000, 560], ["eventos-painel", "eventos-visao", 92, 12, 1336, 730],
 ];
-for (const [n, de, x, y, l, a] of RN) ff("-i", f(de), "-vf", `crop=${l * 2}:${a * 2}:${x * 2}:${y * 2},scale=1500:-2:flags=lanczos`, "-frames:v", "1", "-quality", "84", path.join(N, n + ".webp"));
+for (const [n, de, x, y, l, a] of RN.filter((r) => !SO || r[0].startsWith(SO))) ff("-i", f(de), "-vf", `crop=${l * 2}:${a * 2}:${x * 2}:${y * 2},scale=1500:-2:flags=lanczos`, "-frames:v", "1", "-quality", "84", path.join(N, n + ".webp"));
 for (const x of fs.readdirSync(S)) console.log(x, (fs.statSync(path.join(S, x)).size / 1024).toFixed(0) + " KB");

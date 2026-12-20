@@ -9,7 +9,7 @@ Um filme em motion para o início (`geral`) e um para cada nicho, feitos com Rem
 - `fotos/`: o prato, os recortes das fotos do blog e o tampo da mesa. `ferramentas/recortes.cjs` e `ferramentas/mesa.cjs` refazem os arquivos
 - `telas/`: as fotos do painel real e do cardápio da mesa, feitas por `../gravador/ferramentas/fotos-filme.cjs`, e as artes paradas em `telas/_artes` (não vão para o repositório)
 
-Cuidados ao mudar uma arte: em saúde, sem promessa de resultado e sem antes e depois; em advocacia, só conteúdo informativo. E nenhuma foto aparece maior do que a própria resolução em 4K: as medidas máximas estão no começo de `src/artes.jsx`.
+Cuidados ao mudar uma arte: em saúde, sem promessa de resultado e sem antes e depois; em advocacia, só conteúdo informativo; em obras elétricas, sem citar norma, prazo de lei ou concessionária de verdade. E nenhuma foto aparece maior do que a própria resolução em 4K: as medidas máximas estão no começo de `src/artes.jsx`.
 
 O Remotion é gratuito para empresas de até três pessoas; acima disso, pede licença (remotion.dev/license).
 

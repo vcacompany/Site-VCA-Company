@@ -23,6 +23,7 @@
 - [Sistema para restaurante e bar que não para quando a internet cai](https://www.vcacompany.com/sistema-para-restaurantes): Sistema para restaurante e bar que funciona sem internet: mapa de mesas, comanda no celular, cozinha, caixa, clientes a prazo, estoque e relatórios.
 - [Sistema para escritório de contabilidade](https://www.vcacompany.com/sistema-para-contabilidade): Portal do cliente, guias com aviso de vencimento, controle de certidões e documentos no Google Drive: o sistema para escritório de contabilidade da VCA.
 - [Sistema para escritório de advocacia](https://www.vcacompany.com/sistema-para-advocacia): Sistema para escritório de advocacia: processos, prazos e audiências, honorários com cobrança automática, triagem de novos casos e cliente informado.
+- [Sistema para empresas de obras elétricas](https://www.vcacompany.com/sistema-para-engenharia-eletrica): Sistema para empresa de obras e engenharia elétrica: obras por etapa, protocolos na concessionária, laudos com validade, manutenção e o dia da equipe pelo WhatsApp.
 - [Sistema para casa de eventos e buffet](https://www.vcacompany.com/sistema-para-casa-de-eventos): Sistema para casa de eventos e buffet: pedidos do Instagram e WhatsApp no funil, orçamento rápido, contrato, parcelas e calendário de datas sem conflito.
 
 ## Planos

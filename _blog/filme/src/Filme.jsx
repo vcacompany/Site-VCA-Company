@@ -17,7 +17,8 @@ const PARA = 3.1;
 export const Filme = ({ id, M, alto }) => {
   const seg = useCurrentFrame() / useVideoConfig().fps, F = FILMES[id], mais = F.mais || 0, t = seg < PARA ? seg : Math.max(PARA, seg - mais), [W, H] = alto ? TELA.celular : TELA.largo, mundo = ([x, y, w, h]) => [x + w / 2 - W / 2, y + h / 2 - H / 2];
   const ZAP = alto ? [-466, 10] : [-770, 24], POST = alto ? [466, 10] : [770, 24];
-  const D = M.destino && M.destino.alvo, alvo = D ? mundo(D) : [0, 0], A = M.assist, grande = Math.min(1.75, (alto ? 900 : 760) / (D ? D[2] : 400));
+  const D0 = M.destino && M.destino.alvo, D = D0 && !alto && D0[2] > 620 ? [D0[0], D0[1], 540, D0[3]] : D0;   // linha muito larga: a câmera enquadra o começo dela, onde está o texto
+  const alvo = D ? mundo(D) : [0, 0], A = M.assist, grande = Math.min(1.75, (alto ? 900 : 760) / (D ? D[2] : 400));
   const med = { ...M, resposta: { ...M.resposta, linhas: M.resposta.linhas.filter((l) => l.t !== "Copiar") } };
   const [cx, cy] = mundo(A.caixa), ultima = med.resposta.linhas[med.resposta.linhas.length - 1].r, meio = Math.min(alto ? 260 : 330, (66 + ultima[1] + ultima[3]) / 2) - H / 2;
   // onde cada assunto fica na tela e de que tamanho: [ox, oy, zoom]

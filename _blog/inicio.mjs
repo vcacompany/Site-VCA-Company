@@ -39,7 +39,7 @@ export const CAMPOS = [
   campo("Chamada final", "final.botao", "Botão", pt.final.botao),
 
   campo("Rodapé", "rodape.frase", "Frase abaixo do logo", pt.rodape.frase, "longo"),
-  campo("Rodapé", "rodape.linkedin", "Link da página no LinkedIn", "", "link"),
+  campo("Rodapé", "rodape.linkedin", "Link da página no LinkedIn", "https://www.linkedin.com/company/vca-company", "link"),
 
   campo("Sobre nós", "sobre.selo", "Selo", pt.sobre.selo),
   campo("Sobre nós", "sobre.titulo", "Título", pt.sobre.titulo),
@@ -70,6 +70,8 @@ export const DEMOS = [
     ic: '<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>' },
   { id: "restaurantes", slug: "sistema-para-restaurantes", frase: "As mesas, o pedido do QR Code chegando na cozinha, o caixa do dia e o assistente.",
     ic: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>' },
+  { id: "engenharia", slug: "sistema-para-engenharia-eletrica", frase: "O dia da equipe pelo WhatsApp, as obras por etapa, os laudos e o assistente.",
+    ic: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.900-10.200a.5.5 0 0 1 .86.46l-1.920 6.020A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.630l-9.900 10.200a.5.5 0 0 1-.86-.46l1.920-6.020A1 1 0 0 0 11 14z"/>' },
   { id: "advocacia", slug: "sistema-para-advocacia", frase: "Processos, prazos, agenda, a triagem pelo WhatsApp e o assistente.",
     ic: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>' },
   { id: "contabilidade", slug: "sistema-para-contabilidade", frase: "Impostos, certidões, obrigações e o assistente com o resumo do escritório.",

@@ -41,6 +41,13 @@ const FOTOS = [
   { nome: "rest-caixa", nicho: "restaurantes", pagina: "caixa" },
   { nome: "rest-prazo", nicho: "restaurantes", pagina: "clientes" },
   { nome: "sem-internet", nicho: "restaurantes", pagina: "mesas", antes: async (C) => { await C.pg.evaluate(() => { Object.defineProperty(navigator, "onLine", { get: () => false, configurable: true }); window.dispatchEvent(new Event("offline")); }); await C.dorme(1200); } },
+  // obras elétricas: as áreas de um cliente (fibra, túnel) não aparecem, e a tela fica só com o que serve a qualquer empresa do ramo
+  { nome: "eng-visao", nicho: "engenharia", pagina: "dashboard" },
+  { nome: "eng-obras", nicho: "engenharia", pagina: "obras" },
+  { nome: "eng-concessionarias", nicho: "engenharia", pagina: "concessionarias" },
+  { nome: "eng-laudos", nicho: "engenharia", pagina: "laudos" },
+  { nome: "eng-manutencao", nicho: "engenharia", pagina: "manutencao", alt: 1100 },
+  { nome: "eng-atividades", nicho: "engenharia", pagina: "atividades", antes: async (C) => { await C.pg.addStyleTag({ content: ".eg-td-areas{display:none!important}" }); } },
   { nome: "celular-visao", nicho: "clinicas", pagina: "dashboard", marca: "Sua marca", larg: 390, alt: 800 },
   { nome: "celular-assistente", nicho: "clinicas", pagina: "assistente", larg: 390, alt: 800, antes: async (C) => { await C.perguntar("Quem vem hoje?"); } },
   { nome: "celular-chat", nicho: "clinicas", pagina: "whatsapp", larg: 390, alt: 800 },

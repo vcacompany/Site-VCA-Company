@@ -16,6 +16,8 @@ export const DEPOIMENTOS = [
     frase: "O paciente chama à noite, tira a dúvida e já sai com o horário marcado.", frase_en: "A patient messages at night, gets an answer and leaves with a booked time.", frase_es: "El paciente escribe de noche, resuelve su duda y ya queda con su hora reservada." },
   { exemplo: true, icone: "restaurantes", nicho: ["Restaurante", "Restaurant", "Restaurante"],
     frase: "No fim do dia, o caixa confere com o que foi vendido em cada mesa.", frase_en: "At the end of the day, the till matches what was sold at each table.", frase_es: "Al final del día, la caja coincide con lo vendido en cada mesa." },
+  { exemplo: true, icone: "engenharia", nicho: ["Obras elétricas", "Electrical contractor", "Obras eléctricas"],
+    frase: "O eletricista avisa no WhatsApp, e o serviço já aparece no dia da obra.", frase_en: "The electrician sends a WhatsApp message, and the job shows up on that day's list.", frase_es: "El electricista avisa por WhatsApp y el trabajo ya aparece en el día de la obra." },
   { exemplo: true, icone: "advocacia", nicho: ["Escritório de advocacia", "Law firm", "Estudio jurídico"],
     frase: "O prazo aparece com aviso antes de vencer, com o responsável ao lado.", frase_en: "Each deadline shows up with a warning before it is due, next to the person in charge.", frase_es: "El plazo aparece con aviso antes de vencer, junto al responsable." },
   { exemplo: true, icone: "estetica", nicho: ["Estética", "Beauty clinic", "Estética"],

@@ -258,7 +258,7 @@ const IMPLANTACAO = [
   ["Ativação e treinamento", "Colocamos tudo no ar junto com a sua equipe, migrando o que você já usa sem travar o dia a dia."],
   ["Acompanhamento", "Ajustamos as automações com os primeiros dados e expandimos mês após mês."],
 ];
-const AUTOMACOES_DO_NICHO = { clinica: ["atendimento", "vendas", "financeiro"], estetica: ["atendimento", "conteudo", "vendas"], restaurante: ["gestao", "financeiro", "atendimento"], contabilidade: ["documentos", "gestao", "financeiro"], advocacia: ["documentos", "atendimento", "gestao"], eventos: ["vendas", "atendimento", "financeiro"] };
+const AUTOMACOES_DO_NICHO = { clinica: ["atendimento", "vendas", "financeiro"], estetica: ["atendimento", "conteudo", "vendas"], restaurante: ["gestao", "financeiro", "atendimento"], contabilidade: ["documentos", "gestao", "financeiro"], advocacia: ["documentos", "atendimento", "gestao"], engenharia: ["gestao", "atendimento", "conteudo"], eventos: ["vendas", "atendimento", "financeiro"] };
 const SELOS = ["WhatsApp oficial (API da Meta)", "Implantação e treinamento pela VCA", "Diagnóstico gratuito de 30 minutos"];
 const artigosDo = (n, posts) => posts.filter((p) => p.nicho === n.slug || p.categoria === n.categoria);
 const passos = (lista) => `<ol class="passos quatro">${lista.map(([t, p]) => `<li class="rv"><h3>${esc(t)}</h3><p>${esc(p)}</p></li>`).join("")}</ol>`;
@@ -489,6 +489,5 @@ escreve("sitemap.xml", sitemap(posts, paginas));
 escreve("llms.txt", llms(posts));
 console.log(`ok: ${paginas.length} páginas em ${LINGUAS.length} línguas, ${NICHOS.length} páginas de nicho, ${CAMPOS.length} campos editáveis`);
 console.log(`vídeos em 4K: ${em4k.size ? [...em4k].join(", ") : "nenhum ainda, vale o arquivo de hoje"}`);
-{ const l = path.join(RAIZ, "_blog/mascote-provisorio.json"), p = fs.existsSync(l) ? Object.entries(JSON.parse(fs.readFileSync(l, "utf8"))).filter(([k, h]) => createHash("md5").update(fs.readFileSync(path.join(RAIZ, "imagens/mascote", k + ".webp"))).digest("hex") === h).map(([k]) => k) : []; if (p.length) console.log("ATENÇÃO: boneco provisório (silhueta) em " + p.join(", ") + ". Não publique assim."); }
 console.log(`ok: ${posts.length} artigos:`);
 for (const p of posts) console.log(`  /blog/${p.slug}  (${p.palavras} palavras, ${p.minutos} min, ${p.faq.length} perguntas${p.nicho ? ", nicho " + p.nicho : ""})`);

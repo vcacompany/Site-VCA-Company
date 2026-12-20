@@ -215,7 +215,36 @@ const lojas = [
     <Marca at={0.5} F={F} cor="#1A1426" fundo="#1A1426" letra="#E3F25C" /></>,
 ];
 
-export const ARTES = { geral, clinicas, estetica, eventos, advocacia, contabilidade, restaurantes, lojas };
+/* ---------- engenharia: o prédio, o raio e o caminho até o chão ---------- */
+const RAIO = "M96 0L22 122H74L34 250L150 92H92L128 0Z";
+const Janelas = ({ x, y, col, lin, w, h, gx, gy, acesas, cor, q, at }) => Array.from({ length: col * lin }, (_, i) => { const c = i % col, l = Math.floor(i / col), on = acesas.includes(i), k = q(at + i * 0.018, 0.4); return <rect key={i} x={x + c * gx} y={y + l * gy} width={w} height={h} rx="2" fill={on ? "#FFD9A8" : cor} opacity={on ? 0.25 + 0.75 * k : 1} />; });
+const engenharia = [
+  ({ F, q }) => { const r = q(0.55, 0.4, suave), luz = q(0.95, 0.6); return <><Base cor="#FF6A2B" de="100% 0%" />
+    <Peca at={0.25} d={0.85} x={168} y={196} w={240} h={296} dy={200} esc={1} sel={false}><svg width="240" height="296" viewBox="0 0 240 296"><path d="M34 296V150H94V296z" fill="#D94F17" /><path d="M78 296V94H214V296z" fill="#262B31" /><path d="M200 296V176H240V296z" fill="#171B1F" />
+      <Janelas x={95} y={114} col={4} lin={6} w={18} h={16} gx={29} gy={31} acesas={[1, 4, 6, 11, 14, 16, 21]} cor="#3A4149" q={q} at={1} /><Janelas x={214} y={192} col={1} lin={3} w={14} h={13} gx={0} gy={31} acesas={[1]} cor="#2B3137" q={q} at={1.1} /></svg></Peca>
+    <svg width={LA} height={HA} style={{ position: "absolute", inset: 0 }}><Traco d="M314 292V238" cor="#262B31" e={5} k={q(0.7, 0.35)} /><Traco d="M314 238a86 86 0 0 0-86 84M314 238a86 86 0 0 1 86 84" cor="#EFEDE6" e={2} k={q(1.05, 0.7)} style={{ opacity: 0.85 }} /></svg>
+    <Peca at={0.55} d={0.45} x={284} y={-40} w={134} h={276} dy={-170} esc={1} e={mola}><svg width="134" height="276" viewBox="0 0 152 250" preserveAspectRatio="none" style={{ overflow: "visible" }}><path d={RAIO} fill="#EFEDE6" /></svg></Peca>
+    <div style={{ position: "absolute", left: 314 - 60, top: 238 - 60, width: 120, height: 120, borderRadius: "50%", background: "radial-gradient(circle,rgba(255,244,222,.95),rgba(255,244,222,0) 66%)", opacity: r * (1 - luz * 0.55), transform: `scale(${mix(0.2, 1, r)})` }} />
+    <Linhas at={0.2} x={22} y={62} l={["Seu", "para-raios", "está em dia?"]} t={46} cor="#262B31" lh={1.04} cores={[undefined, undefined, "#FFF6E8"]} />
+    <Etiqueta at={0.1} x={22} y={20} w={126} txt="Laudo do SPDA" fundo="#262B31" cor="#EFEDE6" />
+    <Marca at={1.25} w={190} F={F} cor="#262B31" fundo="#262B31" letra="#EFEDE6" /><Seta at={1.45} cor="#262B31" fundo="#EFEDE6" />
+    <Autor pontos={[[0, 60, 440], [0.25, 330, 440], [0.55, 380, 120], [0.95, 330, 250], [1.45, 372, 468]]} /></>; },
+  ({ q }) => { const A = [["Captor", "no topo", 24, 148, "M128 172H226V128"], ["Descida", "na parede", 24, 252, "M142 276H186"], ["Aterramento", "no solo", 24, 356, "M178 380H206V404"]]; return <><Base cor="#262B31" de="100% 50%" />
+    <Linhas at={0.1} x={24} y={24} l={["O que a", "vistoria confere"]} t={46} cor="#EFEDE6" lh={1.04} />
+    <svg width={LA} height={HA} style={{ position: "absolute", inset: 0 }}><path d="M0 404H408V492H0z" fill="#171B1F" /><path d="M204 404V196H366V404z" fill="#3A4149" opacity={q(0.1, 0.6)} />
+      <Janelas x={222} y={216} col={4} lin={5} w={20} h={18} gx={35} gy={36} acesas={[2, 5, 11, 12, 18]} cor="#4B545D" q={q} at={0.3} />
+      <Traco d="M285 196V140" cor="#FF6A2B" e={5} k={q(0.25, 0.4)} /><Traco d="M285 182H192V404" cor="#FF6A2B" e={4} k={q(0.35, 0.8)} /><Traco d="M285 182H378V404" cor="#FF6A2B" e={4} k={q(0.35, 0.8)} /><Traco d="M192 404V462M170 462H214M178 472H206M186 482H198M378 404V462M356 462H400M364 472H392M372 482H384" cor="#FF6A2B" e={4} k={q(0.75, 0.6)} /></svg>
+    {A.map(([a, b, x, y], i) => <Peca key={a} at={0.3 + i * 0.14} x={x} y={y} w={152} h={72} dx={-60} dy={0} sel={false} style={{ background: i === 1 ? "#FF6A2B" : "#EFEDE6", color: "#262B31", borderRadius: 18, padding: "13px 16px", boxSizing: "border-box" }}><div style={{ fontSize: 20, fontWeight: 500, lineHeight: 1.15 }}>{a}</div><div style={{ fontSize: 15, opacity: 0.8 }}>{b}</div></Peca>)}</>; },
+  ({ F, q }) => <><Base cor="#EFEDE6" de="100% 50%" />
+    <Linhas at={0.1} x={24} y={28} l={["O aviso chega", "antes de vencer"]} t={47} cor="#262B31" lh={1.04} cores={[undefined, "#E2551A"]} />
+    <Peca at={0.2} d={0.8} x={54} y={160} w={252} h={300} dy={140} r={-9} giro={-4} sel={false} style={{ background: "#fff", borderRadius: 18, boxShadow: "0 20px 44px rgba(38,43,49,.2)" }}>
+      <svg width="252" height="300" viewBox="0 0 252 300" style={{ position: "absolute", inset: 0 }}><rect x="24" y="26" width="40" height="40" rx="10" fill="#FF6A2B" /><path d="M47 32l-12 16h8l-4 12 14-17h-9z" fill="#fff" />{[0, 1, 2, 3].map((i) => <Traco key={i} d={`M24 ${136 + i * 24}H${[228, 206, 220, 150][i]}`} cor="#DAD6CB" e={7} k={q(0.4 + i * 0.07, 0.5)} />)}</svg>
+      <div style={{ position: "absolute", left: 76, top: 24, color: "#262B31" }}><div style={{ fontSize: 19, fontWeight: 500 }}>Laudo do SPDA</div><div style={{ fontSize: 14.500, color: "#767C83" }}>Edifício Aurora</div></div>
+      <div style={{ position: "absolute", left: 24, top: 92, fontSize: 15, color: "#262B31", fontWeight: 500 }}>Medições e fotos da visita</div><div style={{ position: "absolute", left: 24, bottom: 24, fontSize: 15, color: "#767C83" }}>Vale até<div style={{ fontSize: 23, fontWeight: 500, color: "#262B31" }}>27/12/2026</div></div></Peca>
+    <Peca at={0.55} x={192} y={306} w={196} h={84} dx={80} dy={0} r={10} giro={3} e={mola} sel={false} style={{ background: "#262B31", color: "#EFEDE6", borderRadius: 22, boxShadow: "0 16px 34px rgba(38,43,49,.3)", padding: "15px 18px", boxSizing: "border-box" }}><div style={{ fontSize: 22, fontWeight: 500, lineHeight: 1.15, whiteSpace: "nowrap" }}>Faltam 12 dias</div><div style={{ fontSize: 14.500, color: "#FF9A6C" }}>Hora de renovar</div></Peca></>,
+];
+
+export const ARTES = { geral, clinicas, estetica, eventos, advocacia, contabilidade, restaurantes, lojas, engenharia };
 
 /* o carrossel: lt = segundos desde que a IA começa a montar; cheio = a capa pronta (a abertura e o fim do filme) */
 export const ondeEsta = (lt, cheio) => (cheio ? 0 : p(lt, PASSA.p2, 0.65, suave) + p(lt, PASSA.p3, 0.65, suave) - 2 * p(lt, PASSA.volta, 0.8, suave));
