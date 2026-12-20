@@ -170,6 +170,12 @@
     function toca() { if (vendo && quer) prepara().then(folga).then(function () { if (!vendo || !quer) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
     v.addEventListener('playing', function () { f.classList.add('tocou'); });   // até aqui quem aparece é o cartaz, igual ao primeiro quadro
     b.addEventListener('click', function () { quer = !quer; estado(); if (quer) vendo = true; toca(); });
+    /* sem botão à vista: se o aparelho não deixou tocar sozinho (bateria fraca, economia de dados), um toque no filme começa. Nunca pausa */
+    f.addEventListener('click', function (e) {
+      if (!v.paused || b.contains(e.target)) return;
+      quer = vendo = true; estado(); if (!posta) return toca();
+      var p = v.play(); if (p) p.catch(function () { });
+    });
     estado();
     if (!('IntersectionObserver' in w)) return;
     /* começa depois que a página terminou de abrir, para não atrasar o resto */
