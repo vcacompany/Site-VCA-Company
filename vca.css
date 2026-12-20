@@ -360,10 +360,14 @@ html:not([data-theme="light"]) .marca img[src*="tiktok"] { padding: 2px; border-
 .fim .h2 { max-width: 14em; font-size: clamp(34px, 4.2vw, 54px); }
 .fim .bt { margin-top: 34px; }
 /* no início, o boneco de meio corpo ao lado do convite, com a cabeça um pouco para fora do quadro */
-.fim-b { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: end; justify-items: start; margin-top: 70px; padding: 0 0 0 72px; border-radius: 40px; background: linear-gradient(115deg, #FFFDF7 0%, #FCF4DE 52%, #F3E2B4 100%); text-align: left; }
+.fim-b { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: end; justify-items: start; margin-top: 70px; padding: 0 22px 0 72px; border-radius: 40px; background: linear-gradient(115deg, #FFFDF7 0%, #FCF4DE 52%, #F3E2B4 100%); text-align: left; }
 html:not([data-theme="light"]) .fim-b { background: linear-gradient(115deg, #14120D 0%, #1C1810 52%, #2E2614 100%); }
 .fim-txt { align-self: center; padding: 72px 0; } .fim-b .sub { max-width: 27em; margin-inline: 0; } html[data-theme="light"] .fim-b .sub { color: #5B5240; }
-.bon.bon-g { justify-self: center; width: min(400px, 100%); height: auto; aspect-ratio: .8; margin-top: -54px; } .bon.bon-g::before { content: none; } .bon.bon-g > span { clip-path: inset(-20% -20% 0 -20%); } .bon.bon-g img { left: 0; top: 0; width: 100%; height: 100%; }
+/* a foto nasce da borda de baixo do cartão (o corte deixa a cabeça passar por cima) */
+.fim-foto { position: relative; justify-self: center; display: block; width: min(392px, 100%); margin-top: -64px; clip-path: inset(-20% -20% 0 -20%); }
+.fim-foto::before { content: ""; position: absolute; inset: 8% -6% 0; background: radial-gradient(closest-side, rgba(255, 252, 242, .9), rgba(255, 252, 242, 0)); }
+html:not([data-theme="light"]) .fim-foto::before { background: radial-gradient(closest-side, rgba(226, 203, 146, .34), rgba(226, 203, 146, 0)); }
+.fim-foto img { position: relative; display: block; width: 100%; height: auto; } html.js .fim-foto img.rv { transform: translateY(40px); } html.js .fim-foto img.rv.viu { transform: none; }
 
 /* ---------- rodapé: do branco ao dourado claro ---------- */
 .pe { position: relative; margin-top: 40px; padding: 64px 0 34px; background: linear-gradient(180deg, var(--bg) 0%, #FFFDF8 34%, #FDF8EA 70%, #FAF1D9 100%); }
@@ -543,7 +547,7 @@ html.js .rv.viu { opacity: 1; transform: none; }
   .posts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 320px); gap: 14px; margin-inline: -20px; padding: 6px 20px 34px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
   .posts::-webkit-scrollbar { display: none; } .pt-c { scroll-snap-align: start; } .pt-c b { font-size: 19px; }
   .fim { padding: 72px 0 40px; } .fim .bt { width: 100%; max-width: 340px; }
-  .fim-b { grid-template-columns: 1fr; justify-items: center; margin-top: 0; padding: 0 22px; border-radius: 30px; text-align: center; } .fim-txt { padding: 48px 0 30px; } .bon.bon-g { width: min(270px, 78%); margin-top: 0; }
+  .fim-b { grid-template-columns: minmax(0, 1fr); justify-items: center; margin-top: 0; padding: 0 22px; border-radius: 30px; text-align: center; } .fim-txt { padding: 48px 0 30px; } .fim-foto { width: min(310px, 92%); margin-top: 0; } .fim-txt { width: 100%; } .fim-b .h2 { font-size: clamp(28px, 9vw, 34px); }
   .pe { padding-top: 48px; } .pe-marca > img { height: 46px; } .pe-vca { margin-block: 44px; } .pe-vca li { font-size: 10px; letter-spacing: .2em; text-indent: .2em; }
   .pe-g { grid-template-columns: 1fr 1fr; gap: 36px 24px; } .pe-fim { flex-direction: column; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .assistente { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding-right: 20px; } .vca-bola { width: 38px; height: 38px; }

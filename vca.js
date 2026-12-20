@@ -275,14 +275,10 @@
     if (bt && convite && 'IntersectionObserver' in w) new IntersectionObserver(function (l) { bt.classList.toggle('recolhe', l[l.length - 1].isIntersecting); }, { threshold: .4 }).observe(convite);
   })();
   if (!parado && !economia) w.addEventListener('load', function () {
-    var bt = um('.assistente'), grande = um('.bon-g');
+    var bt = um('.assistente');
     if (bt) {
       var acena = vive(um('.bon', bt), function (acena) { if (!guarda.ler('vca_acenou', sessionStorage)) { guarda.por('vca_acenou', '1', sessionStorage); setTimeout(acena, 700); } });
       bt.addEventListener('mouseenter', acena); bt.addEventListener('focus', acena);
-    }
-    if (grande && 'IntersectionObserver' in w) {
-      var perto = new IntersectionObserver(function (l) { if (!l[l.length - 1].isIntersecting) return; perto.disconnect(); vive(grande, function (acena) { new IntersectionObserver(function (l, o) { if (l[l.length - 1].isIntersecting) { o.disconnect(); setTimeout(acena, 350); } }, { threshold: .6 }).observe(grande); }); }, { rootMargin: '60% 0px' });
-      perto.observe(grande);
     }
   });
 

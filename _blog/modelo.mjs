@@ -73,7 +73,7 @@ export function tamanhoImg(src) {
 /* as telas do painel são refeitas com o mesmo nome: a versão no endereço evita que quem já visitou veja a antiga (o navegador guarda por 7 dias) */
 const versoes = new Map();
 export function comVersao(src) {
-  if (!/^\/imagens\/(painel|nichos|mascote)\//.test(src)) return src;
+  if (!/^\/imagens\/(painel|nichos|mascote|equipe)\//.test(src)) return src;
   if (!versoes.has(src)) versoes.set(src, createHash("md5").update(fs.readFileSync(new URL(src.slice(1), RAIZ))).digest("hex").slice(0, 8));
   return `${src}?v=${versoes.get(src)}`;
 }
@@ -90,8 +90,10 @@ export const BOLA = '<span class="vca-bola"><img src="/imagens/logo-vca.webp" al
    As poses estão em /imagens/mascote (ver _blog/gravador/ferramentas/mascote.cjs). Na página ele já vem sorrindo e parado; o vca.js
    busca as outras duas depois que a página abre, e aí ele pisca de vez em quando e acena. As da conversa vão no /chat/<língua>.json. */
 export const POSES = ["ola", "feliz", "piscando", "pensando", "falando", "apontando"];
-const pose = (k, grande) => comVersao(`/imagens/mascote/${k}${grande ? "" : "-p"}.webp`);
-const boneco = (alt = "", grande = false) => `<span class="bon${grande ? " bon-g" : ""}" data-ola="${pose("ola", grande)}" data-pisca="${pose("piscando", grande)}"><span><img class="on" src="${pose("feliz", grande)}" alt="${esc(alt)}" width="${grande ? 800 : 240}" height="${grande ? 1000 : 300}"${grande ? ' loading="lazy"' : ""} decoding="async"></span></span>`;
+const pose = (k) => comVersao(`/imagens/mascote/${k}-p.webp`);
+const boneco = () => `<span class="bon" data-ola="${pose("ola")}" data-pisca="${pose("piscando")}"><span><img class="on" src="${pose("feliz")}" alt="" width="240" height="300" decoding="async"></span></span>`;
+/* o João em foto, no convite do fim do início (pedido de 19/12/2026): camisa preta com o logo no peito e braços cruzados */
+const fotoEspecialista = (T) => `<span class="fim-foto">${img("/imagens/equipe/especialista.webp", T.geral.especialistaFoto, { classe: "rv" })}</span>`;
 
 /* ---------- botões ----------
    O botão principal abre a conversa com o assistente. Sem JavaScript, é um link para o WhatsApp da VCA. */
@@ -222,11 +224,11 @@ export function cartaoAutomacao(T, id, nivel = "h3") {
 export const larguraBloco = (i, n) => !i || (i === n - 1 && n % 2 === 0) ? " largo" : "";
 const pergunta = ([q, r], aberta) => `<details${aberta ? " open" : ""}><summary><h3>${esc(q)}</h3>${ic("baixo")}</summary><p>${esc(r)}</p></details>`;
 export const secFaq = (T, titulo, itens) => `<section class="sec" id="faq"><div class="cx faq-l"><h2 class="h2">${esc(titulo)}</h2><div class="faq">${itens.map((x, i) => pergunta(x, !i)).join("\n")}</div></div></section>`;
-/* comBoneco: só no início, para ele aparecer grande uma vez no site */
-export function secFinal(T, { nicho = "", automacao = "", comBoneco = false } = {}) {
+/* comFoto: só no início, para a foto aparecer uma vez no site */
+export function secFinal(T, { nicho = "", automacao = "", comFoto = false } = {}) {
   const F = T.final;
   const txt = `<h2 class="h2"${ed(T, "final.titulo", F.titulo)}>${esc(F.titulo)}</h2><p class="sub"${ed(T, "final.texto", F.texto)}>${esc(F.texto)}</p>${btGrande(T, F.botao, { k: "final.botao", nicho, automacao })}`;
-  return `<section class="sec" id="agendar"><div class="cx"><div class="fim${comBoneco ? " fim-b" : ""}">${comBoneco ? `<div class="fim-txt">${txt}</div>${boneco(T.geral.boneco, true)}` : txt}</div></div></section>`;
+  return `<section class="sec" id="agendar"><div class="cx"><div class="fim${comFoto ? " fim-b" : ""}">${comFoto ? `<div class="fim-txt">${txt}</div>${fotoEspecialista(T)}` : txt}</div></div></section>`;
 }
 const ESCUDO = "M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.200-2.700a1.200 1.200 0 0 1 1.500 0C14.500 3.800 17 5 19 5a1 1 0 0 1 1 1z";
 function secSeguranca(T) {
@@ -334,7 +336,7 @@ ${secPlanos(T)}
 
 ${secFaq(T, T.faq.titulo, T.faq.itens)}
 
-${secFinal(T, { comBoneco: true })}`;
+${secFinal(T, { comFoto: true })}`;
   return pagina(T, { chave: "inicio", seo: T.seo.inicio, corpo, ld, ativo: "" });
 }
 
