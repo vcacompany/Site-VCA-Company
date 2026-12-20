@@ -2,7 +2,7 @@
 import React from "react";
 import { Easing, Img, random, staticFile } from "remotion";
 
-export const DUR = 24.5;
+export const DUR = 27;   // o filme de restaurante tem mais (roteiros.js), por causa da cena da mesa
 export const suave = Easing.bezier(0.62, 0.02, 0.16, 1), sai = Easing.bezier(0.16, 1, 0.3, 1), mola = Easing.bezier(0.3, 1.5, 0.5, 1), seno = Easing.inOut(Easing.sin);
 /* de 0 a 1 entre t0 e t0 + d */
 export const p = (t, t0, d = 0.5, e = sai) => e(Math.min(1, Math.max(0, (t - t0) / d)));
@@ -11,8 +11,8 @@ export const C = { tinta: "#2F2A23", ouro: "#8F6B1E", letra: "#3F3420", bt: "lin
 export const arq = (f) => staticFile(f);
 
 const N = 54, PONTOS = Array.from({ length: N }, (_, i) => ({ x: random("x" + i) * 2060 - 70, y: random("y" + i) * 1220 - 70, f: random("f" + i) * 6.28, a: 14 + random("a" + i) * 22, r: 2 + random("r" + i) * 2.6 }));
-export const Fundo = ({ t, L = 1920, A = 1080 }) => {   // tudo em função do seno da volta inteira: o fim encosta no começo
-  const w = (t / DUR) * Math.PI * 2, s = Math.sin(w), c = Math.cos(w);
+export const Fundo = ({ t, L = 1920, A = 1080, dur = DUR }) => {   // tudo em função do seno da volta inteira: o fim encosta no começo
+  const w = (t / dur) * Math.PI * 2, s = Math.sin(w), c = Math.cos(w);
   const P = PONTOS.map((q) => [q.x + Math.sin(w + q.f) * q.a, q.y + Math.cos(w * 2 + q.f) * q.a * 0.7, q.r]), linhas = [];
   for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const d = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1]); if (d < 230) linhas.push([P[i], P[j], 1 - d / 230]); }
   return <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#FBF4E2" }}>

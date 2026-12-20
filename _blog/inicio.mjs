@@ -87,22 +87,22 @@ export const linkNicho = (T, d) => T.cod === "pt" && d.slug ? "/" + d.slug : T.r
 /* ---------- os vídeos em motion: "geral" no início e um por nicho ----------
    Feitos em _blog/filme (Remotion) com as telas do sistema de verdade, empresas e dados inventados. Em /midia, cada um tem
    <id> (deitado, computador) e <id>-alto (em pé, celular), em .webm, .mp4 e o cartaz .webp, e a versão em 4K ao lado, com
-   <id>-4k.webm (AV1) e <id>-4k.mp4 (H.264). O cartaz é o primeiro quadro e fica embaixo do vídeo.
+   <id>-4k.mp4 (H.264, que toca liso em quase todo aparelho) e, se um dia houver, <id>-4k.webm (AV1). O cartaz é o primeiro quadro e fica embaixo do vídeo.
    O 4K é o normal. O vca.js escolhe uma vez, pouco antes de o filme aparecer: só fica com a menor quando a pessoa economiza
-   dados, está em 2g ou 3g, ou o aparelho responde que não toca 4K liso. Sem o par -4k completo na pasta, vale o arquivo de hoje.
+   dados, está em 2g ou 3g, ou o aparelho responde que não toca 4K liso. Sem o -4k.mp4 na pasta, vale o arquivo de 1080.
    cedo: já aparece na abertura da página. gira: entra inclinado e endireita conforme a pessoa desce. */
 const arqMidia = (id, ext) => new URL(id + "." + ext, MIDIA);
 /* o endereço leva um código do conteúdo: mudou o vídeo, o navegador busca o arquivo novo */
 const endMidia = (id, ext) => `/midia/${id}.${ext}?v=${createHash("md5").update(fs.readFileSync(arqMidia(id, ext))).digest("hex").slice(0, 8)}`;
 const PAUSA = linhaFina('<path class="i-pausa" d="M9 5v14M15 5v14"/><path class="i-toca" d="M8 5v14l11-7z"/>');
-/* [deitado, em pé], cada um com n (o arquivo normal) e, se o par existir inteiro, k: largura, altura, quadros por segundo e os arquivos
+/* [deitado, em pé], cada um com n (o arquivo normal) e, se houver 4K, k: largura, altura, quadros por segundo e os arquivos
    em 4K com o codec (t) e o peso por segundo (b), que é o que o navegador pede para dizer se toca liso */
 export const em4k = new Set();
 function fontesDoFilme(id) {
   const normal = { n: ["webm", "mp4"].map((e) => ({ u: endMidia(id, e), t: "video/" + e })) }, k = id + "-4k", [w, m] = ["webm", "mp4"].map((e) => arqMidia(k, e));
-  if (!fs.existsSync(w) || !fs.existsSync(m)) return normal;
-  const f = fichaDoMp4(m), c = codecDoWebm(w); if (!f || !c) return normal;
-  em4k.add(id); return { ...normal, k: { w: f.w, h: f.h, q: f.fps, f: [{ u: endMidia(k, "webm"), t: `video/webm; codecs="${c}"`, b: Math.round(fs.statSync(w).size * 8 / f.dur) }, { u: endMidia(k, "mp4"), t: `video/mp4; codecs="${f.codec}"`, b: f.bps }] } };
+  if (!fs.existsSync(m)) return normal;
+  const f = fichaDoMp4(m), c = fs.existsSync(w) && codecDoWebm(w); if (!f) return normal;
+  em4k.add(id); return { ...normal, k: { w: f.w, h: f.h, q: f.fps, f: [...(c ? [{ u: endMidia(k, "webm"), t: `video/webm; codecs="${c}"`, b: Math.round(fs.statSync(w).size * 8 / f.dur) }] : []), { u: endMidia(k, "mp4"), t: `video/mp4; codecs="${f.codec}"`, b: f.bps }] } };
 }
 export function filme(id, T, { cedo = false, gira = false, nome } = {}) {
   const alto = id + "-alto", cel = ' media="(max-width: 720px)"', fontes = [fontesDoFilme(id), fontesDoFilme(alto)];

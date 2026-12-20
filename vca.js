@@ -148,6 +148,16 @@
       return liso.length ? leve.concat(liso.filter(function (x) { return leve.indexOf(x) < 0; }), g.n) : g.n;
     });
   }
+  /* Nos primeiros instantes a montagem da página disputa a placa de vídeo e o filme engasgaria. Ele só começa 1 s depois, com 30 quadros
+     seguidos no ritmo, ou em 3 s no máximo. A espera não aparece: o cartaz é igual ao primeiro quadro. */
+  var calma = null;
+  function assenta() {
+    if (!calma) calma = new Promise(function (pronto) {
+      var antes = 0, bons = 0, agora = performance.now(), minimo = agora + 1000, limite = agora + 3000;
+      requestAnimationFrame(function passo(t) { bons = antes && t - antes < 24 ? bons + 1 : 0; antes = t; if (bons >= 30 && t > minimo || t > limite) pronto(); else requestAnimationFrame(passo); });
+    });
+    return calma;
+  }
   todos('.filme').forEach(function (f) {
     var v = um('video', f), b = um('.filme-pausa', f), vendo = false, quer = !parado && !economia, posta = null;
     function estado() { b.classList.toggle('parado', !quer); b.setAttribute('aria-label', f.getAttribute(quer ? 'data-pausar' : 'data-tocar')); }
@@ -155,7 +165,7 @@
       if (!posta) posta = fontes(v).then(function (l) { l.forEach(function (x) { var s = d.createElement('source'); s.src = x.u; s.type = x.t; v.appendChild(s); }); v.preload = 'metadata'; v.load(); });
       return posta;
     }
-    function toca() { if (vendo && quer) prepara().then(function () { if (!vendo || !quer) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
+    function toca() { if (vendo && quer) prepara().then(assenta).then(function () { if (!vendo || !quer) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
     v.addEventListener('playing', function () { f.classList.add('tocou'); });   // até aqui quem aparece é o cartaz, igual ao primeiro quadro
     b.addEventListener('click', function () { quer = !quer; estado(); if (quer) vendo = true; toca(); });
     estado();
