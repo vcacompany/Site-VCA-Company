@@ -165,7 +165,9 @@
       if (!posta) posta = fontes(v).then(function (l) { l.forEach(function (x) { var s = d.createElement('source'); s.src = x.u; s.type = x.t; v.appendChild(s); }); v.preload = 'metadata'; v.load(); });
       return posta;
     }
-    function toca() { if (vendo && quer) prepara().then(assenta).then(function () { if (!vendo || !quer) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
+    /* enquanto a página assenta, o vídeo já vai baixando; começa com folga carregada, ou em mais 2,5 s no máximo */
+    function folga() { v.preload = 'auto'; return assenta().then(function () { return v.readyState > 3 ? 0 : new Promise(function (k) { v.addEventListener('canplaythrough', k, { once: true }); setTimeout(k, 2500); }); }); }
+    function toca() { if (vendo && quer) prepara().then(folga).then(function () { if (!vendo || !quer) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
     v.addEventListener('playing', function () { f.classList.add('tocou'); });   // até aqui quem aparece é o cartaz, igual ao primeiro quadro
     b.addEventListener('click', function () { quer = !quer; estado(); if (quer) vendo = true; toca(); });
     estado();
