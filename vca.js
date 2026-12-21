@@ -148,13 +148,14 @@
       return liso.length ? leve.concat(liso.filter(function (x) { return leve.indexOf(x) < 0; }), g.n) : g.n;
     });
   }
-  /* Nos primeiros instantes a montagem da página disputa a placa de vídeo e o filme engasgaria. Ele só começa 1 s depois, com 30 quadros
-     seguidos no ritmo, ou em 3 s no máximo. A espera não aparece: o cartaz é igual ao primeiro quadro. */
+  /* Nos primeiros instantes a montagem da página disputa a placa de vídeo e o filme engasgaria. Ele começa assim que a tela mostra
+     12 quadros seguidos no ritmo, ou em 1,2 s no máximo (21/12: "o vídeo não começa na hora"; antes esperava 1 s e a página inteira).
+     A espera não aparece: o cartaz é igual ao primeiro quadro. Em aba escondida o relógio de quadros para: vale o limite. */
   var calma = null;
   function assenta() {
     if (!calma) calma = new Promise(function (pronto) {
-      var antes = 0, bons = 0, agora = performance.now(), minimo = agora + 1000, limite = agora + 3000;
-      requestAnimationFrame(function passo(t) { bons = antes && t - antes < 24 ? bons + 1 : 0; antes = t; if (bons >= 30 && t > minimo || t > limite) pronto(); else requestAnimationFrame(passo); });
+      var antes = 0, bons = 0, limite = performance.now() + 1200, fim = setTimeout(pronto, 1300);
+      requestAnimationFrame(function passo(t) { bons = antes && t - antes < 24 ? bons + 1 : 0; antes = t; if (bons >= 12 || t > limite) { clearTimeout(fim); pronto(); } else requestAnimationFrame(passo); });
     });
     return calma;
   }
@@ -165,8 +166,8 @@
       if (!posta) posta = fontes(v).then(function (l) { l.forEach(function (x) { var s = d.createElement('source'); s.src = x.u; s.type = x.t; v.appendChild(s); }); v.preload = 'metadata'; v.load(); });
       return posta;
     }
-    /* enquanto a página assenta, o vídeo já vai baixando; começa com folga carregada, ou em mais 2,5 s no máximo */
-    function folga() { v.preload = 'auto'; return assenta().then(function () { return v.readyState > 3 ? 0 : new Promise(function (k) { v.addEventListener('canplaythrough', k, { once: true }); setTimeout(k, 2500); }); }); }
+    /* enquanto a página assenta, o vídeo já vai baixando; começa assim que dá para tocar (o resto segue baixando), ou em mais 2 s no máximo */
+    function folga() { v.preload = 'auto'; return assenta().then(function () { return v.readyState > 2 ? 0 : new Promise(function (k) { v.addEventListener('canplay', k, { once: true }); setTimeout(k, 2000); }); }); }
     function toca() { if (vendo && quer) prepara().then(folga).then(function () { if (!vendo || !quer) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
     v.addEventListener('playing', function () { f.classList.add('tocou'); });   // até aqui quem aparece é o cartaz, igual ao primeiro quadro
     b.addEventListener('click', function () { quer = !quer; estado(); if (quer) vendo = true; toca(); });
@@ -178,12 +179,13 @@
     });
     estado();
     if (!('IntersectionObserver' in w)) return;
-    /* começa depois que a página terminou de abrir, para não atrasar o resto */
+    /* o filme do início (cedo) já começa a baixar e a tocar com a página ainda abrindo; os outros esperam a página terminar de abrir,
+       para não atrasar o resto */
     var olha = function () {
       var perto = new IntersectionObserver(function (l) { if (l[l.length - 1].isIntersecting && quer) { perto.disconnect(); prepara(); } }, { rootMargin: '50% 0px' }); perto.observe(f);
       new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; toca(); }, { threshold: .2 }).observe(f);
     };
-    if (d.readyState === 'complete') olha(); else w.addEventListener('load', olha);
+    if (f.classList.contains('cedo') || d.readyState === 'complete') olha(); else w.addEventListener('load', olha);
   });
   /* o filme grande entra inclinado para trás e endireita conforme a pessoa desce */
   var giram = parado ? [] : todos('.filme.gira');

@@ -108,7 +108,7 @@ function fontesDoFilme(id) {
 }
 export function filme(id, T, { cedo = false, gira = false, nome } = {}) {
   const alto = id + "-alto", cel = ' media="(max-width: 720px)"', fontes = [fontesDoFilme(id), fontesDoFilme(alto)];
-  return `<div class="filme${gira ? " gira" : ""}" data-pausar="${esc(T.geral.pausar)}" data-tocar="${esc(T.geral.tocar)}"><div class="filme-q">
+  return `<div class="filme${gira ? " gira" : ""}${cedo ? " cedo" : ""}" data-pausar="${esc(T.geral.pausar)}" data-tocar="${esc(T.geral.tocar)}"><div class="filme-q">
     <picture><source${cel} srcset="${endMidia(alto, "webp")}" width="1080" height="1350"><img src="${endMidia(id, "webp")}" alt="${esc(nome)}" width="1920" height="1080"${cedo ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>
     <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-fontes="${esc(JSON.stringify(fontes))}"></video>
     <button type="button" class="filme-pausa" aria-label="${esc(T.geral.pausar)}">${PAUSA}</button>
