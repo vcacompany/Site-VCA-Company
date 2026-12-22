@@ -8,7 +8,7 @@ export default {
   geral: {
     pular: "Ir al contenido", inicio: "Inicio", voceEsta: "Estás en", abrirMenu: "Abrir el menú", fecharMenu: "Cerrar el menú",
     tema: "Cambiar entre claro y oscuro", lingua: "Elegir el idioma", login: "Login", breve: "Próximamente", exemplo: "Ejemplo",
-    falar: "Contáctanos", especialista: "Hablar con un especialista", falarCom: "Habla con VCA", especialistaFoto: "Especialista de VCA Company sonriendo, con los brazos cruzados y la camiseta negra de la empresa", verAutomacao: "Ver cómo funciona", verTodas: "Ver todas",
+    falar: "Contáctanos", especialista: "Hablar con un especialista", falarCom: "Habla con VCA", especialistaFoto: "Especialista de VCA Company, con los brazos cruzados y la camiseta negra de la empresa", verAutomacao: "Ver cómo funciona", verTodas: "Ver todas",
     anterior: "Anterior", proximo: "Siguiente", ferramentas: "Herramientas", telaReal: "Pantalla real del sistema de VCA, con empresa y datos de ejemplo. La interfaz está en portugués.",
     whatsapp: "Prefiero hablar por WhatsApp", soPt: "en portugués", pausar: "Pausar el video", tocar: "Reproducir el video",
   },

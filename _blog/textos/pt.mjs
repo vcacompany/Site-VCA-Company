@@ -10,7 +10,7 @@ export default {
   geral: {
     pular: "Ir para o conteúdo", inicio: "Início", voceEsta: "Você está em", abrirMenu: "Abrir o menu", fecharMenu: "Fechar o menu",
     tema: "Alternar entre claro e escuro", lingua: "Escolher o idioma", login: "Login", breve: "Em breve", exemplo: "Exemplo",
-    falar: "Fale conosco", especialista: "Falar com o especialista", falarCom: "Fale com a VCA", especialistaFoto: "Especialista da VCA Company sorrindo, de braços cruzados, com a camisa preta da empresa", verAutomacao: "Ver como funciona", verTodas: "Ver todas",
+    falar: "Fale conosco", especialista: "Falar com o especialista", falarCom: "Fale com a VCA", especialistaFoto: "Especialista da VCA Company, de braços cruzados, com a camisa preta da empresa", verAutomacao: "Ver como funciona", verTodas: "Ver todas",
     anterior: "Anterior", proximo: "Próximo", ferramentas: "Ferramentas", telaReal: "Tela real do sistema da VCA, com empresa e dados de exemplo.",
     whatsapp: "Prefiro falar no WhatsApp", soPt: "", pausar: "Pausar o vídeo", tocar: "Tocar o vídeo",
   },
