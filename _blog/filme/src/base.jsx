@@ -2,7 +2,7 @@
 import React from "react";
 import { Easing, Img, random, staticFile } from "remotion";
 
-export const DUR = 27;   // o filme de restaurante tem mais (roteiros.js), por causa da cena da mesa
+export const DUR = 25;   // o filme de restaurante tem mais (roteiros.js), por causa da cena da mesa
 export const suave = Easing.bezier(0.62, 0.02, 0.16, 1), sai = Easing.bezier(0.16, 1, 0.3, 1), mola = Easing.bezier(0.3, 1.5, 0.5, 1), seno = Easing.inOut(Easing.sin);
 /* de 0 a 1 entre t0 e t0 + d */
 export const p = (t, t0, d = 0.5, e = sai) => e(Math.min(1, Math.max(0, (t - t0) / d)));

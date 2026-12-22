@@ -6,7 +6,7 @@ import { Img } from "remotion";
 import { arq, C, mix, mola, p, sai, seno, suave } from "./base.jsx";
 import { QR_PATH } from "./qr.js";
 
-export const TM = { some: 0.95, cena: 1.35, celular: 2.55, enquadra: 3.15, leu: 4.15, toca: 5.15, abre: 5.28, mais1: 6.6, mais2: 7.15, ver: 7.85, enviar: 9.0 };
+export const TM = { some: 0.8, cena: 1.15, celular: 2.1, enquadra: 2.6, leu: 3.45, toca: 4.25, abre: 4.38, mais1: 5.45, mais2: 5.9, ver: 6.5, enviar: 7.45 };   // 21/12: um quinto mais rápida
 const pos = (x, y, w, h) => ({ position: "absolute", left: x - w / 2, top: y - h / 2, width: w, height: h });
 const LENTE = 1.13, QX = 0, QY = 21;   // o centro do QR Code, medido do centro da cena
 
@@ -52,9 +52,9 @@ const Dedo = ({ t, pontos }) => {
 const Folha = ({ id, f, r, style }) => <div style={{ position: "absolute", left: r[0], top: r[1], width: r[2], height: r[3], overflow: "hidden", ...style }}><Img src={arq(`${id}/${f}.png`)} style={{ position: "absolute", left: -r[0], top: -r[1], width: 390, height: 698, maxWidth: "none" }} /></div>;
 const meio = (r) => [r[0] + r[2] / 2, r[1] + r[3] / 2];
 
-export const MesaQR = ({ t, id, F, M, fim }) => {   // fim: o filme já passou daqui (só o celular com o pedido enviado)
+export const MesaQR = ({ t, id, F, M, fim, abertura = true }) => {   // fim: o filme já passou daqui (só o celular com o pedido enviado); abertura = false: na abertura quem aparece é o WhatsApp (Filme.jsx)
   const m = M.mesa, inicio = t < TM.cena + 0.6, Cheio = ({ y = 0 }) => <Telefone style={{ left: -208, top: -362 + y }}><Img src={arq(`${id}/mesa4.png`)} style={{ width: 390, height: 698, display: "block" }} /></Telefone>;
-  if (fim || t < TM.some) return <Cheio />;
+  if (fim) return <Cheio />; if (t < TM.some) return abertura ? <Cheio /> : null;
   // o celular sobe pela direita e anda até o QR Code ficar no meio
   const s1 = p(t, TM.celular, 0.85, suave), s2 = p(t, TM.enquadra, 0.85, suave), volta = p(t, TM.abre + 0.1, 0.8, suave);
   const px = mix(mix(400, 214, s1), QX, s2), py = mix(mix(900, 60, s1), 6, s2) * (1 - volta), r = mix(mix(16, 7, s1), 0, s2), lente = mix(mix(1.02, 1.04, s1), LENTE, s2);
@@ -62,7 +62,7 @@ export const MesaQR = ({ t, id, F, M, fim }) => {   // fim: o filme já passou d
   const qy = 349 + (QY - py) * lente, pil = [195, 570], folha = p(t, TM.ver + 0.08, 0.6), foi = p(t, TM.enviar + 0.1, 0.3), aviso = p(t, TM.enviar + 0.25, 0.5, mola);
   const canto = (x, y, gx, gy) => <path d={`M${x} ${y + gy * 34}V${y + gy * 14}Q${x} ${y} ${x + gx * 14} ${y}H${x + gx * 34}`} fill="none" stroke={leu > 0.5 ? "#F6C945" : "#fff"} strokeWidth="5.500" strokeLinecap="round" />;
   return <>
-    {t < TM.some + 1 && <Cheio y={p(t, TM.some, 1, (k) => k * k * k) * 1150} />}
+    {abertura && t < TM.some + 1 && <Cheio y={p(t, TM.some, 1, (k) => k * k * k) * 1150} />}
     {t > TM.cena && sai1 < 1 && <div style={{ position: "absolute", left: 0, top: 0, opacity: 1 - sai1, transform: `translateY(${sai1 * 190}px) scale(${1 - sai1 * 0.06})`, filter: foco > 0.05 ? `blur(${foco}px)` : undefined }}><Cenario F={F} t={t} /></div>}
     {t > TM.celular && <Telefone style={{ left: px - 208, top: py - 362, transform: `rotate(${r}deg)` }}><div style={{ position: "absolute", inset: 0, background: "#F0DDB4" }}>
       {abre < 1 && <>

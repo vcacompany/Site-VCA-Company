@@ -43,7 +43,7 @@ if (!fs.existsSync(path.join(COMUM, "grao.png"))) execFileSync(FF, ["-y", "-v", 
 
 const ids = so.length ? so : Object.keys(roteiros.FILMES).flatMap((id) => [id, id + "-alto"]);
 if (!ARTES) for (const id of ids) {   // "destino1" só existe quando algo entra na tela
-  const f = path.join(TELAS, id, "medidas.json"), M = JSON.parse(fs.readFileSync(f, "utf8")), tem = fs.existsSync(path.join(TELAS, id, "destino1.png")); if (M.destino1 !== tem) fs.writeFileSync(f, JSON.stringify({ ...M, destino1: tem }, null, 1));
+  const f = path.join(TELAS, id, "medidas.json"), M = JSON.parse(fs.readFileSync(f, "utf8")), tem = fs.existsSync(path.join(TELAS, id, "destino1.png")), tem2 = fs.existsSync(path.join(TELAS, id, "destinoB1.png")); if (M.destino1 !== tem || M.destino2_1 !== tem2) fs.writeFileSync(f, JSON.stringify({ ...M, destino1: tem, destino2_1: tem2 }, null, 1));
 }
 const serveUrl = await bundle({ entryPoint: path.join(AQUI, "src/index.jsx"), publicDir: TELAS, symlinkPublicDir: false });
 if (ARTES) {   // as páginas dos carrosséis, paradas
@@ -73,7 +73,8 @@ const confere = (id, N, fps) => { const erros = [], arq = (e) => path.join(PRONT
     if (t.length !== N) erros.push(`${fim}: ${t.length} quadros em vez de ${N}`); if (t.some((x, i) => i && Math.abs(x - t[i - 1] - 1 / fps) > 0.0015)) erros.push(fim + ": salto no tempo"); if (!j.streams || j.streams[0].width !== w * k || j.streams[0].height !== h * k) erros.push(fim + ": tamanho errado"); }
   const d = [...le(["-i", arq(".mp4"), "-vf", "scale=480:-2,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG"]).matchAll(/YAVG=([\d.]+)/g)].map((m) => +m[1]), n0 = N - d.length;   // quanto cada quadro muda do anterior
   for (let i = 1; i < P; i++) { const q = Math.round((i / P) * N) - n0, perto = [-4, -3, -2, 2, 3, 4].map((k) => d[q + k]); if (!(d[q] <= Math.max(...perto) * 2 + 0.4)) erros.push(`emenda no quadro ${q + n0}: muda ${d[q]}, em volta ${perto.join(" ")}`); }
-  if (id.startsWith("restaurantes")) for (const fim of ["-4k.mp4", ".mp4"]) if (!le(["-ss", "4.6", "-i", arq(fim), "-frames:v", "1", "-vf", "format=gray,quirc,metadata=print"]).includes("https://www.vcacompany.com/sistema-para-restaurantes")) erros.push(fim + ": o QR Code não foi lido");
+  /* o QR Code tem de ser legível enquanto o celular o enquadra (entre TM.enquadra e TM.leu, no mesa.jsx); dois instantes, porque a linha de leitura passa por cima dele */
+  if (id.startsWith("restaurantes")) for (const fim of ["-4k.mp4", ".mp4"]) if (!["3.0", "3.4"].some((s) => le(["-ss", s, "-i", arq(fim), "-frames:v", "1", "-vf", "format=gray,quirc,metadata=print"]).includes("https://www.vcacompany.com/sistema-para-restaurantes"))) erros.push(fim + ": o QR Code não foi lido");
   return erros; };
 const quadros = {}, converte = (id) => (esteira = esteira.then(async () => {
   await folga(); const t0 = Date.now(), mestre = nomeMestre(id), contas = [], arq = (e) => path.join(PRONTOS, id + e), mb = (f) => (fs.statSync(f).size / 1e6).toFixed(2);
