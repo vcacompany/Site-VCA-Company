@@ -422,7 +422,7 @@ ${secFinal(T)}`;
 }
 
 
-/* ---------- o vídeo da VCA (23/12/2026), com a voz do João: no início e na Sobre nós ----------
+/* ---------- o vídeo da VCA (23/12/2026), com a voz do João: só na Sobre nós (no início já tem vídeo no topo) ----------
    Feito em Desktop/VCA Company/videos/vca-institucional-2026. São três tamanhos, e o vca.js escolhe um no clique: 1440, 1080 e 720. */
 const INST_TEM = fs.existsSync(new URL("../videos/vca-institucional-2026-1440.mp4", import.meta.url));   // sem os arquivos na pasta, fica o vídeo de novembro só na Sobre nós
 const INST = INST_TEM ? ["-1440", "", "-720"].map((x) => comVersao(`/videos/vca-institucional-2026${x}.mp4`)) : Array(3).fill("/videos/vca-institucional.mp4"), INST_CAPA = INST_TEM ? comVersao("/videos/vca-institucional-2026.webp") : "/videos/vca-institucional-capa.webp";
