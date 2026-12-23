@@ -112,7 +112,7 @@ html[data-theme="light"] .vc {
   .vc-linha { left: 68px; margin-left: 0; bottom: 4px; width: 112px; height: 3px; }
   .vc-col { width: calc(100% - 32px); padding-top: 28px; }
   .vc-m { grid-template-columns: 46px minmax(0, 1fr); gap: 4px 12px; } .vc-m > p { font-size: 17px; padding-top: 9px; }
-  .vc-m > .bon { width: 46px; height: 46px; } .vc-m > .bon > span { clip-path: path("M-16 -34H72V23H46A23 23 0 0 1 0 23H-16Z"); } .vc-m > .bon img { left: -16px; top: -19px; width: 79px; height: 99px; }
+  .vc-m > .bon { width: 46px; height: 46px; } .vc-m > .bon > span { clip-path: path("M-16 -34H72V23H46A23 23 0 0 1 .96 29.6H-16Z"); } .vc-m > .bon img { left: -16px; top: -19px; width: 79px; height: 99px; }
   .vc-resp { margin-left: 0; } .vc-form { padding: 18px; border-radius: 22px; } .vc-form input[name="resposta"] { font-size: 19px; }
   .vc-m > .vc-cartao { grid-column: 1 / -1; } .vc-cartao { padding: 18px; border-radius: 22px; } .vc-dias { margin-inline: -18px; padding-inline: 18px; }
   .vc-op { padding: 14px 16px; } .vc-op.leve { padding: 6px 0; } .vc-ops.duas { gap: 8px; } .vc-ops.longas { grid-template-columns: 1fr; }
