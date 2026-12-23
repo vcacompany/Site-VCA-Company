@@ -167,7 +167,9 @@ html[data-theme="light"] .i-sol, html:not([data-theme="light"]) .i-lua { display
 .sol .filme-q { border-radius: 20px; }
 /* o vídeo da VCA no topo: a tela dentro e o botão do som no canto de cima, longe do botão da conversa (no celular, só o ícone) */
 .inst .filme-q { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; border-radius: 0; }
-.inst-tela { position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #0C0A08; box-shadow: 0 40px 90px -50px rgba(120, 88, 20, .5); }
+.inst-tela { position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 90px -50px rgba(120, 88, 20, .5); }
+/* a capa é escura: com o vídeo tocando ela sai de trás, senão aparece uma linha na curva dos cantos nas cenas claras */
+.filme.tocou img { visibility: hidden; transition: visibility 0s .3s; }
 .inst { cursor: pointer; } .filme-som { position: absolute; right: 20px; top: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 12px; background: var(--bt); color: var(--bt-txt); font-weight: 500; transition: filter .2s ease; }
 .filme-som:hover { filter: brightness(.965); } .filme-som svg { width: 20px; height: 20px; }
 .com-som .filme-som { display: none; }
@@ -425,11 +427,8 @@ html:not([data-theme="light"]) .pe-fim { color: #CDBB8C; }
 .bon img { position: absolute; left: -20px; top: -23px; width: 96px; height: 120px; max-width: none; opacity: 0; }
 /* a pose que entra aparece por cima e só depois a outra some: nunca fica transparente no meio da troca */
 .bon img:not(.pisca) { transform-origin: 50% 80%; transition: opacity .16s linear .16s; }
-.bon img.on, .bon.acena img.ola { z-index: 1; opacity: 1; transition: opacity .16s linear; }
-.bon.acena img.on { z-index: 0; opacity: 0; transition: opacity .16s linear .16s; }
-.bon.acena img.ola { animation: bon-acena 1.9s ease-in-out .15s; }
-@keyframes bon-acena { 0%, 100% { transform: none; } 20%, 60% { transform: rotate(-2.5deg); } 40%, 80% { transform: rotate(2deg); } }
-.bon .pisca { z-index: 2; } .bon.vivo:not(.acena) .pisca { animation: bon-pisca 5.6s linear infinite; }
+.bon img.on { z-index: 1; opacity: 1; transition: opacity .16s linear; }
+.bon .pisca { z-index: 2; } .bon.vivo .pisca { animation: bon-pisca 5.6s linear infinite; }
 @keyframes bon-pisca { 0%, 93.9% { opacity: 0; } 94%, 96.4% { opacity: 1; } 96.5%, 100% { opacity: 0; } }
 .vca-bola { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: 0 1px 7px rgba(63, 52, 32, .16); }
 .vca-bola img { width: 64%; height: auto; }

@@ -89,10 +89,10 @@ export const BOLA = '<span class="vca-bola"><img src="/imagens/logo-vca.webp" al
 /* ---------- o boneco: o mascote da VCA, parecido com o João ----------
    Em 22/12/2026 ele trocou as fotos por um boneco 3D carismático ("igual outras marcas que usam"). As poses estão em /imagens/mascote
    (ver _blog/gravador/ferramentas/mascote.cjs). Na página ele já vem sorrindo e parado; o vca.js busca as outras duas depois que a
-   página abre, e aí ele pisca de vez em quando e acena. As da conversa vão no /chat/<língua>.json. */
+   página abre, e aí só os olhos piscam. As da conversa vão no /chat/<língua>.json. */
 export const POSES = ["ola", "feliz", "piscando", "pensando", "falando", "apontando"];
 const pose = (k) => comVersao(`/imagens/mascote/${k}-p.webp`);
-const boneco = () => `<span class="bon" data-ola="${pose("ola")}" data-pisca="${pose("piscando")}"><span><img class="on" src="${pose("feliz")}" alt="" width="240" height="300" decoding="async"></span></span>`;
+const boneco = () => `<span class="bon" data-pisca="${pose("piscando")}"><span><img class="on" src="${pose("feliz")}" alt="" width="240" height="300" decoding="async"></span></span>`;
 /* o boneco grande, de braços cruzados, no convite do fim do início */
 const fotoEspecialista = (T) => `<span class="fim-foto" data-filme="${comVersao("/imagens/mascote/convite.mp4")}">${img("/imagens/mascote/convite.webp", T.geral.especialistaFoto, { classe: "rv" })}</span>`;
 

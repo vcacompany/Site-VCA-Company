@@ -320,25 +320,18 @@
   if (!('IntersectionObserver' in w) || parado) rvs.forEach(function (e) { e.classList.add('viu'); });
   else { var olho = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('viu'); olho.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }); rvs.forEach(function (e) { olho.observe(e); }); }
 
-  /* ---------- o boneco: pisca de vez em quando e acena quando a pessoa chega ou passa o mouse ----------
-     As duas poses extras só são buscadas depois que a página abre. Com movimento reduzido ou economia de dados, ele fica parado. */
-  function vive(b, chega) {
-    var quadro = um('span', b), hora = 0, faltam = 2;
-    ['pisca', 'ola'].forEach(function (k) { var i = new Image(), pronta = function () { if (!--faltam) { b.classList.add('vivo'); if (chega) chega(acena); } }; i.alt = ''; i.className = k; i.decoding = 'async'; i.width = um('img', b).width; i.height = um('img', b).height; i.src = b.getAttribute('data-' + k); quadro.appendChild(i); i.decode ? i.decode().then(pronta, function () { }) : (i.onload = pronta); });
-    function acena() { if (faltam > 0 || b.classList.contains('acena')) return; b.classList.add('acena'); clearTimeout(hora); hora = setTimeout(function () { b.classList.remove('acena'); }, 2400); }
-    return acena;
+  /* ---------- o boneco do botão: só os olhos piscam ----------
+     A imagem de olhos fechados só é buscada depois que a página abre. Com movimento reduzido ou economia de dados, ele fica parado. */
+  function pisca(b) {
+    var i = new Image(), feliz = um('img', b), pronta = function () { b.classList.add('vivo'); };
+    i.alt = ''; i.className = 'pisca'; i.decoding = 'async'; i.width = feliz.width; i.height = feliz.height; i.src = b.getAttribute('data-pisca');
+    um('span', b).appendChild(i); i.decode ? i.decode().then(pronta, function () { }) : (i.onload = pronta);
   }
   (function () {
     var bt = um('.assistente'), convite = um('.fim-b');
     if (bt && convite && 'IntersectionObserver' in w) new IntersectionObserver(function (l) { bt.classList.toggle('recolhe', l[l.length - 1].isIntersecting); }, { threshold: .4 }).observe(convite);
   })();
-  if (!parado && !economia) w.addEventListener('load', function () {
-    var bt = um('.assistente');
-    if (bt) {
-      var acena = vive(um('.bon', bt), function (acena) { if (!guarda.ler('vca_acenou', sessionStorage)) { guarda.por('vca_acenou', '1', sessionStorage); setTimeout(acena, 700); } });
-      bt.addEventListener('mouseenter', acena); bt.addEventListener('focus', acena);
-    }
-  });
+  if (!parado && !economia) w.addEventListener('load', function () { var b = um('.assistente .bon'); if (b) pisca(b); });
 
   /* ---------- o boneco da chamada final se mexe ----------
      O vídeo tem a cor na metade esquerda e o recorte na direita (750x1416 cada, para ficar nítido em tela de celular); a placa de vídeo junta os dois e o fundo fica transparente em qualquer
