@@ -441,7 +441,7 @@ ${Object.values(pt.automacoes.lista).map((a) => `- [${a.nome}](${SITE}/automacoe
 ${NICHOS.map((n) => `- [${n.h1}](${SITE}/${n.slug}): ${n.descricao}`).join("\n")}
 
 ## Planos
-- [Planos](${SITE}/planos): o que entra em cada plano. O valor depende do projeto e sai depois do diagnóstico gratuito
+- [Planos](${SITE}/#planos): o que entra em cada plano. O valor depende do projeto e sai depois do diagnóstico gratuito
 
 ## Sobre a empresa
 - [Sobre a VCA Company](${SITE}/sobre-nos): quem somos e onde estamos

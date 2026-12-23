@@ -239,14 +239,14 @@ function secSeguranca(T) {
   return `<section class="sec" id="seguranca"><div class="cx seg"><div class="seg-t"><svg class="seg-escudo" viewBox="0 0 24 24" aria-hidden="true"><path class="fundo" d="${ESCUDO}"/><path class="traco" pathLength="100" d="${ESCUDO}"/><path d="m8.500 12 2.500 2.500 4.500-4.500"/></svg><h2 class="h2"${ed(T, "seguranca.titulo", S.titulo)}>${esc(S.titulo)}</h2><p class="sub"${ed(T, "seguranca.texto", S.texto)}>${esc(S.texto)}</p></div>
 <ul class="seg-l">${S.itens.map(([i, t, p]) => `<li class="rv">${ic(i)}<h3>${esc(t)}</h3><p>${esc(p)}</p></li>`).join("\n")}</ul></div></section>`;
 }
-/* sozinha = a página Planos (o título é o h1); sem preço: o valor sai depois do diagnóstico */
-function secPlanos(T, sozinha) {
-  const P = T.planos, H = sozinha ? "h1" : "h2", h = sozinha ? "h2" : "h3";
+/* os planos moram no início (o menu desce até aqui); sem preço: o valor sai depois do diagnóstico */
+function secPlanos(T) {
+  const P = T.planos;
   const item = ([t, tem]) => `<li${tem ? "" : ' class="nao"'}>${ic(tem ? "certo" : "x")}<span>${esc(t)}</span></li>`;
-  const cartao = (p) => `<article class="pl${p.forte ? " forte" : ""}" id="plano-${p.id}">${p.forte ? `<span class="pl-tag">${esc(P.destaque)}</span>` : ""}<${h} class="pl-nome">${esc(p.nome)}</${h}><p>${esc(p.texto)}</p><span class="pl-valor">${esc(P.valor)}</span>
+  const cartao = (p) => `<article class="pl${p.forte ? " forte" : ""}" id="plano-${p.id}">${p.forte ? `<span class="pl-tag">${esc(P.destaque)}</span>` : ""}<h3 class="pl-nome">${esc(p.nome)}</h3><p>${esc(p.texto)}</p><span class="pl-valor">${esc(P.valor)}</span>
 ${btConversa(T, p.botao, { classe: "bt " + (p.forte ? "bt-p" : "bt-s"), plano: p.id })}
 <ul>${p.itens.map(item).join("")}</ul></article>`;
-  return `<section class="${sozinha ? "pag" : "sec"}" id="planos"><div class="cx"><div class="${sozinha ? "pag-cab" : "sec-cab centro"}"><${H} class="${sozinha ? "h1" : "h2"}"${ed(T, "planos.titulo", P.titulo)}>${esc(P.titulo)}</${H}><p class="sub"${ed(T, "planos.texto", P.texto)}>${esc(P.texto)}</p></div>
+  return `<section class="sec" id="planos"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "planos.titulo", P.titulo)}>${esc(P.titulo)}</h2><p class="sub"${ed(T, "planos.texto", P.texto)}>${esc(P.texto)}</p></div>
 <div class="pls">${P.lista.map(cartao).join("\n")}</div>
 <div class="pl-todos"><b>${esc(P.todos)}</b><ul>${P.todosItens.map((t) => `<li>${ic("certo")}${esc(t)}</li>`).join("")}</ul></div>
 <p class="pl-nota">${esc(P.nota)}</p></div></section>`;
@@ -279,8 +279,6 @@ function filaDeMarcas(T) {
   return `<div class="fila"><div class="fila-c">${lista(false)}${lista(true)}</div></div>`;
 }
 
-/* as duas telas reais que aparecem ao lado de cada automação no início */
-const RECORTES = { atendimento: ["r-conversa", "r-marcou"], vendas: ["r-funil", "r-cartao"], conteudo: ["r-postagens", "r-capas"], anuncios: ["r-campanhas", "r-analise"], financeiro: ["r-caixa", "r-ano"], gestao: ["r-pergunta", "r-resposta"], documentos: ["r-certidoes", "r-documentos"] };
 
 /* ---------- início ---------- */
 const dataLonga = (T, iso) => new Intl.DateTimeFormat(T.lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
@@ -294,17 +292,30 @@ const ORG_COMPLETA = {
   makesOffer: ["Sistemas e CRM com IA", "Automação de atendimento no WhatsApp", "Automação de processos", "Integração de ferramentas", "Site integrado ao sistema"].map((name) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })),
   sameAs: [INSTA, LINKEDIN],
 };
-/* um artigo em destaque (início e lista do blog): o primeiro é grande, os outros dois ficam ao lado */
-export const destaque = (T, p) => { const so = T.cod === "pt" ? "" : ' hreflang="pt-BR"'; return `<a class="pt-c" href="/blog/${p.slug}"${so}><span class="pt-img">${p.capa ? img(p.capa, "") : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span><span class="pt-d"><span class="etiqueta">${esc(p.categoria)}</span><time datetime="${p.data}" lang="${T.lang}">${esc(dataLonga(T, p.data))}</time></span><b>${esc(p.titulo)}</b></a>`; };
+/* um artigo no início e no alto da lista do blog: a foto, a data e o título, sem quadro */
+export const dataCurta = (T, iso) => new Intl.DateTimeFormat(T.cod === "en" ? "en-GB" : T.lang, { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(new Date(iso + "T12:00:00Z"));
+export const destaque = (T, p) => { const so = T.cod === "pt" ? "" : ' hreflang="pt-BR"'; return `<a class="pt-c" href="/blog/${p.slug}"${so}><span class="pt-img">${p.capa ? img(p.capa, "") : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span><time class="pt-d" datetime="${p.data}">${esc(dataCurta(T, p.data))}</time><b>${esc(p.titulo)}</b></a>`; };
+/* ---------- os problemas da empresa: uma cena pequena mostra o antes e o depois, em laço ----------
+   As frases da cena vêm dos textos. O CSS (.pb-) faz a troca; com menos movimento, fica o depois. */
+const CENAS = {
+  resposta: ([a, b, c]) => `<p class="pb-fala">${esc(a)}</p><p class="pb-fala minha pb-dep">${esc(c)}</p><span class="pb-nota ruim pb-ant">${ic("relogio")}${esc(b)}</span>`,
+  orcamento: ([a, b, c]) => `<div class="pb-ficha"><i class="pb-foto"></i><span><b>${esc(a)}</b><em class="pb-troca"><span class="ruim pb-ant">${esc(b)}</span><span class="bom pb-dep">${esc(c)}</span></em></span></div><div class="pb-funil"><i></i><i></i><i></i><i></i></div>`,
+  falta: ([a, b, c]) => `<div class="pb-agenda"><i></i><div class="pb-hora"><b>${esc(a)}</b><em class="pb-troca"><span class="ruim pb-ant">${esc(b)}</span><span class="bom pb-dep">${esc(c)}</span></em></div><i></i></div>`,
+  conta: ([a, b, c, d]) => `<div class="pb-barras"><span style="--v:92%"><i></i>${esc(a)}</span><span style="--v:58%"><i></i>${esc(b)}</span><span class="sobra" style="--v:34%"><i></i>${esc(c)}</span></div><span class="pb-nota ruim pb-ant">${esc(d)}</span>`,
+  espalhada: (l) => `<div class="pb-papeis">${l.map((t, i) => `<span style="--i:${i}">${ic(["lista", "documento", "balao", "carta"][i])}${esc(t)}</span>`).join("")}</div>`,
+  postar: ([a, b]) => `<div class="pb-semana">${[1, 2, 3, 4, 5, 6, 7].map((n) => `<i style="--i:${n}">${ic("certo")}</i>`).join("")}</div><em class="pb-troca centro"><span class="ruim pb-ant">${esc(a)}</span><span class="bom pb-dep">${esc(b)}</span></em>`,
+};
+function problema(T, [cena, id, titulo, texto, frases]) {
+  return `<li class="pb rv"><div class="pb-cena c-${cena}" aria-hidden="true">${CENAS[cena](frases)}</div><h3>${esc(titulo)}</h3><p>${esc(texto)}</p><a class="seta" href="${rota(T, "automacoes", id)}">${esc(T.problemas.resolve)}<span class="so-leitor">: ${esc(titulo)}</span>${ic("seta")}</a></li>`;
+}
 export function paginaInicio(T, posts) {
-  const H = T.hero, A = T.automSec, V = T.videos, I = T.integra, M = T.metodo;
+  const H = T.hero, B = T.problemas, V = T.videos, I = T.integra, M = T.metodo;
   const ld = [jsonLd({ "@context": "https://schema.org", "@graph": [
     ...(T.cod === "pt" ? [ORG_COMPLETA, { "@type": "WebSite", "@id": SITE + "/#site", url: SITE + "/", name: "VCA Company", inLanguage: LINGUAS.map((L) => L.lang), publisher: { "@id": SITE + "/#organizacao" } }]
       : [{ "@type": "WebPage", url: absoluto(T.rotas.inicio), name: T.seo.inicio[0], description: T.seo.inicio[1], inLanguage: T.lang, isPartOf: { "@id": SITE + "/#site" }, about: { "@id": SITE + "/#organizacao" } }]),
     { "@type": "FAQPage", "@id": absoluto(T.rotas.inicio) + "#faq", inLanguage: T.lang, mainEntity: pergLd(T.faq.itens) },
   ] })];
   const post = (p) => destaque(T, p);
-  const automacao = (id, i) => { const a = T.automacoes.lista[id], [x, y] = RECORTES[id]; return `<li class="au-item${i ? "" : " on"}"><h3><button type="button" class="au-bt" id="au-bt-${id}" aria-expanded="${!i}" aria-controls="au-${id}">${ic(ICONE[id])}${esc(a.nome)}<span class="mais" aria-hidden="true"></span></button></h3><div class="au-abre" id="au-${id}" role="region" aria-labelledby="au-bt-${id}"><div><p>${esc(a.frase)}</p><a class="seta" href="${rota(T, "automacoes", id)}">${esc(T.geral.verAutomacao)}<span class="so-leitor">: ${esc(a.nome)}</span>${ic("seta")}</a></div></div><div class="au-tela">${[x, y].map((n, j) => img(telaDe(T, n), j ? "" : `${a.nome}: ${T.geral.telaReal}`, { escala: 2 })).join("")}</div></li>`; };
   const corpo = `<section class="hero" id="home">
     <div class="cx hero-txt">
         <h1 class="h1"><span${ed(T, "hero.titulo", H.titulo)}>${esc(H.titulo)}</span> <span${ed(T, "hero.destaque", H.destaque)}>${esc(H.destaque)}</span></h1>
@@ -316,13 +327,14 @@ export function paginaInicio(T, posts) {
 </section>
 
 <section class="sec palco" id="metodo"><canvas class="pontos" aria-hidden="true"></canvas><div class="cx trindade">
-    <div><p class="metodo-selo">${esc(M.selo)}</p><h2 class="h2">${esc(M.titulo)} <span>${esc(M.destaque)}</span></h2><p class="sub">${esc(M.texto)}</p>
+    <div><h2 class="h2">${esc(M.titulo)} <span>${esc(M.destaque)}</span></h2><p class="sub">${esc(M.texto)}</p>
         <ol class="metodo-lista">${M.passos.map(([t, p]) => `<li><h3>${esc(t)}</h3><p>${esc(p)}</p></li>`).join("")}</ol></div>
     <div class="triangulo" aria-hidden="true"><div class="triangulo-c"><svg viewBox="0 0 400 400"><path class="tri-linha" d="M200 50 50 320H350Z"/><path class="tri-luz" d="M200 50 50 320H350Z"/></svg>${["cima", "esq", "dir"].map((v, i) => `<div class="vertice v-${v}"><i></i><span>${esc(M.passos[i][0])}</span></div>`).join("")}</div></div>
 </div></section>
 
-<section class="sec" id="automacoes"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "automacoes.titulo", A.titulo)}>${esc(A.titulo)}</h2><p class="sub"${ed(T, "automacoes.texto", A.texto)}>${esc(A.texto)}</p></div>
-<ul class="au">${IDS.map(automacao).join("\n")}</ul></div></section>
+<section class="sec" id="problemas"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "problemas.titulo", B.titulo)}>${esc(B.titulo)}</h2><p class="sub"${ed(T, "problemas.texto", B.texto)}>${esc(B.texto)}</p></div>
+<ul class="pbs">${B.itens.map((x) => problema(T, x)).join("\n")}</ul>
+<div class="pbs-fim">${btGrande(T, B.botao)}</div></div></section>
 
 <section class="sec" id="integracoes"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "integra.titulo", I.titulo)}>${esc(I.titulo)}</h2><p class="sub"${ed(T, "integra.texto", I.texto)}>${esc(I.texto)}</p></div></div>
 ${filaDeMarcas(T)}
@@ -408,12 +420,6 @@ ${secFinal(T)}`;
   return pagina(T, { chave: "solucoes", seo: T.seo.solucoes, corpo, ld, ativo: "solucoes" });
 }
 
-/* ---------- planos ---------- */
-export function paginaPlanos(T) {
-  const url = rota(T, "planos"), faq = T.faq.itens;
-  const ld = [jsonLd({ "@context": "https://schema.org", "@type": "WebPage", name: T.seo.planos[0], url: absoluto(url), description: T.seo.planos[1], inLanguage: T.lang, about: { "@id": SITE + "/#organizacao" } }), migalhas(T, [[T.menu.planos, url]]), faqLd(faq)];
-  return pagina(T, { chave: "planos", seo: T.seo.planos, corpo: [secPlanos(T, true), secSeguranca(T), secFaq(T, T.faq.titulo, faq), secFinal(T)].join("\n"), ld, ativo: "planos" });
-}
 
 /* ---------- sobre nós: só o título, o vídeo e três frases ---------- */
 export function paginaSobre(T) {
@@ -454,7 +460,6 @@ export function paginasDasLinguas(posts) {
   poe("automacoes", "", paginaAutomacoes, "0.9");
   for (const id of IDS) poe("automacoes", id, (T) => paginaAutomacao(T, id), "0.8");
   poe("solucoes", "", paginaSolucoes, "0.9");
-  poe("planos", "", paginaPlanos, "0.9");
   poe("sobre", "", paginaSobre, "0.8");
   return lista;
 }

@@ -13,6 +13,8 @@ Cuidados ao mudar uma arte: em saúde, sem promessa de resultado e sem antes e d
 
 O Remotion é gratuito para empresas de até três pessoas; acima disso, pede licença (remotion.dev/license).
 
+Inglês e espanhol: cada filme existe também como `<id>-en` e `<id>-es`, escritos à mão. As falas e legendas estão em `src/roteiros-linguas.js`; as artes e as palavras dos aparelhos, em `src/lingua.jsx`; as telas do painel, em `../gravador/ferramentas/textos-telas.txt` (português|inglês|espanhol). O que não tiver tradução aparece no terminal como FALTA; nome de pessoa e de empresa é normal na lista. As telas saem com `LINGUA=en` ou `LINGUA=es` no fotos-filme.cjs (com e sem `CEL=1`), e as fotos das páginas de automações com `LINGUA=en node ../gravador/ferramentas/fotografar.cjs ...` e `recortar.cjs`. Depois: `node renderizar.mjs geral-en geral-en-alto`. Nessas línguas não sai .webm, e o em pé sai sem 4K, para o site não ficar pesado.
+
 Para refazer:
 
 1. `npm ci` (só na primeira vez)

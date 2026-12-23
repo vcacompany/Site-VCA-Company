@@ -969,6 +969,7 @@ Vendas: Dezembro até hoje|Sales: December to date|Ventas: diciembre hasta hoy
 Vendedora|Salesperson|=
 Vender|Sell|=
 vendido|sold|=
+vendidos|sold|=
 Vendido|Sold|=
 Vendido hoje|Sold today|Vendido hoy
 Ver a semana|See the week|Ver la semana
@@ -1024,7 +1025,7 @@ Ainda estão abertas # mesas (#, #, #, #, #, #, #, #).|# tables are still open (
 Ainda estão abertas # mesas (#, #, #, #, #, #, #).|# tables are still open (#, #, #, #, #, #, #).|Todavía hay # mesas abiertas (#, #, #, #, #, #, #).
 Alguma observação? Ex.: sem cebola|Any notes? E.g. no onions|¿Alguna nota? Ej.: sin cebolla
 amanhã: Audiência de instrução|tomorrow: Evidentiary hearing|mañana: Audiencia de prueba
-Gustavo Xavier (Cível)|Gustavo Xavier (Civil)|=
+Gustavo Xavier (Cível)|Gustavo Xavier (Civil)|Gustavo Xavier (Civil)
 Aprovação de projeto|Design approval|Aprobación de proyecto
 As respostas usam só os dados do seu sistema. Confira os números importantes.|Answers use only the data in your system. Double-check important numbers.|Las respuestas usan solo los datos de tu sistema. Verifica los números importantes.
 As suas conversas ficam guardadas aqui.|Your conversations are saved here.|Tus conversaciones quedan guardadas aquí.

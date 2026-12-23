@@ -27,7 +27,7 @@
 - [Sistema para casa de eventos e buffet](https://www.vcacompany.com/sistema-para-casa-de-eventos): Sistema para casa de eventos e buffet: pedidos do Instagram e WhatsApp no funil, orçamento rápido, contrato, parcelas e calendário de datas sem conflito.
 
 ## Planos
-- [Planos](https://www.vcacompany.com/planos): o que entra em cada plano. O valor depende do projeto e sai depois do diagnóstico gratuito
+- [Planos](https://www.vcacompany.com/#planos): o que entra em cada plano. O valor depende do projeto e sai depois do diagnóstico gratuito
 
 ## Sobre a empresa
 - [Sobre a VCA Company](https://www.vcacompany.com/sobre-nos): quem somos e onde estamos

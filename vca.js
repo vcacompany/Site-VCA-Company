@@ -96,19 +96,6 @@
     w.addEventListener('resize', ver); ver();
   });
 
-  /* ---------- automações: abre uma, mostra a tela dela ----------
-     Enquanto ninguém mexe, passa para a próxima sozinho (só com a seção na tela e no computador). */
-  var au = um('.au');
-  if (au) (function () {
-    var itens = todos('.au-item', au), vez = 0, mexeu = parado || !(w.matchMedia && matchMedia('(min-width: 1041px)').matches), vendo = false;
-    function mostra(n, fecha) { itens.forEach(function (li, i) { var s = i === n && !fecha; li.classList.toggle('on', s); um('.au-bt', li).setAttribute('aria-expanded', String(s)); }); vez = n; }
-    itens.forEach(function (li, i) { um('.au-bt', li).addEventListener('click', function () { mexeu = true; mostra(i, li.classList.contains('on') && !matchMedia('(min-width: 1041px)').matches); }); });
-    au.addEventListener('pointerenter', function () { mexeu = true; }); au.addEventListener('focusin', function () { mexeu = true; });
-    if (mexeu || !('IntersectionObserver' in w)) return;
-    new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; }, { threshold: .5 }).observe(au);
-    var t = setInterval(function () { if (mexeu) return clearInterval(t); if (vendo && !d.hidden) mostra((vez + 1) % itens.length); }, 4600);
-  })();
-
   /* ---------- os pontos dourados ligados por linhas, atrás do começo da página ----------
      Só no computador, sem economia de dados e sem pedido de menos movimento. Para quando sai da tela. */
   var pontos = um('.pontos');
@@ -136,11 +123,12 @@
   })();
 
   /* ---------- os filmes: o vídeo só baixa quando está perto de aparecer e só toca na tela ----------
-     A fonte é escolhida uma vez por filme e não muda mais. 4K é o normal; a menor entra só com economia de dados, conexão 2g ou 3g,
-     ou quando o aparelho responde que não toca 4K liso. Entre AV1 e H.264, vale a que o aparelho toca sem esforço. */
+     A fonte é escolhida uma vez por filme e não muda mais. 4K só entra quando o filme aparece maior que a versão de 1080 linhas
+     (mais de 2000 pontos de largura); fora isso ela pesa o dobro para mostrar a mesma imagem. Fica a menor também com economia de dados,
+     conexão 2g ou 3g, ou quando o aparelho responde que não toca 4K liso. Entre AV1 e H.264, vale a que o aparelho toca sem esforço. */
   function fontes(v) {
     var g = JSON.parse(v.getAttribute('data-fontes'))[w.matchMedia && matchMedia('(max-width: 720px)').matches ? 1 : 0], mc = navigator.mediaCapabilities;
-    if (!g.k || economia || /2g|3g/.test((navigator.connection || {}).effectiveType || '')) return Promise.resolve(g.n);
+    if (!g.k || economia || v.clientWidth * (w.devicePixelRatio || 1) < 2000 || /2g|3g/.test((navigator.connection || {}).effectiveType || '')) return Promise.resolve(g.n);
     if (!mc || !mc.decodingInfo) return Promise.resolve(g.k.f.concat(g.n));
     return Promise.all(g.k.f.map(function (x) { try { return mc.decodingInfo({ type: 'file', video: { contentType: x.t, width: g.k.w, height: g.k.h, bitrate: x.b, framerate: g.k.q } }).catch(function () { return null; }); } catch (e) { return null; } })).then(function (l) {
       if (!l.some(Boolean)) return g.k.f.concat(g.n);   // o navegador não soube responder: 4K, com a menor de reserva
@@ -159,7 +147,25 @@
     });
     return calma;
   }
+  /* 23/12 (o João: "não quero todos os vídeos rodando de uma vez"): toca um filme só, o que mais aparece na tela. Os outros esperam a vez,
+     parados onde estavam. A troca espera a rolagem passar de um para o outro, sem ficar indo e voltando. */
+  var filmes = [], vezDe = null;
+  function escolhe() {
+    var m = null; filmes.forEach(function (x) { if (x.parte >= .35 && (!m || x.parte > m.parte + .02)) m = x; });
+    if (vezDe && m && m !== vezDe && vezDe.parte >= .35 && m.parte < vezDe.parte + .15) m = vezDe;
+    if (m === vezDe) return; var antes = vezDe; vezDe = m; if (antes) antes.vai(false); if (m) m.vai(true);
+  }
+  /* quem baixou a versão de 4K e está perdendo quadros passa para a de 1080, no mesmo ponto */
+  function vigia(v, menores) {
+    var q0 = v.getVideoPlaybackQuality && v.getVideoPlaybackQuality(); if (!q0 || !v.videoWidth || v.videoWidth < 3000) return;
+    setTimeout(function () {
+      var q = v.getVideoPlaybackQuality(), n = q.totalVideoFrames - q0.totalVideoFrames; if (v.paused || n < 40 || (q.droppedVideoFrames - q0.droppedVideoFrames) / n < .1) return;
+      var t = v.currentTime; v.textContent = ''; menores.forEach(function (x) { var s = d.createElement('source'); s.src = x.u; s.type = x.t; v.appendChild(s); });
+      v.load(); v.currentTime = t; var p = v.play(); if (p) p.catch(function () { });
+    }, 2500);
+  }
   todos('.filme').forEach(function (f) {
+    var eu = { parte: 0, vai: function (s) { vendo = s; toca(); } }; filmes.push(eu);
     var v = um('video', f), b = um('.filme-pausa', f), vendo = false, quer = !parado && !economia, posta = null;
     function estado() { b.classList.toggle('parado', !quer); b.setAttribute('aria-label', f.getAttribute(quer ? 'data-pausar' : 'data-tocar')); }
     function prepara() {
@@ -169,7 +175,8 @@
     /* enquanto a página assenta, o vídeo já vai baixando; começa assim que dá para tocar (o resto segue baixando), ou em mais 2 s no máximo */
     function folga() { v.preload = 'auto'; return assenta().then(function () { return v.readyState > 2 ? 0 : new Promise(function (k) { v.addEventListener('canplay', k, { once: true }); setTimeout(k, 2000); }); }); }
     function toca() { if (vendo && quer) prepara().then(folga).then(function () { if (!vendo || !quer) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
-    v.addEventListener('playing', function () { f.classList.add('tocou'); });   // até aqui quem aparece é o cartaz, igual ao primeiro quadro
+    v.addEventListener('playing', function () { f.classList.add('tocou'); });
+    v.addEventListener('playing', function () { vigia(v, JSON.parse(v.getAttribute('data-fontes'))[w.matchMedia && matchMedia('(max-width: 720px)').matches ? 1 : 0].n); }, { once: true });   // até aqui quem aparece é o cartaz, igual ao primeiro quadro
     b.addEventListener('click', function () { quer = !quer; estado(); if (quer) vendo = true; toca(); });
     /* sem botão à vista: se o aparelho não deixou tocar sozinho (bateria fraca, economia de dados), um toque no filme começa. Nunca pausa */
     f.addEventListener('click', function (e) {
@@ -183,7 +190,7 @@
        para não atrasar o resto */
     var olha = function () {
       var perto = new IntersectionObserver(function (l) { if (l[l.length - 1].isIntersecting && quer) { perto.disconnect(); prepara(); } }, { rootMargin: '50% 0px' }); perto.observe(f);
-      new IntersectionObserver(function (l) { vendo = l[l.length - 1].isIntersecting; toca(); }, { threshold: .2 }).observe(f);
+      new IntersectionObserver(function (l) { var x = l[l.length - 1]; eu.parte = x.intersectionRect.height / Math.min(x.boundingClientRect.height || 1, w.innerHeight); escolhe(); }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] }).observe(f);
     };
     if (f.classList.contains('cedo') || d.readyState === 'complete') olha(); else w.addEventListener('load', olha);
   });

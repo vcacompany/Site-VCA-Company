@@ -9,7 +9,7 @@
    escrever), assist1 (pronta para enviar), assist2 (só as mensagens) e assist2c (a conversa sem as mensagens). No restaurante, também
    mesa0 a mesa4: o cardápio do QR Code como o cliente vê (a página mesa.html do painel). Mais medidas.json, com a posição de cada peça.
    As capas da página Conteúdos são as artes do filme: antes, node ../../filme/renderizar.mjs --artes */
-const path = require("path"), fs = require("fs"), http = require("http"), cp = require("child_process"), { umNicho, abrir, HORA } = require("./fotografar.cjs"), { LINGUA, EXTRAI, texto, relatorio } = require("./traduz.cjs");
+const path = require("path"), fs = require("fs"), http = require("http"), cp = require("child_process"), { umNicho, abrir, HORA } = require("./fotografar.cjs"), { LINGUA, EXTRAI, frases, texto, relatorio } = require("./traduz.cjs");
 const SAIDA = EXTRAI ? EXTRAI + ".telas" : path.join(__dirname, "../../filme/telas"), so = process.argv.slice(2), CEL = process.env.CEL === "1", SO = (process.env.SO || "").split(",").filter(Boolean);
 const dia = (id, n) => new Date(HORA(id) + n * 864e5 - 3 * 36e5).toISOString().slice(0, 10);
 const consulta = (id, n, hora, title, service, professional) => (db) => {
@@ -142,7 +142,7 @@ const achar = (C, [css, txt, naLinha]) => C.pg.evaluate((css, txt, naLinha) => {
   const nav = await abrir(), falhas = [];
   try {
     MARCAS = Object.fromEntries(Object.entries((await import("../../filme/src/roteiros.js")).FILMES).map(([k, v]) => [k, v.marca]));
-    for (const id of so.length ? so : Object.keys(FILMES)) {
+    for (const id of so.length ? so : Object.keys(FILMES)) { if (LINGUA === "en") frases["Projetos"] = id === "engenharia" ? "Designs" : "Projects";   // na engenharia, "Projetos" é a página dos desenhos e "Obras" é que são os projects
       const F = FILMES[id], pasta = path.join(SAIDA, id + (LINGUA ? "-" + LINGUA : "") + (CEL ? "-alto" : "")), M = {}; fs.mkdirSync(pasta, { recursive: true });
       // um pixel da foto vale no máximo um pixel do filme em 4K: a câmera chega a 1,86 x no computador e a 2,08 x no celular, e o 4K dobra
       const dsf = /^(visao|posts)$/, tela = (nome, pagina, x = {}) => ({ nome, nicho: F.nicho, pagina, marca: F.marca, ...(CEL ? { larg: 390, alt: 844, dsf: dsf.test(nome) ? 3 : 4.25 } : { dsf: dsf.test(nome) ? 2.75 : 3.75 }), ...x });

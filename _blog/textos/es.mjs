@@ -3,7 +3,7 @@
    As telas e os filmes do site estão traduzidos (à mão), mas o sistema dos clientes ainda é em português, e isso está dito em "telaReal", na pergunta frequente e na conversa. */
 export default {
   lang: "es", og: "es_ES", cod: "es", sigla: "ES", nome: "Español", base: "/es",
-  rotas: { inicio: "/es", automacoes: "/es/automatizaciones", solucoes: "/es/soluciones", planos: "/es/planes", sobre: "/es/nosotros" },
+  rotas: { inicio: "/es", automacoes: "/es/automatizaciones", solucoes: "/es/soluciones", planos: "/es#planos", sobre: "/es/nosotros" },
 
   geral: {
     pular: "Ir al contenido", inicio: "Inicio", voceEsta: "Estás en", abrirMenu: "Abrir el menú", fecharMenu: "Cerrar el menú",
@@ -18,7 +18,6 @@ export default {
     inicio: ["VCA Company | Sistema, CRM y automatización con IA", "El sistema que atiende, agenda y vende por tu empresa: CRM, agenda, finanzas y automatización con IA en WhatsApp, hecho a medida. Diagnóstico gratuito."],
     automacoes: ["Automatización con IA para empresas | VCA Company", "Las automatizaciones de VCA: atención en WhatsApp, ventas, contenido, anuncios, finanzas, gestión y documentos, todas en el mismo sistema."],
     solucoes: ["Sistemas por sector: clínicas, restaurantes y más | VCA Company", "Sistema, CRM y automatización para tu sector: clínicas, estética, restaurantes, obras eléctricas, contabilidad, abogados, eventos y tiendas."],
-    planos: ["Planes | VCA Company", "Compara lo que incluye cada plan de VCA: automatizaciones con IA, CRM, agenda, finanzas, implementación y soporte. El valor sale después del diagnóstico gratuito."],
     sobre: ["Sobre VCA Company: quiénes somos y cómo trabajamos", "VCA Company crea sistemas a medida con CRM, agenda, finanzas e IA en WhatsApp. Está en Caraguatatuba, Brasil, y atiende a empresas en línea."],
   },
 
@@ -32,12 +31,21 @@ export default {
     nota: "¿Usas otra herramienta? En el diagnóstico gratuito evaluamos la integración.",
     marcas: { whatsapp: "WhatsApp Business", instagram: "Instagram", meta: "Meta Ads", googleads: "Google Ads", agenda: "Google Calendar", gmail: "Gmail", drive: "Google Drive", planilhas: "Hojas de cálculo", pix: "Pix", n8n: "n8n", ifood: "iFood", site: "Tu sitio web" },
   },
-  automSec: {
-    titulo: "Lo que deja de hacerse a mano", texto: "Cada automatización se ocupa de una parte de la empresa. Todas usan los mismos datos, dentro del mismo sistema.",
+  /* os problemas do dia a dia, no início: [cena, automação que resolve, problema, como resolve, frases da cena] */
+  problemas: {
+    titulo: "¿Pasa algo de esto en tu empresa?", texto: "Son situaciones comunes del día a día. Para cada una, VCA arma la automatización que la resuelve, dentro del mismo sistema.", resolve: "Cómo lo resuelve VCA", botao: "Contar mi problema",
+    itens: [
+      ["resposta","atendimento","El cliente escribe y nadie responde","El mensaje llega de noche, el fin de semana o en plena jornada. La IA responde al instante por WhatsApp, aclara la duda y agenda el horario.",["¿Atienden hoy?","Sin respuesta hace 3 horas","Sí, atendemos. ¿Te agendo a las 18 h?"]],
+      ["orcamento","vendas","El presupuesto se envió y quedó en el olvido","Cada contacto entra en el embudo con el valor y la fecha. Quien dejó de responder aparece en la lista de a quién llamar hoy.",["Presupuesto de $2.400","Parado hace 12 días","Seguimiento para hoy"]],
+      ["falta","atendimento","La persona agenda y no viene","El recordatorio sale solo el día anterior, el cliente confirma por WhatsApp y el horario cancelado vuelve a la agenda.",["14 h, Marina","No vino","Confirmada por WhatsApp"]],
+      ["conta","financeiro","Cierra el mes y nadie sabe cuánto quedó","Ingresos, gastos y cobros quedan en una sola pantalla. El sistema cobra por Pix, boleto o tarjeta y avisa lo que está por vencer.",["Entró","Salió","Quedó","¿Cuánto quedó?"]],
+      ["espalhada","gestao","La información está dispersa","Planillas, cuadernos, grupos y la cabeza de alguien. Todo pasa a un solo lugar, y el asistente responde lo que preguntes sobre la empresa.",["Planilla","Cuaderno","Grupo","Correo"]],
+      ["postar","conteudo","Instagram queda semanas parado","Las publicaciones entran en un calendario, con ideas listas para aprobar, y salen el día y a la hora marcados.",["Última publicación hace 3 semanas","Semana programada"]],
+    ],
   },
   videos: { texto: "Las pantallas son del sistema real, con empresas y datos de ejemplo.", alt: "Vista general del sistema en la computadora, con facturación, contactos, citas y embudo de ventas" },
   metodo: {
-    selo: "El método VCA", titulo: "Más que una agencia. Un", destaque: "sistema de escala.", texto: "VCA desarrolla los sistemas y la automatización de tu negocio sobre tres pilares que se complementan y que son también su nombre: Visão, Clareza, Ação.",
+    titulo: "Más que una agencia. Un", destaque: "sistema de escala.", texto: "VCA desarrolla los sistemas y la automatización de tu negocio sobre tres pilares que se complementan y que son también su nombre: Visão, Clareza, Ação.",
     passos: [
       ["Visión", "Analizamos los procesos y los cuellos de botella de tu negocio antes de proponer cualquier sistema o automatización."],
       ["Claridad", "Diseñamos la solución con ética y precisión, simple de usar y con un alto estándar visual."],

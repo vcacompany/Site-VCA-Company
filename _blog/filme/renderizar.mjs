@@ -67,22 +67,24 @@ const MEIO = ["-vf", "scale=iw/2:-2:flags=lanczos"], SAIDAS = [
   [".webm", [...MEIO, "-c:v", "libvpx-vp9", "-crf", "38", "-b:v", "0", "-row-mt", "1", "-tile-columns", "2", "-deadline", "good", "-cpu-used", "3", ...COR]],
   [".mp4", [...MEIO, ...X264(25)]],
 ];
+/* em inglês e em espanhol, para o site não triplicar de peso: sem o .webm (o .mp4 toca em todos) e, em pé, sem 4K (a tela do celular tem por volta de 1080 de largura) */
+const saidasDe = (id) => SAIDAS.filter(([fim]) => !/-(en|es)(-alto)?$/.test(id) || !(fim === ".webm" || (fim === "-4k.mp4" && id.endsWith("-alto"))));
 /* a conferência: devolve o que está errado (vazio = pode ir para /midia) */
 const le = (a) => { const r = spawnSync(FF, ["-v", "info", "-nostats", ...a, "-f", "null", "-"], { encoding: "utf8", maxBuffer: 1e9 }); return r.stderr + r.stdout; };
 const confere = (id, N, fps) => { const erros = [], arq = (e) => path.join(PRONTOS, id + e);
-  for (const [fim] of SAIDAS) { const r = spawnSync(FF.replace("ffmpeg.exe", "ffprobe.exe"), ["-v", "error", "-select_streams", "v", "-show_entries", "packet=pts_time:stream=width,height", "-of", "json", arq(fim)], { encoding: "utf8", maxBuffer: 1e9 }), j = JSON.parse(r.stdout || "{}"), t = (j.packets || []).map((x) => +x.pts_time).sort((x, y) => x - y), [w, h] = id.endsWith("-alto") ? [1080, 1350] : [1920, 1080], k = fim.startsWith("-4k") ? ESCALA : ESCALA / 2;
+  for (const [fim] of saidasDe(id)) { const r = spawnSync(FF.replace("ffmpeg.exe", "ffprobe.exe"), ["-v", "error", "-select_streams", "v", "-show_entries", "packet=pts_time:stream=width,height", "-of", "json", arq(fim)], { encoding: "utf8", maxBuffer: 1e9 }), j = JSON.parse(r.stdout || "{}"), t = (j.packets || []).map((x) => +x.pts_time).sort((x, y) => x - y), [w, h] = id.endsWith("-alto") ? [1080, 1350] : [1920, 1080], k = fim.startsWith("-4k") ? ESCALA : ESCALA / 2;
     if (t.length !== N) erros.push(`${fim}: ${t.length} quadros em vez de ${N}`); if (t.some((x, i) => i && Math.abs(x - t[i - 1] - 1 / fps) > 0.0015)) erros.push(fim + ": salto no tempo"); if (!j.streams || j.streams[0].width !== w * k || j.streams[0].height !== h * k) erros.push(fim + ": tamanho errado"); }
   const d = [...le(["-i", arq(".mp4"), "-vf", "scale=480:-2,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG"]).matchAll(/YAVG=([\d.]+)/g)].map((m) => +m[1]), n0 = N - d.length;   // quanto cada quadro muda do anterior
   for (let i = 1; i < P; i++) { const q = Math.round((i / P) * N) - n0, perto = [-4, -3, -2, 2, 3, 4].map((k) => d[q + k]); if (!(d[q] <= Math.max(...perto) * 2 + 0.4)) erros.push(`emenda no quadro ${q + n0}: muda ${d[q]}, em volta ${perto.join(" ")}`); }
   /* o QR Code tem de ser legível enquanto o celular o enquadra (entre TM.enquadra e TM.leu, no mesa.jsx); dois instantes, porque a linha de leitura passa por cima dele */
-  if (id.startsWith("restaurantes")) for (const fim of ["-4k.mp4", ".mp4"]) if (!["3.0", "3.4"].some((s) => le(["-ss", s, "-i", arq(fim), "-frames:v", "1", "-vf", "format=gray,quirc,metadata=print"]).includes("https://www.vcacompany.com/sistema-para-restaurantes"))) erros.push(fim + ": o QR Code não foi lido");
+  if (id.startsWith("restaurantes")) for (const [fim] of saidasDe(id).filter(([x]) => x.endsWith("mp4"))) if (!["3.0", "3.4"].some((s) => le(["-ss", s, "-i", arq(fim), "-frames:v", "1", "-vf", "format=gray,quirc,metadata=print"]).includes("https://www.vcacompany.com/sistema-para-restaurantes"))) erros.push(fim + ": o QR Code não foi lido");
   return erros; };
 const quadros = {}, converte = (id) => (esteira = esteira.then(async () => {
   await folga(); const t0 = Date.now(), mestre = nomeMestre(id), contas = [], arq = (e) => path.join(PRONTOS, id + e), mb = (f) => (fs.statSync(f).size / 1e6).toFixed(2);
-  for (const [fim, opcoes] of SAIDAS) { const t1 = Date.now(); await junto(["-i", mestre, "-an", ...opcoes, arq(fim)]); contas.push(`${fim.replace(/^\./, "1080.")} ${mb(arq(fim))} MB (${seg(t1)})`); }
+  for (const [fim, opcoes] of saidasDe(id)) { const t1 = Date.now(); await junto(["-i", mestre, "-an", ...opcoes, arq(fim)]); contas.push(`${fim.replace(/^\./, "1080.")} ${mb(arq(fim))} MB (${seg(t1)})`); }
   await junto(["-i", mestre, "-frames:v", "1", "-c:v", "libwebp", "-quality", "80", arq(".webp")]);
   const t2 = Date.now(), [N, fps] = quadros[id], erros = confere(id, N, fps); if (erros.length) throw new Error("não passou na conferência (" + erros.join("; ") + "), ficou em saida/prontos");
-  for (const e of [...SAIDAS.map((x) => x[0]), ".webp"]) { fs.copyFileSync(arq(e), path.join(MIDIA, id + e)); fs.rmSync(arq(e)); }
+  for (const e of [...saidasDe(id).map((x) => x[0]), ".webp"]) { fs.copyFileSync(arq(e), path.join(MIDIA, id + e)); fs.rmSync(arq(e)); }
   fs.rmSync(mestre, { force: true }); console.log(`PRONTO ${id}: ${contas.join(", ")}, conferido em ${seg(t2)}, total ${seg(t0)} | menor memória livre ${(menos / 2 ** 30).toFixed(1)} GB`);
 }).catch((e) => { falhas.push(id); console.error(`FALHOU ${id}: ${e.message}`); }));
 /* emenda os pedaços sem recomprimir, quando os três estão prontos */

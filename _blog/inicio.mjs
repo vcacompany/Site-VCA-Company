@@ -19,8 +19,8 @@ export const CAMPOS = [
   campo("Início", "hero.botao2", "Segundo botão", pt.hero.botao2),
   campo("Início", "videos.texto", "Linha abaixo do vídeo do sistema", pt.videos.texto),
 
-  campo("Automações", "automacoes.titulo", "Título", pt.automSec.titulo),
-  campo("Automações", "automacoes.texto", "Texto", pt.automSec.texto, "longo"),
+  campo("Problemas", "problemas.titulo", "Título", pt.problemas.titulo),
+  campo("Problemas", "problemas.texto", "Texto", pt.problemas.texto, "longo"),
 
   campo("Integrações", "integra.titulo", "Título", pt.integra.titulo),
   campo("Integrações", "integra.texto", "Texto", pt.integra.texto, "longo"),
@@ -101,13 +101,13 @@ const PAUSA = linhaFina('<path class="i-pausa" d="M9 5v14M15 5v14"/><path class=
    em 4K com o codec (t) e o peso por segundo (b), que é o que o navegador pede para dizer se toca liso */
 export const em4k = new Set();
 function fontesDoFilme(id) {
-  const normal = { n: ["webm", "mp4"].map((e) => ({ u: endMidia(id, e), t: "video/" + e })) }, k = id + "-4k", [w, m] = ["webm", "mp4"].map((e) => arqMidia(k, e));
+  const normal = { n: ["webm", "mp4"].filter((e) => fs.existsSync(arqMidia(id, e))).map((e) => ({ u: endMidia(id, e), t: "video/" + e })) }, k = id + "-4k", [w, m] = ["webm", "mp4"].map((e) => arqMidia(k, e));
   if (!fs.existsSync(m)) return normal;
   const f = fichaDoMp4(m), c = fs.existsSync(w) && codecDoWebm(w); if (!f) return normal;
   em4k.add(id); return { ...normal, k: { w: f.w, h: f.h, q: f.fps, f: [...(c ? [{ u: endMidia(k, "webm"), t: `video/webm; codecs="${c}"`, b: Math.round(fs.statSync(w).size * 8 / f.dur) }] : []), { u: endMidia(k, "mp4"), t: `video/mp4; codecs="${f.codec}"`, b: f.bps }] } };
 }
 export function filme(id, T, { cedo = false, gira = false, nome } = {}) {
-  if (T.cod !== "pt" && ["", "-alto"].every((a) => ["mp4", "webm", "webp"].every((e) => fs.existsSync(arqMidia(`${id}-${T.cod}${a}`, e))))) id += "-" + T.cod;   // o filme na língua da página
+  if (T.cod !== "pt" && ["", "-alto"].every((a) => ["mp4", "webp"].every((e) => fs.existsSync(arqMidia(`${id}-${T.cod}${a}`, e))))) id += "-" + T.cod;   // o filme na língua da página
   const alto = id + "-alto", cel = ' media="(max-width: 720px)"', fontes = [fontesDoFilme(id), fontesDoFilme(alto)];
   return `<div class="filme${gira ? " gira" : ""}${cedo ? " cedo" : ""}" data-pausar="${esc(T.geral.pausar)}" data-tocar="${esc(T.geral.tocar)}"><div class="filme-q">
     <picture><source${cel} srcset="${endMidia(alto, "webp")}" width="1080" height="1350"><img src="${endMidia(id, "webp")}" alt="${esc(nome)}" width="1920" height="1080"${cedo ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>
