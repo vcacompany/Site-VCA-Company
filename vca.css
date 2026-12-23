@@ -381,7 +381,7 @@ html:not([data-theme="light"]) .fim-b { background: linear-gradient(115deg, #141
 .fim-foto::before { content: ""; position: absolute; inset: 8% -6% 0; background: radial-gradient(closest-side, rgba(255, 252, 242, .9), rgba(255, 252, 242, 0)); }
 html:not([data-theme="light"]) .fim-foto::before { background: radial-gradient(closest-side, rgba(226, 203, 146, .34), rgba(226, 203, 146, 0)); }
 .fim-foto img { position: relative; display: block; width: 100%; height: auto; } html.js .fim-foto img.rv { transform: translateY(40px); } html.js .fim-foto img.rv.viu { transform: none; }
-.fim-foto canvas { position: absolute; left: -4.46%; top: 0; width: 103.6%; height: 100%; /* o vídeo é um pouco mais largo que a foto: a mão cabe inteira no aceno */ opacity: 0; } .fim-foto.anda canvas { opacity: 1; } html.js .fim-foto.anda img.rv { opacity: 0; transition: none; }
+.fim-foto canvas { position: absolute; left: 14.45%; top: 0; width: 76.5%; height: 100%; /* onde o vídeo cai em cima da foto parada (medido ponto a ponto) */ opacity: 0; } .fim-foto.anda canvas { opacity: 1; } html.js .fim-foto.anda img.rv { opacity: 0; transition: none; }
 
 /* ---------- rodapé: do branco ao dourado claro ---------- */
 .pe { position: relative; margin-top: 40px; padding: 64px 0 34px; background: linear-gradient(180deg, var(--bg) 0%, #FFFDF8 34%, #FDF8EA 70%, #FAF1D9 100%); }
@@ -492,10 +492,11 @@ html.conversa .assistente { opacity: 0; pointer-events: none; }
 .outro-nicho h2 { font-size: 30px; letter-spacing: var(--ap-g); line-height: 1.05; } .outro-nicho p { margin: 12px auto 26px; max-width: 34em; color: var(--fg2); }
 
 /* sobre nós */
-.sb { max-width: 900px; margin: 0 auto; text-align: center; }
+.sb { max-width: 1120px; margin: 0 auto; text-align: center; }
 .sb-tit { font-size: 19px; font-weight: 500; letter-spacing: var(--ap-p); }
-.sb-video { position: relative; margin: 16px auto 0; padding: 8px; border: 1px solid var(--linha2); border-radius: 20px; background: var(--cartao); box-shadow: var(--sombra-g); }
-.sb-video video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 20px; background: #000; }
+.sb-video { position: relative; margin: 16px auto 0; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 90px -50px rgba(120, 88, 20, .5); }
+.sec-cab + .sb-video { margin-top: 0; }
+.sb-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; }
 .sb-video button { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 9%; }
 .sb-video button span { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 12px; background: var(--bt); color: var(--bt-txt); font-weight: 500; transition: filter .2s ease; }
 .sb-video button:hover span { filter: brightness(.965); }
@@ -552,7 +553,7 @@ html.js .rv.viu { opacity: 1; transform: none; }
   .ap-quem { grid-template-columns: 1fr; gap: 44px; } .au-outras { grid-template-columns: 1fr; }
   .sol { padding: 52px 0; gap: 30px; }
   .pag { padding-top: calc(var(--topo) + 36px); } .pag-cab { padding-bottom: 40px; } .pag-cab .bt { width: 100%; max-width: 340px; }
-  .sb-fatos { grid-template-columns: 1fr; gap: 26px; margin-top: 48px; } .sb-video { padding: 5px; border-radius: 20px; } .sb-video video { border-radius: 15px; }
+  .sb-fatos { grid-template-columns: 1fr; gap: 26px; margin-top: 48px; } .sb-video { border-radius: 20px; } .sb-video button { padding-bottom: 6%; } .sb-video button span { height: 46px; padding: 0 20px; }
   /* no celular os três ficam na mesma linha e passam para o lado, todos do mesmo tamanho */
   .posts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 320px); gap: 14px; margin-inline: -20px; padding: 6px 20px 34px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
   .posts::-webkit-scrollbar { display: none; } .pt-c { scroll-snap-align: start; } .pt-c b { font-size: 19px; }

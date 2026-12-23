@@ -232,7 +232,7 @@ export default {
 
   sobre: {
     titulo: "Technology for your company to serve and sell", destaque: "on autopilot.", selo: "About us",
-    videoTitulo: "See the VCA system working", assistir: "Watch the video", idiomaVideo: "The video is in Portuguese.",
+    videoTitulo: "Get to know VCA in under two minutes", videoTexto: "What we do, who it is for, and how your whole company starts running in one place.", assistir: "Watch the video", idiomaVideo: "The video is in Portuguese.",
     fatos: ["VCA Company is based in Caraguatatuba, on the north coast of São Paulo, Brazil, and works online with its clients.", "We build tailor-made systems with CRM, calendar, finance and artificial intelligence on WhatsApp.", "Every project starts with a free assessment, because the system has to adapt to the company."],
   },
 

@@ -332,6 +332,8 @@ export function paginaInicio(T, posts) {
     <div class="triangulo" aria-hidden="true"><div class="triangulo-c"><svg viewBox="0 0 400 400"><path class="tri-linha" d="M200 50 50 320H350Z"/><path class="tri-luz" d="M200 50 50 320H350Z"/></svg>${["cima", "esq", "dir"].map((v, i) => `<div class="vertice v-${v}"><i></i><span>${esc(M.passos[i][0])}</span></div>`).join("")}</div></div>
 </div></section>
 
+${secVideo(T)}
+
 <section class="sec" id="problemas"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "problemas.titulo", B.titulo)}>${esc(B.titulo)}</h2><p class="sub"${ed(T, "problemas.texto", B.texto)}>${esc(B.texto)}</p></div>
 <ul class="pbs">${B.itens.map((x) => problema(T, x)).join("\n")}</ul>
 <div class="pbs-fim">${btGrande(T, B.botao)}</div></div></section>
@@ -421,15 +423,22 @@ ${secFinal(T)}`;
 }
 
 
+/* ---------- o vídeo da VCA (23/12/2026), com a voz do João: no início e na Sobre nós ----------
+   Feito em Desktop/VCA Company/videos/vca-institucional-2026. São três tamanhos, e o vca.js escolhe um no clique: 1440, 1080 e 720. */
+const INST_TEM = fs.existsSync(new URL("../videos/vca-institucional-2026-1440.mp4", import.meta.url));   // sem os arquivos na pasta, fica o vídeo de novembro só na Sobre nós
+const INST = INST_TEM ? ["-1440", "", "-720"].map((x) => comVersao(`/videos/vca-institucional-2026${x}.mp4`)) : Array(3).fill("/videos/vca-institucional.mp4"), INST_CAPA = INST_TEM ? comVersao("/videos/vca-institucional-2026.webp") : "/videos/vca-institucional-capa.webp";
+const videoVca = (T) => `<div class="sb-video"><video preload="none" playsinline poster="${INST_CAPA}" width="1920" height="1080" data-v="${INST.join("|")}" aria-label="${esc(T.sobre.videoTitulo)}"></video><button type="button"><span>${ic("toca")}${esc(T.sobre.assistir)}</span></button></div>${T.sobre.idiomaVideo ? `<p class="tela-nota">${esc(T.sobre.idiomaVideo)}</p>` : ""}`;
+const secVideo = (T) => !INST_TEM ? "" : `<section class="sec" id="video"><div class="cx sb"><div class="sec-cab centro"><h2 class="h2">${esc(T.sobre.videoTitulo)}</h2><p class="sub">${esc(T.sobre.videoTexto)}</p></div>${videoVca(T)}</div></section>`;
+
 /* ---------- sobre nós: só o título, o vídeo e três frases ---------- */
 export function paginaSobre(T) {
   const S = T.sobre, url = rota(T, "sobre");
   const ld = [
     jsonLd({ "@context": "https://schema.org", "@type": "AboutPage", name: T.seo.sobre[0], url: absoluto(url), description: T.seo.sobre[1], inLanguage: T.lang, about: { "@id": SITE + "/#organizacao" } }), migalhas(T, [[T.menu.sobre, url]]),
-    jsonLd({ "@context": "https://schema.org", "@type": "VideoObject", name: "VCA Company: tecnologia para cada operação", description: "Sistemas personalizados, automações, inteligência artificial e integrações para restaurantes, clínicas, contabilidade, imobiliárias, comércio, indústrias e prestadores de serviços. A tecnologia deve se adaptar à sua empresa. Não o contrário.", thumbnailUrl: SITE + "/videos/vca-institucional-capa.webp", contentUrl: SITE + "/videos/vca-institucional.mp4", uploadDate: "2026-11-03", duration: "PT71S", inLanguage: "pt-BR", publisher: { "@id": SITE + "/#organizacao" } }),
+    jsonLd({ "@context": "https://schema.org", "@type": "VideoObject", name: "VCA Company: sua empresa em outro nível de operação", description: "Como a VCA junta atendimento, agenda, vendas, financeiro e marketing em um sistema feito para a sua empresa, com automação, inteligência artificial e as ferramentas que você já usa.", thumbnailUrl: SITE + "/videos/vca-institucional-2026.webp", contentUrl: SITE + "/videos/vca-institucional-2026.mp4", uploadDate: "2026-12-23", duration: "PT1M51S", inLanguage: "pt-BR", publisher: { "@id": SITE + "/#organizacao" } }),
   ];
   const corpo = `<section class="pag"><div class="cx"><div class="pag-cab"><p class="mono"${ed(T, "sobre.selo", S.selo)}>${esc(S.selo)}</p><h1 class="h1"><span${ed(T, "sobre.titulo", S.titulo)}>${esc(S.titulo)}</span> <span${ed(T, "sobre.destaque", S.destaque)}>${esc(S.destaque)}</span></h1></div>
-<div class="sb"><h2 class="sb-tit">${esc(S.videoTitulo)}</h2><div class="sb-video"><video preload="none" playsinline poster="/videos/vca-partners-capa.webp?v=3" width="1920" height="1080"><source src="/videos/vca-institucional.mp4" type="video/mp4"></video><button type="button"><span>${ic("toca")}${esc(S.assistir)}</span></button></div>${S.idiomaVideo ? `<p class="tela-nota">${esc(S.idiomaVideo)}</p>` : ""}</div>
+<div class="sb"><h2 class="sb-tit">${esc(S.videoTitulo)}</h2>${videoVca(T)}</div>
 <div class="sb-fatos">${S.fatos.map((t, i) => `<p${ed(T, "sobre.fato" + (i + 1), t)}>${esc(t)}</p>`).join("")}</div></div></section>
 ${secFinal(T)}`;
   return pagina(T, { chave: "sobre", seo: T.seo.sobre, corpo, ld, ativo: "sobre" });

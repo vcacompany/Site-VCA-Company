@@ -1,6 +1,6 @@
 /* O boneco do assistente da VCA (onda 11, 19/12/2026). As imagens ficam em imagens/mascote, com fundo transparente:
      <pose>.webp    800x1000, meio corpo (a que aparece grande, na chamada do início)
-     <pose>-p.webp  240x300, a mesma imagem reduzida (botão e conversa). É feita aqui, não precisa mandar
+     <pose>-p.webp  480x600, a mesma imagem reduzida (botão e conversa). É feita aqui, não precisa mandar
    Encaixe, nas medidas de 800x1000: cabeça sempre no mesmo lugar (meio em x=400, topo do cabelo perto de y=85, queixo perto de y=475)
    e o corpo indo até a borda de baixo. No botão e na conversa só aparece um círculo de raio 233 com o centro em x=400 y=425; acima de
    y=425 a mão pode passar do círculo, até x=690. Por isso o gesto fica perto do rosto e do peito, nunca abaixo de y=640.
@@ -37,7 +37,7 @@ const svg = (k) => `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="
   const bytes = (u) => Buffer.from(u.split(",")[1], "base64"), medidas = {};
   for (const k of falta) { fs.writeFileSync(grande(k), bytes((await passa("data:image/svg+xml;base64," + Buffer.from(svg(k)).toString("base64"), 800, 1000)).url)); feitas[k] = md5(fs.readFileSync(grande(k))); }
   for (const k of POSES) {
-    const cru = fs.readFileSync(grande(k)), r = medidas[k] = await passa("data:image/webp;base64," + cru.toString("base64"), 240, 300); fs.writeFileSync(path.join(PASTA, k + "-p.webp"), bytes(r.url));
+    const cru = fs.readFileSync(grande(k)), r = medidas[k] = await passa("data:image/webp;base64," + cru.toString("base64"), 480, 600); fs.writeFileSync(path.join(PASTA, k + "-p.webp"), bytes(r.url));
     if (Math.abs(r.W / r.H - .8) > .004 || r.W < 800) reclama(`${k}: ${r.W}x${r.H}, o certo é 800x1000 (ou maior, na mesma proporção)`); if (r.cantos) reclama(`${k}: o fundo não está transparente nos cantos de cima`); if (r.base < 992) reclama(`${k}: o corpo não chega até a borda de baixo`);
     if (feitas[k] && feitas[k] !== md5(cru)) delete feitas[k];
     console.log(`${k}: ${r.W}x${r.H}, ${Math.round(cru.length / 1024)} KB, cabeça em x=${r.meio} y=${r.topo}${feitas[k] ? " (provisória)" : ""}`);

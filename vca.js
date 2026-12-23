@@ -73,10 +73,10 @@
   function poeTextos(t) {
     if (!t) return;
     todos('[data-ed]').forEach(function (e) { var v = t[e.getAttribute('data-ed')]; if (typeof v === 'string' && v.trim() && e.textContent !== v) e.textContent = v; });
-    var v = um('.sb-video video'), novo = t['sobre.video'];
+    var novo = t['sobre.video'];
     var li = um('[data-linkedin]'), pagina = t['rodape.linkedin'];
     if (li && typeof pagina === 'string' && /^https:\/\/([a-z]+\.)?linkedin\.com\/\S+$/i.test(pagina.trim())) { li.href = pagina.trim(); }
-    if (v && typeof novo === 'string' && /^https:\/\/\S+$/.test(novo.trim()) && novo.trim() !== VIDEO_DO_SITE && v.getAttribute('src') !== novo.trim()) { v.removeAttribute('poster'); v.src = novo.trim(); }
+    if (typeof novo === 'string' && /^https:\/\/\S+$/.test(novo.trim()) && novo.trim().slice(-VIDEO_DO_SITE.length) !== VIDEO_DO_SITE) todos('.sb-video video').forEach(function (v) { if (v.getAttribute('src') !== novo.trim()) { v.removeAttribute('poster'); v.src = novo.trim(); } });
   }
   if (um('[data-ed]')) {
     var salvo = null; try { salvo = JSON.parse(guarda.ler('vca-site-textos') || 'null'); } catch (e) { }
@@ -210,9 +210,17 @@
     w.addEventListener('scroll', pede, { passive: true }); w.addEventListener('resize', pede); mexe();
   })();
 
-  /* ---------- vídeo da página Sobre nós ---------- */
-  var sb = um('.sb-video');
-  if (sb) um('button', sb).addEventListener('click', function () { var v = um('video', sb); sb.classList.add('tocando'); v.controls = true; v.focus(); var p = v.play(); if (p) p.catch(function () { }); });
+  /* ---------- o vídeo da VCA, no início e na Sobre nós ----------
+     Só baixa quando a pessoa clica, e toca com som. A versão sai do tamanho em que ele aparece: 1440 linhas em tela grande ou nítida,
+     1080 no comum e 720 no celular, em conexão lenta ou com economia de dados. */
+  todos('.sb-video').forEach(function (sb) {
+    um('button', sb).addEventListener('click', function () {
+      var v = um('video', sb), l = (v.getAttribute('data-v') || '').split('|'), px = v.clientWidth * (w.devicePixelRatio || 1), lento = economia || /2g|3g/.test((navigator.connection || {}).effectiveType || '');
+      if (!v.getAttribute('src') && l.length === 3) v.src = l[lento || v.clientWidth < 620 ? 2 : px > 2000 ? 0 : 1];
+      if (vezDe) vezDe.vai(false);   // os filmes da página param enquanto este toca
+      sb.classList.add('tocando'); v.controls = true; v.focus(); var p = v.play(); if (p) p.catch(function () { });
+    });
+  });
 
   /* ---------- depoimentos em vídeo ---------- */
   var janela = um('.dep-video');
@@ -310,18 +318,18 @@
   });
 
   /* ---------- o boneco da chamada final se mexe ----------
-     O vídeo tem a cor na metade de cima e o recorte na de baixo; a placa de vídeo junta os dois e o fundo fica transparente em qualquer
+     O vídeo tem a cor na metade esquerda e o recorte na direita (750x1416 cada, para ficar nítido em tela de celular); a placa de vídeo junta os dois e o fundo fica transparente em qualquer
      navegador. Só baixa perto da tela e para quando sai dela. Com movimento reduzido, economia de dados ou erro, fica a imagem parada. */
   if (!parado && !economia && 'IntersectionObserver' in w) todos('.fim-foto[data-filme]').forEach(function (f) {
     var foto = um('img', f), v = null, desenha = null, perto = false, girando = false;
     function prepara() {
-      var c = document.createElement('canvas'); c.width = 552; c.height = 770; /* o tamanho vem antes: a área de desenho nasce com ele */
+      var c = document.createElement('canvas'); c.width = 750; c.height = 1416; /* o tamanho vem antes: a área de desenho nasce com ele */
       var g = c.getContext('webgl', { premultipliedAlpha: true, alpha: true }); if (!g) return false;
       c.setAttribute('aria-hidden', 'true');
       function peca(tipo, t) { var s = g.createShader(tipo); g.shaderSource(s, t); g.compileShader(s); return s; }
       var p = g.createProgram();
       g.attachShader(p, peca(g.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
-      g.attachShader(p, peca(g.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float y=clamp(u.y,.002,.998)*.5;float a=texture2D(t,vec2(u.x,y+.5)).r;a=clamp((a-.06)/.88,0.,1.);gl_FragColor=vec4(texture2D(t,vec2(u.x,y)).rgb*a,a);}'));
+      g.attachShader(p, peca(g.FRAGMENT_SHADER, 'precision highp float;varying vec2 u;uniform sampler2D t;void main(){float x=clamp(u.x,.002,.998)*.5;float a=texture2D(t,vec2(x+.5,u.y)).r;a=clamp((a-.04)/.92,0.,1.);gl_FragColor=vec4(texture2D(t,vec2(x,u.y)).rgb*a,a);}'));
       g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return false; g.useProgram(p);
       g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
       g.enableVertexAttribArray(0); g.bindAttribLocation(p, 0, 'p'); g.vertexAttribPointer(g.getAttribLocation(p, 'p'), 2, g.FLOAT, false, 0, 0);

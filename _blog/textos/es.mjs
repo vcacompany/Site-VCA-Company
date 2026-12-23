@@ -232,7 +232,7 @@ export default {
 
   sobre: {
     titulo: "Tecnología para que tu empresa atienda y venda", destaque: "en automático.", selo: "Quiénes somos",
-    videoTitulo: "Mira el sistema de VCA funcionando", assistir: "Ver el video", idiomaVideo: "El video está en portugués.",
+    videoTitulo: "Conoce VCA en menos de dos minutos", videoTexto: "Qué hacemos, para quién, y cómo tu empresa pasa a funcionar en un solo lugar.", assistir: "Ver el video", idiomaVideo: "El video está en portugués.",
     fatos: ["VCA Company está en Caraguatatuba, en el litoral norte de São Paulo, Brasil, y trabaja en línea con sus clientes.", "Creamos sistemas a medida, con CRM, agenda, finanzas e inteligencia artificial en WhatsApp.", "Todo proyecto empieza con un diagnóstico gratuito, porque el sistema tiene que adaptarse a la empresa."],
   },
 
