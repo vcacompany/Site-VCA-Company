@@ -1,4 +1,8 @@
+/** @jsxRuntime classic */
+/** @jsx cria */
+/** @jsxFrag React.Fragment */
 import React from "react";
+import { cria } from "./lingua.jsx";
 import { Img, interpolate } from "remotion";
 import { arq, C, Certo, mola, mix, p, sai, suave } from "./base.jsx";
 import { Carrossel, HA, ondeEsta } from "./artes.jsx";

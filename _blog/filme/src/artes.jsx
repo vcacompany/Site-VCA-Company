@@ -1,3 +1,6 @@
+/** @jsxRuntime classic */
+/** @jsx cria */
+/** @jsxFrag React.Fragment */
 /* As artes da postagem: um carrossel de três páginas para cada filme, cada um com a própria direção (cor, forma e letra em escala).
    A primeira página se monta peça por peça, com o cursor da IA; as outras duas entram já se arrumando enquanto o carrossel passa.
    Fotos: só as do blog (_comum/foto-*.webp) e os recortes de fotos/ (a recepcionista, a dona da loja e o prato). Tudo o mais é desenhado aqui.
@@ -5,6 +8,7 @@
    546 x 307, e o prato, de 1000 x 1000, com 341. Nenhuma passa disso (nada de foto ampliada).
    Saúde: sem promessa de resultado e sem antes e depois. Advocacia: só informação, sem chamada para contratar (regras da OAB). */
 import React from "react";
+import { cria, letras } from "./lingua.jsx";
 import { Img } from "remotion";
 import { arq, C, mix, mola, p, sai, suave } from "./base.jsx";
 
@@ -66,7 +70,7 @@ const geral = [
     <Autor pontos={[[0, 350, 440], [0.25, 340, 400], [0.6, 372, 160], [1.1, 352, 296], [1.3, 200, 452], [1.6, 372, 470]]} /></>,
   ({ q }) => <><Base cor="#FBF4E2" de="100% 50%" />
     <Linhas at={0.1} x={24} y={24} l={["Escolha o dia"]} t={48} cor="#2F2A23" />
-    <div style={{ ...caixa(24, 98, 360, 290), display: "grid", gridTemplateColumns: "repeat(7,1fr)", rowGap: 2 }}>{["D", "S", "T", "Q", "Q", "S", "S"].map((s, i) => <span key={"s" + i} style={{ textAlign: "center", fontSize: 14, color: "#A08D5E", height: 26 }}>{s}</span>)}
+    <div style={{ ...caixa(24, 98, 360, 290), display: "grid", gridTemplateColumns: "repeat(7,1fr)", rowGap: 2 }}>{[...letras("dias")].map((s, i) => <span key={"s" + i} style={{ textAlign: "center", fontSize: 14, color: "#A08D5E", height: 26 }}>{s}</span>)}
       {Array.from({ length: 36 }, (_, i) => { const n = i - 4, k = q(0.15 + i * 0.012, 0.45), tem = DIAS[0].includes(n), foi = n === DIAS[1], z = q(0.75, 0.4, mola); return n < 1 ? <i key={i} /> : <span key={i} style={{ height: 40, display: "grid", placeItems: "center", position: "relative", fontSize: 17, fontWeight: tem ? 500 : 400, opacity: k, color: foi && z > 0.5 ? "#F3E2B4" : tem ? "#3F3420" : "#B9AD8F" }}>{tem && <i style={{ position: "absolute", width: 38, height: 38, borderRadius: "50%", background: foi && z > 0.5 ? "#2F2A23" : "linear-gradient(90deg,#E6CC8C,#EEDCAF)", transform: `scale(${foi ? 1 + 0.16 * Math.sin(Math.min(1, z) * Math.PI) : k})` }} />}<b style={{ position: "relative", fontWeight: "inherit" }}>{n}</b></span>; })}</div>
     {["9h", "10h30", "14h", "16h"].map((h, i) => <Peca key={h} at={0.35 + i * 0.06} x={24 + i * 92} y={412} w={84} h={50} e={mola} dy={30} sel={false} style={{ borderRadius: 25, display: "grid", placeItems: "center", fontSize: 18, fontWeight: 500, color: "#3F3420", background: i === 0 ? C.bt : "#fff" }}>{h}</Peca>)}</>,
   ({ F }) => <><Base cor="#2F2A23" de="100% 50%" />
@@ -166,7 +170,7 @@ const contabilidade = [
     <Autor pontos={[[0, 350, 430], [0.25, 350, 170], [0.55, 350, 380], [0.8, 168, 308], [1, 190, 418], [1.45, 372, 468]]} /></>; },
   ({ q }) => <><Base cor="#E9EEFF" de="100% 50%" />
     <Linhas at={0.1} x={24} y={24} l={["Some", "mês a mês"]} t={58} cor="#14256E" lh={1} />
-    {Array.from({ length: 12 }, (_, i) => { const h = 22 + i * 19.500, k = q(0.2 + i * 0.045, 0.6, mola); return <React.Fragment key={i}><div style={{ ...caixa(24 + i * 30.400, 452 - h * k, 24, h * k), borderRadius: 7, background: i > 9 ? "#FFC93C" : "#1B3BD6" }} /><span style={{ ...caixa(24 + i * 30.400, 458, 24, 18), textAlign: "center", fontSize: 13, color: "#5566B0" }}>{"JFMAMJJASOND"[i]}</span></React.Fragment>; })}
+    {Array.from({ length: 12 }, (_, i) => { const h = 22 + i * 19.500, k = q(0.2 + i * 0.045, 0.6, mola); return <React.Fragment key={i}><div style={{ ...caixa(24 + i * 30.400, 452 - h * k, 24, h * k), borderRadius: 7, background: i > 9 ? "#FFC93C" : "#1B3BD6" }} /><span style={{ ...caixa(24 + i * 30.400, 458, 24, 18), textAlign: "center", fontSize: 13, color: "#5566B0" }}>{letras("meses")[i]}</span></React.Fragment>; })}
     <div style={{ ...caixa(24, 190, 360 * q(0.3, 0.8), 0), borderTop: "2.5px dashed #14256E" }} /><Peca at={0.5} x={24} y={160} w={150} h={24} dy={8} sel={false} style={{ fontSize: 16, fontWeight: 500, color: "#14256E" }}>Limite do ano</Peca></>,
   () => <><Base cor="#FFC93C" de="100% 50%" />
     <Linhas at={0.1} x={24} y={24} l={["Passou", "do limite?"]} t={68} cor="#14256E" lh={1} />
@@ -252,9 +256,9 @@ export const Carrossel = ({ id, F, lt, cheio }) => {
   const pos = ondeEsta(lt, cheio), fim = cheio || lt > PASSA.p2, de = [0, PASSA.p2 + 0.12, PASSA.p3 + 0.12];
   return <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: "#F6F1E5" }}>
     <div style={{ position: "absolute", inset: 0, backgroundImage: grade("rgba(143,107,30,.28)").split(" 0 0 ")[0], backgroundSize: "17px 17px" }} />
-    {ARTES[id].map((Pagina, i) => { if (Math.abs(pos - i) >= 1) return null; const t = i ? lt - de[i] : lt, pronta = i ? cheio : fim, q = (at, d = 0.6, e = sai) => (pronta ? 1 : p(t, at, d, e));
+    {ARTES[F.base || id].map((Pagina, i) => { if (Math.abs(pos - i) >= 1) return null; const t = i ? lt - de[i] : lt, pronta = i ? cheio : fim, q = (at, d = 0.6, e = sai) => (pronta ? 1 : p(t, at, d, e));
       return <div key={i} style={{ position: "absolute", left: (i - pos) * LA, top: 0, width: LA, height: HA, overflow: "hidden" }}><Ctx.Provider value={{ q, t: pronta ? 99 : t, monta: !i && !fim }}><Pagina F={F} q={q} t={pronta ? 99 : t} /></Ctx.Provider></div>; })}
   </div>;
 };
 /* uma página parada, para as capas da tela Conteúdos (renderizar.mjs --artes) */
-export const Pagina = ({ id, F, n }) => { const Uma = ARTES[id][n - 1], q = () => 1; return <div style={{ position: "relative", width: LA, height: HA, overflow: "hidden", fontFamily: "Geist, sans-serif" }}><Ctx.Provider value={{ q, t: 99, monta: false }}><Uma F={F} q={q} t={99} /></Ctx.Provider></div>; };
+export const Pagina = ({ id, F, n }) => { const Uma = ARTES[F.base || id][n - 1], q = () => 1; return <div style={{ position: "relative", width: LA, height: HA, overflow: "hidden", fontFamily: "Geist, sans-serif" }}><Ctx.Provider value={{ q, t: 99, monta: false }}><Uma F={F} q={q} t={99} /></Ctx.Provider></div>; };

@@ -8,6 +8,7 @@ import { AbsoluteFill, Easing, useCurrentFrame, useVideoConfig } from "remotion"
 import { camera, Cursor, DUR, Fundo, Legenda, mix, mola, p, suave } from "./base.jsx";
 import { MesaQR, TM } from "./mesa.jsx";
 import { Ficha, Painel, Post, TELA, Zap } from "./pecas.jsx";
+import { falar } from "./lingua.jsx";
 import { FILMES } from "./roteiros.js";
 
 export const T = { zap: 1.0, falas: [1.5, 2.4, 3.2, 4.1], ficha: 4.7, abreDestino: 4.9, cai: 6.1, zap2: 7.3, falas2: [7.9, 8.8, 9.6], ficha2: 9.9, abreDestino2: 10.1, cai2: 11.3,
@@ -22,12 +23,13 @@ const comDatas = (x, d) => (typeof x === "string" ? x.replace(/\{(\w+)\}/g, (m, 
    com a legenda em cima. As telas de cada formato têm pasta própria (telas/<id> e telas/<id>-alto). */
 export const Filme = ({ id, M, alto }) => {
   const seg = useCurrentFrame() / useVideoConfig().fps, F = comDatas(FILMES[id], M.datas), mais = F.mais || 0, t = seg < PARA ? seg : Math.max(PARA, seg - mais), [W, H] = alto ? TELA.celular : TELA.largo, mundo = ([x, y, w, h]) => [x + w / 2 - W / 2, y + h / 2 - H / 2];
+  falar(F.lingua, F);
   const ZAP = alto ? [-466, 10] : [-770, 24], POST = alto ? [466, 10] : [770, 24];
   // linha muito larga: a câmera enquadra o começo dela, onde está o texto
   const estreita = (D0) => (D0 && !alto && D0[2] > 620 ? [D0[0], D0[1], 540, D0[3]] : D0);
   const D = estreita(M.destino && M.destino.alvo), D2 = estreita(M.destino2 && M.destino2.alvo);
   const alvo = D ? mundo(D) : [0, 0], alvo2 = D2 ? mundo(D2) : alvo, A = M.assist, zoom = (X) => Math.min(1.75, (alto ? 900 : 760) / (X ? X[2] : 400)), grande = zoom(D), grande2 = zoom(D2);
-  const med = { ...M, resposta: { ...M.resposta, linhas: M.resposta.linhas.filter((l) => l.t !== "Copiar") } };
+  const med = { ...M, resposta: { ...M.resposta, linhas: M.resposta.linhas.filter((l) => l.t !== "Copiar" && l.t !== "Copy") } };
   const [cx, cy] = mundo(A.caixa), ultima = med.resposta.linhas[med.resposta.linhas.length - 1].r, meio = Math.min(alto ? 260 : 330, (66 + ultima[1] + ultima[3]) / 2) - H / 2;
   // onde cada assunto fica na tela e de que tamanho: [ox, oy, zoom]
   const P = alto ? { todo: [540, 675, 1.17], zap: [540, 862, 1.2], destino: [540, 860, 1.9], destino2: [540, 860, 1.9], escreve: [540, 1010, 2], resposta: [540, 850, 2], post: [540, 862, 1.2] }

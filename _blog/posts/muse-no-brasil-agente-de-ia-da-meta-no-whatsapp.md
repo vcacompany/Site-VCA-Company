@@ -1,6 +1,8 @@
 ---
 slug: muse-no-brasil-agente-de-ia-da-meta-no-whatsapp
 titulo: Meta lança no Brasil o Muse, agente de IA que faz compras e tarefas pelo WhatsApp
+titulo_en: Meta launches Muse in Brazil, an AI agent that shops and runs tasks on WhatsApp
+titulo_es: Meta lanza en Brasil Muse, un agente de IA que compra y hace tareas por WhatsApp
 titulo_seo: Muse no Brasil: agente de IA da Meta no WhatsApp
 descricao: O Muse chega ao país pelo WhatsApp e executa compras, compara preços e agenda tarefas para o consumidor. Veja o impacto no pequeno negócio.
 resumo: Agente de IA da Meta estreia no Brasil via WhatsApp e permite que o consumidor compre, compare e agende sem sair da conversa.

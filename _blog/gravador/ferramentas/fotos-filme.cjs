@@ -1,4 +1,5 @@
 /* As telas do painel REAL usadas nos vídeos em motion do site (_blog/filme), com empresa e dados inventados.
+   LINGUA=en ou LINGUA=es: as mesmas telas nessas línguas, em telas/<id>-en e telas/<id>-es (traduz.cjs)
    node fotos-filme.cjs            os oito filmes (geral e um por nicho)
    node fotos-filme.cjs lojas      só o pedido
    CEL=1 node fotos-filme.cjs ...  as mesmas telas no celular (390 x 844), em telas/<id>-alto, para o filme em pé
@@ -8,8 +9,8 @@
    escrever), assist1 (pronta para enviar), assist2 (só as mensagens) e assist2c (a conversa sem as mensagens). No restaurante, também
    mesa0 a mesa4: o cardápio do QR Code como o cliente vê (a página mesa.html do painel). Mais medidas.json, com a posição de cada peça.
    As capas da página Conteúdos são as artes do filme: antes, node ../../filme/renderizar.mjs --artes */
-const path = require("path"), fs = require("fs"), http = require("http"), cp = require("child_process"), { umNicho, abrir, HORA } = require("./fotografar.cjs");
-const SAIDA = path.join(__dirname, "../../filme/telas"), so = process.argv.slice(2), CEL = process.env.CEL === "1", SO = (process.env.SO || "").split(",").filter(Boolean);
+const path = require("path"), fs = require("fs"), http = require("http"), cp = require("child_process"), { umNicho, abrir, HORA } = require("./fotografar.cjs"), { LINGUA, EXTRAI, texto, relatorio } = require("./traduz.cjs");
+const SAIDA = EXTRAI ? EXTRAI + ".telas" : path.join(__dirname, "../../filme/telas"), so = process.argv.slice(2), CEL = process.env.CEL === "1", SO = (process.env.SO || "").split(",").filter(Boolean);
 const dia = (id, n) => new Date(HORA(id) + n * 864e5 - 3 * 36e5).toISOString().slice(0, 10);
 const consulta = (id, n, hora, title, service, professional) => (db) => {
   const c = { client_id: db.clients[0].id }, d = dia(id, n); db.appointments = db.appointments.filter((a) => !(a.date === d && a.time.slice(0, 2) === hora.slice(0, 2)));
@@ -79,8 +80,8 @@ const POSTS = {
 const b64 = (f) => fs.readFileSync(path.join(__dirname, "../../..", f)).toString("base64"), GEIST = b64("fontes/geist-latin.woff2"), ARTES = path.join(SAIDA, "_artes");
 let MARCAS = {};
 function capa(id, t, i, arte) {
-  if (arte) { const f = path.join(ARTES, id + "-" + arte + ".png"); if (fs.existsSync(f)) return "data:image/png;base64," + fs.readFileSync(f).toString("base64"); console.log("aviso: falta a arte " + id + "-" + arte + " (node renderizar.mjs --artes)"); }
-  const m = MARCAS[id], claro = i % 2, fundo = claro ? m.claro : m.cor, letra = claro ? m.cor : m.claro, l = []; t.split(" ").forEach((p) => { if (l.length && (l[l.length - 1] + " " + p).length < 12) l[l.length - 1] += " " + p; else l.push(p); });
+  if (arte) { const f = path.join(ARTES, id + (LINGUA ? "-" + LINGUA : "") + "-" + arte + ".png"); if (fs.existsSync(f)) return "data:image/png;base64," + fs.readFileSync(f).toString("base64"); console.log("aviso: falta a arte " + id + "-" + arte + " (node renderizar.mjs --artes)"); }
+  const m = MARCAS[id], claro = i % 2, fundo = claro ? m.claro : m.cor, letra = claro ? m.cor : m.claro, l = []; texto(t).split(" ").forEach((p) => { if (l.length && (l[l.length - 1] + " " + p).length < 12) l[l.length - 1] += " " + p; else l.push(p); });
   return "data:image/svg+xml;base64," + Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><style>@font-face{font-family:G;src:url(data:font/woff2;base64,${GEIST});font-weight:100 900}</style><rect width="400" height="500" fill="${fundo}"/><circle cx="${i === 4 ? 70 : 330}" cy="${i === 4 ? 110 : 120}" r="${i === 3 ? 92 : 128}" fill="${m.destaque}"/>${l.map((x, j) => `<text x="32" y="${456 - (l.length - 1 - j) * 56}" font-family="G" font-weight="500" font-size="52" fill="${letra}">${x}</text>`).join("")}</svg>`).toString("base64");
 }
 function conteudos(db, id) {
@@ -116,7 +117,7 @@ async function cardapioDaMesa(nav, db, pasta) {
     await pg.setViewport({ width: 390, height: 698, deviceScaleFactor: 3.25, isMobile: true, hasTouch: true });
     await pg.evaluateOnNewDocument(() => localStorage.setItem("vca_cliente_cantina-modelo", JSON.stringify({ nome: "Rafael", tel: "11900000123" })));
     await pg.goto(base + "/mesa.html?r=cantina-modelo&m=14&k=exemplo123", { waitUntil: "load" }); await pg.waitForSelector("[data-mais]"); await pg.addStyleTag({ content: "button:focus-visible{outline:0!important}" }); await pg.evaluate(() => document.fonts.ready.then(() => 1)); await dorme(500);
-    const onde = (css, n = 0) => pg.evaluate((css, n) => { const r = document.querySelectorAll(css)[n].getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }, css, n), foto1 = async (n) => { await dorme(260); await pg.screenshot({ path: path.join(pasta, n + ".png") }); }, toca = (css) => pg.evaluate((css) => document.querySelector(css).click(), css);
+    const onde = async (css, n = 0) => (LINGUA && (await pg.traduz()), pg.evaluate((css, n) => { const r = document.querySelectorAll(css)[n].getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }, css, n)), foto1 = async (n) => { await dorme(260); await pg.screenshot({ path: path.join(pasta, n + ".png") }); }, toca = (css) => pg.evaluate((css) => document.querySelector(css).click(), css);
     m.mais1 = await onde("[data-mais]"); await foto1("mesa0"); await toca("[data-mais]"); m.mais2 = await onde("[data-mais]"); await foto1("mesa1"); await toca("[data-mais]"); m.ver = await onde("#bt-ver"); await foto1("mesa2");
     await toca("#bt-ver"); await pg.waitForSelector(".folha"); m.folha = await onde(".folha"); m.enviar = await onde("#bt-enviar"); await foto1("mesa3");
     await toca("#bt-enviar"); await pg.waitForSelector("#aviso"); m.aviso = await onde("#aviso"); m.item = await onde(".conta-l"); await foto1("mesa4");
@@ -135,14 +136,14 @@ async function soLuz(C, pasta, nome) { await C.dorme(900); await C.pg.evaluate((
 /* os botões cheios saem no degradê claro da VCA, com a letra escura, como os do site */
 const BOTAO = ".cf-root .rs-bt.pri,.cf-root .rs-bt.pri:hover{background:linear-gradient(90deg,#D3AE58 0%,#D7B666 50%,#E1C88C 75%,#E2CB92 100%)!important;color:#3F3420!important;box-shadow:none!important}";
 const limpo = (css) => (C) => C.pg.addStyleTag({ content: "*{caret-color:transparent!important}" + BOTAO + css });
-const achar = (C, [css, txt, naLinha]) => C.pg.evaluate((css, txt, naLinha) => { const l = [...document.querySelectorAll(css)].filter((e) => e.textContent.includes(txt) && (!naLinha || e.closest("tr").textContent.includes(naLinha))).map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width > 20 && r.height > 12 && r.x > (innerWidth < 800 ? 10 : 70) && r.x + r.width < innerWidth + 4 && r.y > 0 && r.y < innerHeight - 20).sort((a, b) => a[1].width * a[1].height - b[1].width * b[1].height);
+const achar = (C, [css, txt, naLinha]) => C.pg.evaluate((css, txt, naLinha) => { const l = [...document.querySelectorAll(css)].filter((e) => { const T = window.__txtPt || ((x) => x.textContent); return T(e).includes(txt) && (!naLinha || T(e.closest("tr")).includes(naLinha)); }).map((e) => [e, e.getBoundingClientRect()]).filter(([, r]) => r.width > 20 && r.height > 12 && r.x > (innerWidth < 800 ? 10 : 70) && r.x + r.width < innerWidth + 4 && r.y > 0 && r.y < innerHeight - 20).sort((a, b) => a[1].width * a[1].height - b[1].width * b[1].height);
   if (!l.length) return null; let [e, r] = l[0]; const linha = e.closest("tr") && e.closest("tr").getBoundingClientRect(); return { alvo: [r.x, r.y, r.width, r.height].map(Math.round), linha: linha ? [linha.x, linha.y, linha.width, linha.height].map(Math.round) : null, texto: e.textContent.slice(0, 80) }; }, css, txt, naLinha || "");
 (async () => {
   const nav = await abrir(), falhas = [];
   try {
     MARCAS = Object.fromEntries(Object.entries((await import("../../filme/src/roteiros.js")).FILMES).map(([k, v]) => [k, v.marca]));
     for (const id of so.length ? so : Object.keys(FILMES)) {
-      const F = FILMES[id], pasta = path.join(SAIDA, id + (CEL ? "-alto" : "")), M = {}; fs.mkdirSync(pasta, { recursive: true });
+      const F = FILMES[id], pasta = path.join(SAIDA, id + (LINGUA ? "-" + LINGUA : "") + (CEL ? "-alto" : "")), M = {}; fs.mkdirSync(pasta, { recursive: true });
       // um pixel da foto vale no máximo um pixel do filme em 4K: a câmera chega a 1,86 x no computador e a 2,08 x no celular, e o 4K dobra
       const dsf = /^(visao|posts)$/, tela = (nome, pagina, x = {}) => ({ nome, nicho: F.nicho, pagina, marca: F.marca, ...(CEL ? { larg: 390, alt: 844, dsf: dsf.test(nome) ? 3 : 4.25 } : { dsf: dsf.test(nome) ? 2.75 : 3.75 }), ...x });
       // a página onde algo cai: a foto de antes (e, se algo entra, a de depois); a medida fica em M[chave]
@@ -161,9 +162,9 @@ const achar = (C, [css, txt, naLinha]) => C.pg.evaluate((css, txt, naLinha) => {
       let banco = null; await umNicho(nav, F.nicho, lista, { pasta, preparar: (db) => { banco = db; conteudos(db, id); if (Array.isArray(db.financial_records)) { db.__saidas = db.financial_records.filter((r) => r.type === "expense"); db.financial_records = db.financial_records.filter((r) => r.type !== "expense"); } if (F.prepara) F.prepara(db); } });
       if (id === "restaurantes" && (!SO.length || SO.includes("mesa"))) { if (!banco) await umNicho(nav, F.nicho, [], { pasta, preparar: (db) => (banco = db) }); M.mesa = await cardapioDaMesa(nav, banco, pasta); const f = path.join(pasta, "medidas.json"); if (SO.length && fs.existsSync(f)) fs.writeFileSync(f, JSON.stringify({ ...JSON.parse(fs.readFileSync(f, "utf8")), mesa: M.mesa }, null, 1)); console.log("cardápio da mesa ok"); }
       if (SO.length) { for (const x of lista) fs.rmSync(path.join(pasta, x.nome + ".json"), { force: true }); console.log("== " + id + ": " + SO.join(", ")); continue; }
-      M.pergunta = F.pergunta; M.datas = DATAS(banco); fs.writeFileSync(path.join(pasta, "medidas.json"), JSON.stringify(M, null, 1)); for (const f of fs.readdirSync(pasta)) if (/\.json$/.test(f) && f !== "medidas.json") fs.unlinkSync(path.join(pasta, f));
+      M.pergunta = texto(F.pergunta); M.datas = Object.fromEntries(Object.entries(DATAS(banco)).map(([k, v]) => [k, texto(v)])); fs.writeFileSync(path.join(pasta, "medidas.json"), JSON.stringify(M, null, 1)); for (const f of fs.readdirSync(pasta)) if (/\.json$/.test(f) && f !== "medidas.json") fs.unlinkSync(path.join(pasta, f));
       if (!M.destino) falhas.push(id + ": não achei " + F.destino.acha[1]); if (!M.destino2) falhas.push(id + ": não achei " + (typeof F.destino2.acha === "function" ? F.destino2.acha(banco) : F.destino2.acha)[1]); console.log("== " + id + " | destino " + JSON.stringify(M.destino) + " | destino2 " + JSON.stringify(M.destino2) + " | resposta " + M.resposta.linhas.map((l) => l.t).join(" / ").slice(0, 400));
     }
-  } finally { await nav.close().catch(() => {}); }
+  } finally { await nav.close().catch(() => {}); relatorio(); }
   if (falhas.length) throw new Error(falhas.join("; "));
 })().catch((e) => { console.error("PAROU:", e.message); process.exitCode = 1; });

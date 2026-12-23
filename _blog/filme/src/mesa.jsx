@@ -1,7 +1,11 @@
+/** @jsxRuntime classic */
+/** @jsx cria */
+/** @jsxFrag React.Fragment */
 /* A primeira cena do filme de restaurante, do jeito que o cliente vive: a plaquinha na mesa, o celular enquadrando o QR Code, a leitura,
    o cardápio de verdade (telas mesa0 a mesa4, a página mesa.html do painel) e o pedido enviado. O celular funciona como uma lente: a tela
    mostra a mesma mesa que está atrás dele. Os tempos são em segundos do filme. */
 import React from "react";
+import { cria } from "./lingua.jsx";
 import { Img } from "remotion";
 import { arq, C, mix, mola, p, sai, seno, suave } from "./base.jsx";
 import { QR_PATH } from "./qr.js";

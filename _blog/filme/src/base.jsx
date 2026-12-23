@@ -42,7 +42,7 @@ export const Legenda = ({ t, de, ate, linhas, logo, alto }) => {
   const palavra = (w, i, cor) => { const k = p(t, de + 0.15 + n++ * 0.07, 0.75); return <span key={i} style={{ display: "inline-block", whiteSpace: "pre", color: cor, opacity: k, transform: `translateY(${(1 - k) * 34}px)` }}>{w + " "}</span>; };
   return <div style={{ position: "absolute", ...(alto ? { left: 84, top: 92, width: 920 } : { left: 100, top: 0, bottom: 0, width: 720 }), display: "flex", flexDirection: "column", justifyContent: "center", opacity: 1 - fim, transform: `translateY(${-fim * 26}px)` }}>
     {logo ? <Img src={arq(logo)} style={{ width: alto ? 72 : 88, height: alto ? 72 : 88, objectFit: "contain", objectPosition: "left", marginBottom: alto ? 22 : 34, opacity: p(t, de, 0.5), transform: `scale(${mix(0.6, 1, p(t, de, 0.6, mola))})`, transformOrigin: "0 50%" }} /> : null}
-    <div style={{ fontSize: alto ? 74 : 60, lineHeight: 1.14, fontWeight: 500 }}><div>{linhas[0].split(" ").map((w, i) => palavra(w, i, C.tinta))}</div><div>{linhas[1].split(" ").map((w, i) => palavra(w, i, C.ouro))}</div></div>
+    <div style={{ fontSize: Math.min(alto ? 74 : 60, (alto ? 1720 : 1400) / Math.max(...linhas.map((l) => l.length))), lineHeight: 1.14, fontWeight: 500 }}><div>{linhas[0].split(" ").map((w, i) => palavra(w, i, C.tinta))}</div><div>{linhas[1].split(" ").map((w, i) => palavra(w, i, C.ouro))}</div></div>
   </div>;
 };
 export const Certo = ({ cor = "#fff", k = 1, t = 24, e = 2.4 }) => <svg width={t} height={t} viewBox="0 0 24 24" fill="none" stroke={cor} strokeWidth={e} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.6 4.6L19 7.500" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - k} /></svg>;

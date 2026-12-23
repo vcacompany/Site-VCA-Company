@@ -4,8 +4,8 @@
    node fotografar.cjs crm chat   só as que têm o nome pedido
    O recorte e o webp que vai para /imagens/painel são feitos por recortar.cjs. */
 const p = require("puppeteer-core"), fs = require("fs"), path = require("path"), http = require("http"), { pathToFileURL } = require("url");
-const { montar, HORA } = require("./dados.cjs");
-const PAINEL = path.join(__dirname, "../painel-congelado/vercel"), SAIDA = path.join(__dirname, "../olhar/fotos"), RAIZ = path.join(__dirname, "../../..");
+const { montar, HORA } = require("./dados.cjs"), { LINGUA, EXTRAI, traduzir, texto, relatorio } = require("./traduz.cjs");
+const PAINEL = path.join(__dirname, "../painel-congelado/vercel"), SAIDA = EXTRAI ? EXTRAI + ".telas" : path.join(__dirname, "../olhar/fotos" + (LINGUA ? "-" + LINGUA : "")), RAIZ = path.join(__dirname, "../../..");
 const so = process.argv.slice(2), dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync(SAIDA, { recursive: true });
 process.env.SUPABASE_SERVICE_ROLE = "exemplo";
@@ -71,7 +71,7 @@ function completar(db) {
   [["Aluguel", "Estrutura", 3800, 5], ["Energia e internet", "Estrutura", 640, 8], ["Produtos e descartáveis", "Materiais", 1920, 9], ["Anúncios", "Marketing", 1450, 10], ["Contador", "Serviços", 690, 12]].forEach(([desc, cat, v, dia]) => { for (let m = 0; m < 4; m++) { const x = new Date(HORA("clinicas")); x.setDate(dia); x.setMonth(x.getMonth() - m); db.financial_records.push({ id: id(), ...C, type: "expense", patient: desc, description: desc, category: cat, service: cat, amount: v, pay_method: "Pix", installments: 1, status_label: "Pago", date: x.toISOString().slice(0, 10) }); } });
   const POST = [["Carrossel", "5 cuidados com a pele no verão", 1, "18:30"], ["Story", "Bastidores da sala nova", 0, "11:00"], ["Reels", "Como é a primeira consulta", 2, "12:00"], ["Story", "Pergunta da semana", 1, "11:00"], ["Carrossel", "O que comer antes do exame", 4, "18:30"], ["Feed", "Equipe completa na recepção", 5, "18:30"], ["Reels", "Três mitos sobre o peeling", 6, "12:00"], ["Story", "Agenda aberta de janeiro", 3, "11:00"]];
   // capa de exemplo de cada postagem: só o título sobre um degradê
-  const capa = (t, i) => { const [a, b] = [["#EBD08C", "#C2912C"], ["#FBF3DC", "#E3C069"], ["#2A2312", "#8A6A1C"], ["#F3DFA6", "#CA9E35"]][i % 4], esc = i % 4 === 2, l = []; t.split(" ").forEach((p) => { if (l.length && (l[l.length - 1] + " " + p).length < 13) l[l.length - 1] += " " + p; else l.push(p); });
+  const capa = (t, i) => { const [a, b] = [["#EBD08C", "#C2912C"], ["#FBF3DC", "#E3C069"], ["#2A2312", "#8A6A1C"], ["#F3DFA6", "#CA9E35"]][i % 4], esc = i % 4 === 2, l = []; texto(t).split(" ").forEach((p) => { if (l.length && (l[l.length - 1] + " " + p).length < 13) l[l.length - 1] += " " + p; else l.push(p); });
     return "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><circle cx="330" cy="90" r="120" fill="#fff" opacity=".12"/>' + l.map((x, j) => '<text x="34" y="' + (466 - (l.length - 1 - j) * 48) + '" font-family="Segoe UI,Arial" font-weight="700" font-size="42" fill="' + (esc ? "#FFE9C2" : "#22160A") + '">' + x + "</text>").join("") + "</svg>"); };
   db.content_calendar = POST.map(([format, title, n, h], i) => ({ capa_url: capa(title, i),  id: id(), ...C, kind: "conteudo", status: n === 0 ? "publicado" : "agendado", format, title, canal: "Instagram", legenda: "", event_date: d(n), event_time: h + ":00", created_at: new Date().toISOString() }));
 }
@@ -144,12 +144,12 @@ async function umNicho(nav, nicho, lista, { pasta = SAIDA, preparar } = {}) {
   } finally { srv.close(); srv.closeAllConnections && srv.closeAllConnections(); }
 }
 
-const abrir = () => p.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true, args: ["--force-color-profile=srgb", "--hide-scrollbars", "--mute-audio", "--lang=pt-BR"] });
+const abrir = () => p.launch({ executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", headless: true, args: ["--force-color-profile=srgb", "--hide-scrollbars", "--mute-audio", "--lang=pt-BR"] }).then(traduzir);
 module.exports = { umNicho, abrir, HORA };   // o fotos-filme.cjs usa as mesmas peças
 if (require.main === module) (async () => {
   const nav = await abrir();
   try {
     const lista = FOTOS.filter((f) => !so.length || so.includes(f.nome));
     for (const n of [...new Set(lista.map((f) => f.nicho))]) await umNicho(nav, n, lista.filter((f) => f.nicho === n));
-  } finally { await nav.close().catch(() => {}); }
+  } finally { await nav.close().catch(() => {}); relatorio(); }
 })().catch((e) => { console.error("PAROU:", e.message); process.exitCode = 1; });

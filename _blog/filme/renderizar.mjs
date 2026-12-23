@@ -45,10 +45,11 @@ const ids = so.length ? so : Object.keys(roteiros.FILMES).flatMap((id) => [id, i
 if (!ARTES) for (const id of ids) {   // "destino1" só existe quando algo entra na tela
   const f = path.join(TELAS, id, "medidas.json"), M = JSON.parse(fs.readFileSync(f, "utf8")), tem = fs.existsSync(path.join(TELAS, id, "destino1.png")), tem2 = fs.existsSync(path.join(TELAS, id, "destinoB1.png")); if (M.destino1 !== tem || M.destino2_1 !== tem2) fs.writeFileSync(f, JSON.stringify({ ...M, destino1: tem, destino2_1: tem2 }, null, 1));
 }
+const avisados = new Set(), avisa = (l) => { if (/^FALTA/.test(l.text) && !avisados.has(l.text)) { avisados.add(l.text); console.log(l.text); } };
 const serveUrl = await bundle({ entryPoint: path.join(AQUI, "src/index.jsx"), publicDir: TELAS, symlinkPublicDir: false });
 if (ARTES) {   // as páginas dos carrosséis, paradas
   const pasta = path.join(TELAS, "_artes"), puppeteerInstance = await openBrowser("chrome", { browserExecutable, chromeMode, chromiumOptions }), comum = { serveUrl, browserExecutable, chromeMode, chromiumOptions, puppeteerInstance }; fs.mkdirSync(pasta, { recursive: true });
-  try { for (const id of so.length ? so : Object.keys(roteiros.FILMES)) for (const n of [1, 2, 3]) await renderStill({ ...comum, composition: await selectComposition({ ...comum, id: `arte-${id}-${n}` }), output: path.join(pasta, `${id}-${n}.png`), imageFormat: "png", scale: 2 }); console.log("artes em " + pasta); }
+  try { for (const id of so.length ? so : Object.keys(roteiros.FILMES)) for (const n of [1, 2, 3]) await renderStill({ ...comum, composition: await selectComposition({ ...comum, id: `arte-${id}-${n}` }), output: path.join(pasta, `${id}-${n}.png`), imageFormat: "png", scale: 2, onBrowserLog: avisa }); console.log("artes em " + pasta); }
   finally { await puppeteerInstance.close({ silent: true }); fs.rmSync(serveUrl, { recursive: true, force: true }); } process.exit(0);
 }
 const P = olhar || trecho ? 1 : 3, falhas = []; let fila = ids.flatMap((id) => Array.from({ length: P }, (_, n) => ({ id, n })));
@@ -93,7 +94,7 @@ async function trabalha() {
   const puppeteerInstance = await openBrowser("chrome", { browserExecutable, chromeMode, chromiumOptions }), comum = { serveUrl, browserExecutable, chromeMode, chromiumOptions, puppeteerInstance };
   try { for (let vez; (vez = fila.shift());) { const { id, n } = vez;
     const c = await selectComposition({ ...comum, id, inputProps: { id: id.replace("-alto", ""), alto: id.endsWith("-alto") } }), composition = QPS === c.fps ? c : { ...c, fps: QPS, durationInFrames: Math.round((c.durationInFrames / c.fps) * QPS) }, inputProps = c.props;
-    if (olhar) { for (const s of olhar) await renderStill({ ...comum, composition, inputProps, frame: Math.min(composition.durationInFrames - 1, Math.round(s * composition.fps)), output: path.join(SAIDA, `${id}-${String(s).padStart(5, "0")}.jpeg`), imageFormat: "jpeg", jpegQuality: 88, scale: +(process.env.ESCALA || 1) }); console.log(id + ": " + olhar.length + " quadros"); continue; }
+    if (olhar) { for (const s of olhar) await renderStill({ ...comum, composition, inputProps, frame: Math.min(composition.durationInFrames - 1, Math.round(s * composition.fps)), onBrowserLog: avisa, output: path.join(SAIDA, `${id}-${String(s).padStart(5, "0")}.jpeg`), imageFormat: "jpeg", jpegQuality: 88, scale: +(process.env.ESCALA || 1) }); console.log(id + ": " + olhar.length + " quadros"); continue; }
     quadros[id] = [composition.durationInFrames, composition.fps]; await folga();
     const t0 = Date.now(), N = composition.durationInFrames, parte = path.join(SAIDA, trecho ? id + "-trecho.mp4" : `${id}-p${n}-parte.mp4`), frameRange = trecho ? trecho.map((s, i) => Math.round(s * composition.fps) - i) : [Math.round((n / P) * N), Math.round(((n + 1) / P) * N) - 1];
     if (!trecho && vale(id, nomePedaco(id, n))) { console.log(`${id}: pedaço ${n + 1} já estava pronto`); await emenda(id); continue; }

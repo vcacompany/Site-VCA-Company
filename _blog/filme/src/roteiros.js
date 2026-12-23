@@ -86,3 +86,6 @@ export const FILMES = {
     post: { legenda: "Tricô, linho e peças leves. Venha provar ou peça pelo WhatsApp.", curtidas: 351 },
   },
 };
+/* inglês e espanhol: <id>-en e <id>-es, com as telas em telas/<id>-en e os vídeos em /midia/<id>-en. base = o filme em português de onde vêm cores, artes e tempos */
+import { EN, ES } from "./roteiros-linguas.js";
+for (const [lingua, textos] of Object.entries({ en: EN, es: ES })) for (const [id, { legenda, ...x }] of Object.entries(textos)) FILMES[id + "-" + lingua] = { ...FILMES[id], ...x, base: id, lingua, post: { ...FILMES[id].post, legenda } };

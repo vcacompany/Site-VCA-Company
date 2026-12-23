@@ -3,7 +3,8 @@
    node recortar.cjs   ·   medidas em pixels de tela (a foto tem o dobro) */
 const path = require("path"), fs = require("fs"), cp = require("child_process");
 const FF = "C:/Users/joaonardezz/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-9.0.2-full_build/bin/ffmpeg.exe";
-const F = path.join(__dirname, "../olhar/fotos"), S = path.join(__dirname, "../../../imagens/painel"); fs.mkdirSync(S, { recursive: true });
+const LG = process.env.LINGUA ? "-" + process.env.LINGUA : "";   // LINGUA=en: as fotos dessa língua, em /imagens/painel/en (só as das páginas de automações)
+const F = path.join(__dirname, "../olhar/fotos" + LG), S = path.join(__dirname, "../../../imagens/painel", LG.slice(1)); fs.mkdirSync(S, { recursive: true });
 const ff = (...a) => cp.execFileSync(FF, ["-y", "-v", "error", ...a], { stdio: "inherit" }), w = (n) => path.join(S, n + ".webp"), f = (n) => path.join(F, n + ".png");
 const SO = process.argv[2];
 if (!SO) {
@@ -23,6 +24,7 @@ const R = [
 ];
 for (const [n, de, x, y, l, a] of R) ff("-i", f(de), "-vf", `crop=${l * 2}:${a * 2}:${x * 2}:${y * 2}${l > 760 ? ",scale=1400:-2:flags=lanczos" : ""}`, "-frames:v", "1", "-quality", "84", w(n));
 }
+if (LG) process.exit(0);   // as páginas de nicho só existem em português
 // as telas das páginas de nicho, em /imagens/nichos
 const N = path.join(S, "../nichos"); fs.mkdirSync(N, { recursive: true });
 const RN = [

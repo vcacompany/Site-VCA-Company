@@ -1,6 +1,8 @@
 ---
 slug: meta-limita-ia-sem-aviso-no-instagram-e-facebook
 titulo: Meta limita alcance de posts de IA sem aviso no Instagram e Facebook
+titulo_en: Meta limits the reach of unlabeled AI posts on Instagram and Facebook
+titulo_es: Meta limita el alcance de las publicaciones con IA sin aviso en Instagram y Facebook
 titulo_seo: Meta limita IA sem aviso no Instagram e Facebook
 descricao: Entenda as novas regras da Meta para posts feitos com inteligência artificial e como pequenos negócios devem identificar o conteúdo para não perder alcance.
 resumo: A Meta começou a limitar a recomendação de posts realistas criados por IA sem aviso; saiba como adaptar seus anúncios e conteúdos.

@@ -1,6 +1,8 @@
 ---
 slug: google-ads-reajuste-e-tributos-em-2027
 titulo: Google anuncia reajuste de 2,9% no Google Ads e YouTube para 2027: o que muda para quem anuncia
+titulo_en: Google announces a 2.9% price increase for Google Ads and YouTube in 2027: what changes for advertisers
+titulo_es: Google anuncia un aumento del 2,9% en Google Ads y YouTube para 2027: qué cambia para quien anuncia
 titulo_seo: Google Ads: reajuste e tributos em 2027
 descricao: Google sobe preços do Ads e YouTube em 2,9% em 2027. CBS e IBS podem levar alta total a quase 15%. Veja o que muda para pequenos negócios.
 resumo: Google vai reajustar preços do Google Ads e YouTube em 2,9% em 2027, com repasse da CBS podendo levar o aumento total a quase 15% para quem não tem crédito tributário.

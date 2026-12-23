@@ -1,6 +1,6 @@
 /* Textos do site em espanhol. Mesma forma de pt.mjs (o gerador confere campo por campo e para se faltar algum).
    Não vai data-ed aqui: o que o João edita no painel vale só para o português.
-   As telas do sistema são em português, e isso está dito em "telaReal", na pergunta frequente e na conversa. */
+   As telas e os filmes do site estão traduzidos (à mão), mas o sistema dos clientes ainda é em português, e isso está dito em "telaReal", na pergunta frequente e na conversa. */
 export default {
   lang: "es", og: "es_ES", cod: "es", sigla: "ES", nome: "Español", base: "/es",
   rotas: { inicio: "/es", automacoes: "/es/automatizaciones", solucoes: "/es/soluciones", planos: "/es/planes", sobre: "/es/nosotros" },
@@ -9,7 +9,7 @@ export default {
     pular: "Ir al contenido", inicio: "Inicio", voceEsta: "Estás en", abrirMenu: "Abrir el menú", fecharMenu: "Cerrar el menú",
     tema: "Cambiar entre claro y oscuro", lingua: "Elegir el idioma", login: "Login", breve: "Próximamente", exemplo: "Ejemplo",
     falar: "Contáctanos", especialista: "Hablar con un especialista", falarCom: "Habla con VCA", especialistaFoto: "Mascota de VCA Company, un personaje de pelo rizado y camiseta blanca, con los brazos cruzados", verAutomacao: "Ver cómo funciona", verTodas: "Ver todas",
-    anterior: "Anterior", proximo: "Siguiente", ferramentas: "Herramientas", telaReal: "Pantalla real del sistema de VCA, con empresa y datos de ejemplo. La interfaz está en portugués.",
+    anterior: "Anterior", proximo: "Siguiente", ferramentas: "Herramientas", telaReal: "Pantalla del sistema de VCA traducida para esta página, con empresa y datos de ejemplo. Hoy el sistema en sí funciona en portugués.",
     whatsapp: "Prefiero hablar por WhatsApp", soPt: "en portugués", pausar: "Pausar el video", tocar: "Reproducir el video",
   },
   menu: { automacoes: "Automatizaciones", solucoes: "Soluciones", planos: "Planes", sobre: "Nosotros", blog: "Blog", todas: "Ver todas las automatizaciones" },
@@ -78,7 +78,7 @@ export default {
     titulo: "Preguntas frecuentes",
     itens: [
       ["¿Cuánto cuesta?", "Depende de lo que tu empresa necesita. En el diagnóstico gratuito entendemos la operación y, con eso, recibes la propuesta con el valor y lo que incluye."],
-      ["¿El sistema está en español?", "Todavía no. Hoy las pantallas del sistema están en portugués. El sitio y la primera conversación están en español, y en la reunión vemos si le sirve a tu equipo."],
+      ["¿El sistema está en español?", "Todavía no. Las pantallas y los videos de este sitio están traducidos para que los entiendas, pero hoy el sistema en sí funciona en portugués. El sitio y la primera conversación están en español, y en la reunión vemos si le sirve a tu equipo."],
       ["¿Necesito saber de tecnología?", "No. VCA se ocupa de la creación, las integraciones y el mantenimiento, y capacita a tu equipo para el día a día."],
       ["¿En cuánto tiempo empiezo a usarlo?", "Las primeras automatizaciones entran en marcha en las primeras semanas. El plazo completo depende del proyecto y se define después del diagnóstico."],
       ["¿Tengo que cambiar las herramientas que ya uso?", "No necesariamente. En el diagnóstico vemos lo que ya usas e integramos lo que tenga sentido. Cuando se puede, también traemos tus contactos y planillas."],

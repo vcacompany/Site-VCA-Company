@@ -1,6 +1,6 @@
 /* Textos do site em inglês. Mesma forma de pt.mjs (o gerador confere campo por campo e para se faltar algum).
    Não vai data-ed aqui: o que o João edita no painel vale só para o português.
-   As telas do sistema são em português, e isso está dito em "telaReal", na pergunta frequente e na conversa. */
+   As telas e os filmes do site estão traduzidos (à mão), mas o sistema dos clientes ainda é em português, e isso está dito em "telaReal", na pergunta frequente e na conversa. */
 export default {
   lang: "en", og: "en_US", cod: "en", sigla: "EN", nome: "English", base: "/en",
   rotas: { inicio: "/en", automacoes: "/en/automations", solucoes: "/en/solutions", planos: "/en/plans", sobre: "/en/about" },
@@ -9,7 +9,7 @@ export default {
     pular: "Skip to content", inicio: "Home", voceEsta: "You are here", abrirMenu: "Open menu", fecharMenu: "Close menu",
     tema: "Switch between light and dark", lingua: "Choose the language", login: "Login", breve: "Coming soon", exemplo: "Example",
     falar: "Talk to us", especialista: "Talk to a specialist", falarCom: "Talk to VCA", especialistaFoto: "VCA Company mascot, a cartoon character with curly hair and a white t-shirt, arms crossed", verAutomacao: "See how it works", verTodas: "See all",
-    anterior: "Previous", proximo: "Next", ferramentas: "Tools", telaReal: "Real VCA system screen, with a sample company and sample data. The interface is in Portuguese.",
+    anterior: "Previous", proximo: "Next", ferramentas: "Tools", telaReal: "VCA system screen translated for this page, with a sample company and sample data. Today the system itself runs in Portuguese.",
     whatsapp: "I'd rather use WhatsApp", soPt: "in Portuguese", pausar: "Pause the video", tocar: "Play the video",
   },
   menu: { automacoes: "Automations", solucoes: "Solutions", planos: "Plans", sobre: "About us", blog: "Blog", todas: "See all automations" },
@@ -78,7 +78,7 @@ export default {
     titulo: "Frequently asked questions",
     itens: [
       ["How much does it cost?", "It depends on what your company needs. In the free assessment we understand your operation, and then you get a proposal with the price and what is included."],
-      ["Is the system available in English?", "Not yet. Today the system's screens are in Portuguese. The website and the first conversation are available in English, and in the meeting we confirm whether it fits your team."],
+      ["Is the system available in English?", "Not yet. The screens and videos on this site are translated so you can follow along, but today the system itself runs in Portuguese. The website and the first conversation are available in English, and in the meeting we confirm whether it fits your team."],
       ["Do I need to understand technology?", "No. VCA takes care of the build, the integrations and the maintenance, and trains your team for daily use."],
       ["How soon can I start using it?", "The first automations go live in the first weeks. The full schedule depends on the project and is set after the assessment."],
       ["Do I have to replace the tools I already use?", "Not necessarily. In the assessment we map what you already use and integrate what makes sense. When possible, we also bring in your contacts and spreadsheets."],

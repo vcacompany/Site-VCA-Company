@@ -110,11 +110,12 @@ const setas = (T, alvo) => `<div class="setas" data-setas="${alvo}"><button type
 export function cabeca(T, { titulo, descricao, url, versoes = null, imagem = ogDe(T), tipo = "website", extra = [], conteudo = false, indexar = true }) {
   const abs = absoluto(url);
   return `<!DOCTYPE html>
-<html lang="${T.lang}" data-cod="${T.cod}">
+<html lang="${T.lang}" data-cod="${T.cod}" translate="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' data:; media-src 'self' https:; object-src 'none'; base-uri 'self'">
+    <meta name="google" content="notranslate">
     <title>${esc(titulo)}</title>
     <meta name="description" content="${esc(descricao)}">
     <meta name="robots" content="${indexar ? "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" : "noindex"}">
@@ -294,7 +295,7 @@ const ORG_COMPLETA = {
   sameAs: [INSTA, LINKEDIN],
 };
 /* um artigo em destaque (início e lista do blog): o primeiro é grande, os outros dois ficam ao lado */
-export const destaque = (T, p) => { const so = T.cod === "pt" ? "" : ' hreflang="pt-BR" lang="pt-BR"'; return `<a class="pt-c" href="/blog/${p.slug}"${so}><span class="pt-img">${p.capa ? img(p.capa, "") : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span><span class="pt-d"><span class="etiqueta">${esc(p.categoria)}</span><time datetime="${p.data}" lang="${T.lang}">${esc(dataLonga(T, p.data))}</time></span><b>${esc(p.titulo)}</b></a>`; };
+export const destaque = (T, p) => { const so = T.cod === "pt" ? "" : ' hreflang="pt-BR"'; return `<a class="pt-c" href="/blog/${p.slug}"${so}><span class="pt-img">${p.capa ? img(p.capa, "") : `<span class="sem-foto" aria-hidden="true">${esc(p.categoria)}</span>`}</span><span class="pt-d"><span class="etiqueta">${esc(p.categoria)}</span><time datetime="${p.data}" lang="${T.lang}">${esc(dataLonga(T, p.data))}</time></span><b>${esc(p.titulo)}</b></a>`; };
 export function paginaInicio(T, posts) {
   const H = T.hero, A = T.automSec, V = T.videos, I = T.integra, M = T.metodo;
   const ld = [jsonLd({ "@context": "https://schema.org", "@graph": [
@@ -303,7 +304,7 @@ export function paginaInicio(T, posts) {
     { "@type": "FAQPage", "@id": absoluto(T.rotas.inicio) + "#faq", inLanguage: T.lang, mainEntity: pergLd(T.faq.itens) },
   ] })];
   const post = (p) => destaque(T, p);
-  const automacao = (id, i) => { const a = T.automacoes.lista[id], [x, y] = RECORTES[id]; return `<li class="au-item${i ? "" : " on"}"><h3><button type="button" class="au-bt" id="au-bt-${id}" aria-expanded="${!i}" aria-controls="au-${id}">${ic(ICONE[id])}${esc(a.nome)}<span class="mais" aria-hidden="true"></span></button></h3><div class="au-abre" id="au-${id}" role="region" aria-labelledby="au-bt-${id}"><div><p>${esc(a.frase)}</p><a class="seta" href="${rota(T, "automacoes", id)}">${esc(T.geral.verAutomacao)}<span class="so-leitor">: ${esc(a.nome)}</span>${ic("seta")}</a></div></div><div class="au-tela">${[x, y].map((n, j) => img(`/imagens/painel/${n}.webp`, j ? "" : `${a.nome}: ${T.geral.telaReal}`, { escala: 2 })).join("")}</div></li>`; };
+  const automacao = (id, i) => { const a = T.automacoes.lista[id], [x, y] = RECORTES[id]; return `<li class="au-item${i ? "" : " on"}"><h3><button type="button" class="au-bt" id="au-bt-${id}" aria-expanded="${!i}" aria-controls="au-${id}">${ic(ICONE[id])}${esc(a.nome)}<span class="mais" aria-hidden="true"></span></button></h3><div class="au-abre" id="au-${id}" role="region" aria-labelledby="au-bt-${id}"><div><p>${esc(a.frase)}</p><a class="seta" href="${rota(T, "automacoes", id)}">${esc(T.geral.verAutomacao)}<span class="so-leitor">: ${esc(a.nome)}</span>${ic("seta")}</a></div></div><div class="au-tela">${[x, y].map((n, j) => img(telaDe(T, n), j ? "" : `${a.nome}: ${T.geral.telaReal}`, { escala: 2 })).join("")}</div></li>`; };
   const corpo = `<section class="hero" id="home">
     <div class="cx hero-txt">
         <h1 class="h1"><span${ed(T, "hero.titulo", H.titulo)}>${esc(H.titulo)}</span> <span${ed(T, "hero.destaque", H.destaque)}>${esc(H.destaque)}</span></h1>
@@ -334,7 +335,7 @@ ${secSeguranca(T)}
 ${secPlanos(T)}
 
 <section class="sec" id="blog"><div class="cx"><div class="sec-cab"><div><h2 class="h2">${esc(T.blog.titulo)}</h2>${T.blog.nota ? `<p class="sub">${esc(T.blog.nota)}</p>` : ""}</div><a class="seta" href="/blog">${esc(T.blog.todos)}${ic("seta")}</a></div>
-<div class="posts">${posts.slice(0, 3).map(post).join("\n")}</div></div></section>
+<div class="posts">${postsDe(T, posts).slice(0, 3).map(post).join("\n")}</div></div></section>
 
 ${secFaq(T, T.faq.titulo, T.faq.itens)}
 
@@ -356,6 +357,12 @@ ${secFinal(T)}`;
   return pagina(T, { chave: "automacoes", seo: T.seo.automacoes, corpo, ld, ativo: "automacoes" });
 }
 
+/* a foto do painel na língua da página: /imagens/painel/en e /es (gravador, com LINGUA=en e LINGUA=es) */
+function telaDe(T, n) { return `/imagens/painel/${T.cod === "pt" ? "" : T.cod + "/"}${n}.webp`; }
+/* o blog é em português: no início em inglês e em espanhol entram só os artigos com titulo_en e titulo_es no cabeçalho */
+const CATEGORIAS = { "Notícias": { en: "News", es: "Noticias" } };
+function postsDe(T, posts) { return T.cod === "pt" ? posts : posts.filter((p) => p["titulo_" + T.cod]).map((p) => ({ ...p, titulo: p["titulo_" + T.cod], categoria: (CATEGORIAS[p.categoria] || {})[T.cod] || p.categoria })); }
+
 /* a tela grande do topo e o recorte de cada bloco. O número é a escala do recorte (2 = feito no dobro do tamanho) */
 const TELAS = {
   atendimento: ["chat", ["r-conversa", 2], ["r-marcou", 2], ["r-lista", 2]],
@@ -368,11 +375,11 @@ const TELAS = {
 };
 export function paginaAutomacao(T, id) {
   const A = T.automacoes, a = A.lista[id], url = rota(T, "automacoes", id), [grande, ...recortes] = TELAS[id];
-  const ld = [jsonLd({ "@context": "https://schema.org", "@type": "Service", "@id": absoluto(url) + "#servico", name: a.titulo, serviceType: a.nome, description: a.sub, url: absoluto(url), provider: { "@id": SITE + "/#organizacao" }, image: `${SITE}/imagens/painel/${grande}.webp` }), migalhas(T, [[T.menu.automacoes, rota(T, "automacoes")], [a.nome, url]]), faqLd(a.faq)];
-  const bloco = ([t, p], i) => `<div class="ap-bloco${larguraBloco(i, a.blocos.length)} rv"><div class="ap-bl-txt"><h2>${esc(t)}</h2><p>${esc(p)}</p></div><div class="ap-bl-img">${img(`/imagens/painel/${recortes[i][0]}.webp`, t, { escala: recortes[i][1] })}</div></div>`;
+  const ld = [jsonLd({ "@context": "https://schema.org", "@type": "Service", "@id": absoluto(url) + "#servico", name: a.titulo, serviceType: a.nome, description: a.sub, url: absoluto(url), provider: { "@id": SITE + "/#organizacao" }, image: SITE + telaDe(T, grande) }), migalhas(T, [[T.menu.automacoes, rota(T, "automacoes")], [a.nome, url]]), faqLd(a.faq)];
+  const bloco = ([t, p], i) => `<div class="ap-bloco${larguraBloco(i, a.blocos.length)} rv"><div class="ap-bl-txt"><h2>${esc(t)}</h2><p>${esc(p)}</p></div><div class="ap-bl-img">${img(telaDe(T, recortes[i][0]), t, { escala: recortes[i][1] })}</div></div>`;
   const corpo = `<section class="pag"><div class="cx"><div class="pag-cab"><nav class="trilha" aria-label="${esc(T.geral.voceEsta)}"><a href="${T.rotas.inicio}">${esc(T.geral.inicio)}</a><span aria-hidden="true">/</span><a href="${rota(T, "automacoes")}">${esc(T.menu.automacoes)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(a.nome)}</span></nav>
 <span class="ap-ic">${ic(ICONE[id])}</span><h1 class="h1">${esc(a.titulo)}</h1><p class="sub">${esc(a.sub)}</p>${btGrande(T, T.geral.especialista, { automacao: id })}</div>
-<div class="ap-janela">${img(`/imagens/painel/${grande}.webp`, `${a.nome}: ${T.geral.telaReal}`, { cedo: true })}</div>
+<div class="ap-janela">${img(telaDe(T, grande), `${a.nome}: ${T.geral.telaReal}`, { cedo: true })}</div>
 <p class="tela-nota">${esc(T.geral.telaReal)}</p>
 <ul class="ap-pontos">${a.cartoes.map(([i, t]) => `<li>${ic(i)}${esc(t)}</li>`).join("")}</ul></div></section>
 <section class="cx ap-blocos">${a.blocos.map(bloco).join("\n")}</section>

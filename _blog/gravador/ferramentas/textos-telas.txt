@@ -1,0 +1,1126 @@
+Helena|=|=
+, Helena|=|=
+na etapa em que estão no CRM|by their stage in the CRM|según su etapa en el CRM
+, na etapa em que estão no CRM|, by their stage in the CRM|, según su etapa en el CRM
+; R$ # de honorários a receber.|; $# in fees to receive.|; $# de honorarios por cobrar.
+; tracejado é previsão.|; dashed is forecast.|; punteado es previsión.
+: # pedidos, R$ #|: # orders, $#|: # pedidos, $#
+: comissionamento, previsão #|: commissioning, due #|: puesta en marcha, previsto #
+: entradas|: income|: ingresos
+: execução, previsão #|: execution, due #|: ejecución, previsto #
+: na concessionária, previsão #|: at the utility, due #|: en la distribuidora, previsto #
+: projeto, previsão #|: design, due #|: proyecto, previsto #
+: projeto, previsão # (em atraso)|: design, due # (late)|: proyecto, previsto # (atrasada)
+· # vencida(s)|· # overdue|· # vencida(s)
+· Acessórios|· Accessories|· Accesorios
+Atendimento|Service|Atención
+Audiência|Hearing|Audiencia
+Avaliação|Assessment|Evaluación
+Bebidas|Drinks|Bebidas
+Bloco B|Block B|Bloque B
+Cabine e sala elétrica|Switchroom and electrical room|Cabina y sala eléctrica
+Cabine primária|Primary switchroom|Cabina primaria
+Cabine primária # kVA|Primary switchroom # kVA|Cabina primaria # kVA
+Carrossel|Carousel|Carrusel
+Carrosséis|Carousels|Carruseles
+Casamento|Wedding|Boda
+Clínica Bella Vita|Bella Vita Clinic|=
+Cobertura e descidas|Roof and down conductors|Cubierta y bajantes
+concluído|done|terminado
+Consulta|Consultation|=
+Degustação|Tasting|Degustación
+Depilação a laser|Laser hair removal|Depilación láser
+Drenagem linfática|Lymphatic drainage|Drenaje linfático
+Evento corporativo|Corporate event|=
+Feed|=|=
+Festa de # anos|#th birthday party|Fiesta de # años
+Formatura|Graduation|Graduación
+fundo de troco|cash float|fondo de caja
+Galpão dos fornos|Furnace building|Nave de los hornos
+Galpões # e #|Warehouses # and #|Naves # y #
+Limpeza de pele|Facial cleansing|Limpieza facial
+Lumière Estética|Lumière Aesthetics|=
+Malha da subestação|Substation grid|Malla de la subestación
+Massagem modeladora|Body sculpting massage|Masaje modelador
+Massas|Pasta|Pastas
+Microagulhamento|Microneedling|Microagujas
+Modelo Contabilidade|Model Accounting|Modelo Contabilidad
+Modelo Engenharia Elétrica|Model Electrical Engineering|Modelo Ingeniería Eléctrica
+Modelo Engenharia|Model Engineering|Modelo Ingeniería
+Moreira & Lima Advocacia|Moreira & Lima Law|Moreira & Lima Abogados
+Cantina Modelo|=|=
+Boutique Modelo|=|=
+Villa Aurora Eventos|Villa Aurora Events|=
+Sua marca|Your brand|Tu marca
+Bella Vita|=|=
+VCA Company|=|=
+Pacote # sessões|#-session package|Paquete de # sesiones
+Pacote de #|Package of #|Paquete de #
+Painéis da produção|Production panels|Tableros de producción
+Peeling|=|=
+Plano nutricional|Nutrition plan|Plan nutricional
+Pratos|Main dishes|Platos
+Prédio principal|Main building|Edificio principal
+Primeiro contato|First contact|Primer contacto
+Quadro de entrada|Entrance panel|Tablero de entrada
+Quadros do térreo|Ground floor panels|Tableros de planta baja
+Reels|=|=
+Story|=|Historia
+Stories|=|Historias
+Stories de todo dia|Daily stories|Historias de cada día
+resultado|result|resultado
+Resultado|Result|=
+Retorno|Follow-up visit|Control
+Reunião com cliente|Client meeting|Reunión con cliente
+Roupas|Clothing|Ropa
+saídas|expenses|egresos
+Visita ao espaço|Venue visit|Visita al espacio
+Falência|Bankruptcy|Quiebra
+Federal/INSS|=|=
+FGTS|=|=
+ICMS|=|=
+ICMS Dív. Ativa|ICMS debt|ICMS deuda
+JUCESP|=|=
+Justiça Federal|Federal Court|Justicia Federal
+Municipal ISS|=|=
+Trabalhista|Labor|Laboral
+#: # × Lasanha da casa|=|=
+# × Lasanha da casa|# × House lasagna|# × Lasaña de la casa
+# às #|# to #|# a #
+# atendimentos|# appointments|# atenciones
+# clientes|# clients|=
+# clientes ativos|# active clients|# clientes activos
+# contatos|# contacts|# contactos
+# convidados|# guests|# invitados
+# cuidados com a pele no verão|# summer skin care tips|# cuidados de la piel en verano
+# de #|# of #|=
+# de|# of|=
+# dias|# days|# días
+# dia|# day|# día
+# em # dias|# in # days|# en # días
+# fechados|# closed|# cerrados
+# item|=|# ítem
+# itens|# items|# ítems
+# leads|=|=
+# mil|#k|=
+# min|=|=
+# no total|# in total|# en total
+# novos|# new|# nuevos
+# pagamentos|# payments|# pagos
+# para hoje|# for today|# para hoy
+# peças chegaram no mínimo|# items hit the minimum|# prendas llegaron al mínimo
+# pela IA|# by AI|# por la IA
+# pessoas|# people|# personas
+# processos ativos|# active cases|# procesos activos
+# serviços, lançado pela IA|# jobs, logged by AI|# servicios, registrados por la IA
+# vencidas|# expired|=
+# vendas|# sales|# ventas
+# peça(s)|# item(s)|# prenda(s)
+ticket R$ #|average $#|ticket $#
+#% das vendas|#% of sales|#% de las ventas
+#ª Vara Cível|Civil Court #|Juzgado Civil #
+#ª Vara de Família|Family Court #|Juzgado de Familia #
+#ª Vara do Trabalho|Labor Court #|Juzgado Laboral #
+#º semestre de #|half #, #|semestre # de #
+% recebido|% received|% cobrado
+% vs. mês anterior|% vs. last month|% vs. mes anterior
++ Outra pessoa|+ Another person|+ Otra persona
+A massa do dia|Pasta of the day|La pasta del día
+a pagar no prazo|due on time|por pagar a tiempo
+A receber|To receive|Por cobrar
+a taxa de serviço é de cada um|each person pays their own service charge|cada uno paga su servicio
+Abrir|Open|=
+Abrir as mesas|Open tables|Abrir las mesas
+Abrir atividades|Open activities|Abrir actividades
+abrir e lançar pedidos|open and enter orders|abrir y cargar pedidos
+Abrir o quadro|Open the board|Abrir el tablero
+Abrir planilha (#)|Open spreadsheet (#)|Abrir planilla (#)
+abrir, sangria e fechar|open, withdraw and close|abrir, retirar y cerrar
+Acessórios|Accessories|Accesorios
+Acompanhamento|Follow-up|Seguimiento
+Adicionar uma atividade de hoje|Add an activity for today|Agregar una actividad de hoy
+Advogado|Lawyer|Abogado
+Agenda|Calendar|=
+Agenda aberta de janeiro|January calendar open|Agenda abierta de enero
+Agendado|Scheduled|=
+Agendado no CRM|Scheduled in the CRM|Agendado en el CRM
+Agendamentos pela IA|Bookings by AI|Citas por la IA
+Agora no salão|In the dining room now|Ahora en el salón
+Água com gás|Sparkling water|Agua con gas
+Aguardando|Waiting|En espera
+Aguardando validação|Awaiting validation|Esperando validación
+Ajustes|Settings|=
+Ajustes da IA|AI settings|Ajustes de la IA
+Alegações finais|Closing arguments|Alegatos finales
+Almoxarifado|Storeroom|Almacén
+amanhã|tomorrow|mañana
+Amanhã|Tomorrow|Mañana
+Análise da IA|AI analysis|Análisis de la IA
+Aniversariantes do mês|Birthdays this month|Cumpleaños del mes
+Ano|Year|Año
+Antes do exame|Before the exam|Antes del examen
+Aposentadoria|Retirement|Jubilación
+Área|Area|=
+causa|claim|causa
+Arquivo|File|Archivo
+As quatro etapas|The four steps|Las cuatro etapas
+Assinatura|Subscription|Suscripción
+Assinaturas|Subscriptions|Suscripciones
+Assistente|Assistant|Asistente
+Assumir conversa|Take over|Tomar la conversación
+atenção|attention|atención
+Atend. WhatsApp|WhatsApp service|Atención WhatsApp
+Atendimentos|Appointments|Atenciones
+Atendimentos via WhatsApp|WhatsApp conversations|Atenciones por WhatsApp
+ATIVA|ACTIVE|ACTIVA
+Atividades|Activities|Actividades
+Ativos|Active|Activos
+Atualizada / em dia|Updated / on time|Actualizada / al día
+Fórum|Courthouse|Juzgado
+Audiência de conciliação|Conciliation hearing|Audiencia de conciliación
+Audiência de instrução|Evidentiary hearing|Audiencia de prueba
+Audiências|Hearings|Audiencias
+Audiências marcadas|Hearings scheduled|Audiencias fijadas
+automático|automatic|automático
+Auxílio por incapacidade|Disability benefit|Subsidio por incapacidad
+Avaliação agendada|Assessment booked|Evaluación agendada
+Avaliação com a nutricionista|Nutritionist assessment|Evaluación con la nutricionista
+avisar o cliente|notify the client|avisar al cliente
+Bar|=|=
+Bastidores da sala nova|Behind the new room|Detrás de la sala nueva
+Batata frita|French fries|Papas fritas
+Bebidas mais vendidas hoje|Best-selling drinks today|Bebidas más vendidas hoy
+Bem-vindo, janeiro|Welcome, January|Bienvenido, enero
+Blazer alfaiataria|Tailored blazer|Blazer sastre
+Bloqueios|Blocked times|Bloqueos
+Bloqueios de agenda|Blocked calendar times|Bloqueos de agenda
+Blusa de tricô|Knit top|Blusa tejida
+Boa noite|Good evening|Buenas noches
+Boa tarde|Good afternoon|Buenas tardes
+Bom dia|Good morning|Buenos días
+Bolinho de bacalhau|Cod fritters|Croquetas de bacalao
+Bolsa de ombro|Shoulder bag|Bolso de hombro
+Buscar arquivo…|Search file…|Buscar archivo…
+Buscar cliente|Search client|=
+Buscar cliente, local ou ART|Search client, site or permit|Buscar cliente, lugar o permiso
+Buscar clientes...|Search clients...|=
+Buscar conversa|Search conversation|Buscar conversación
+Buscar nome ou número|Search name or number|Buscar nombre o número
+Buscar...|Search...|=
+Caio e Igor|Caio and Igor|Caio e Igor
+Bruno e Caio|Bruno and Caio|Bruno y Caio
+Otávio e Igor|Otávio and Igor|Otávio e Igor
+Larissa e Pedro|Larissa and Pedro|Larissa y Pedro
+Caixa|Cash register|Caja
+Caixa aberto|Register open|Caja abierta
+dia inteiro|all day|todo el día
+Caixa inteiro|Whole register|Caja completa
+Caixas anteriores|Previous registers|Cajas anteriores
+Calabresa acebolada|Sausage with onions|Chorizo con cebolla
+Calça pantalona|Wide-leg pants|Pantalón palazzo
+Calcular prazo|Calculate deadline|Calcular plazo
+Calendários|Calendars|Calendarios
+Câmeras|Cameras|Cámaras
+Camisa de linho|Linen shirt|Camisa de lino
+Campanhas com mais investimento|Campaigns with the highest spend|Campañas con mayor inversión
+campeão de vendas|best seller|el más vendido
+canal que mais traz|top channel|canal que más trae
+Canal que mais traz|Top channel|Canal que más trae
+Canceladas|Canceled|=
+Cardápio|Menu|Menú
+Cardápios de #|# menus|Menús de #
+Carros|Cars|Autos
+Casamento ao ar livre|Outdoor wedding|Boda al aire libre
+Catálogo|Catalog|=
+Categoria|Category|Categoría
+Certidões de dezembro/#:|December # certificates:|Certificados de diciembre/#:
+Certidões|Certificates|Certificados
+Certidões dos clientes|Client certificates|Certificados de los clientes
+Chamar o garçom|Call the waiter|Llamar al mesero
+Chame no WhatsApp|Message us on WhatsApp|Escribe por WhatsApp
+Chat|=|=
+Chegou a nova coleção|The new collection is here|Llegó la nueva colección
+Chegue # minutos antes|Arrive # minutes early|Llega # minutos antes
+Chopp # ml|Draft beer # ml|Cerveza tirada # ml
+Cinto caramelo|Caramel belt|Cinturón caramelo
+Citação|Service of process|Notificación
+Cível|Civil|Civil
+guias|payment forms|guías
+impostos|taxes|impuestos
+de pagamento pendentes|pending|de pago pendientes
+Cliente|Client|=
+Clientes|Clients|=
+Clientes ativos|Active clients|Clientes activos
+Clientes da contabilidade|Accounting clients|Clientes del estudio
+Clientes do Escritório|Firm's clients|Clientes del estudio
+clientes pagantes|paying clients|clientes que pagan
+Clínica|Clinic|=
+Cliques|Clicks|Clics
+CNPJ|=|=
+cobrados todo mês|billed every month|se cobran cada mes
+Cobrança|Billing|Cobranza
+Coleta de óleo do transformador|Transformer oil sampling|Muestra de aceite del transformador
+Com farofa, vinagrete e arroz|With farofa, vinaigrette and rice|Con farofa, vinagreta y arroz
+Com fotos|With photos|Con fotos
+Começar o preparo|Start preparing|Empezar a preparar
+Comissionamento|Commissioning|Puesta en marcha
+Como é a primeira consulta|What the first visit is like|Cómo es la primera consulta
+Como está o escritório hoje?|How is the firm today?|¿Cómo está el estudio hoy?
+Como estão as obras hoje?|How are the projects today?|¿Cómo van las obras hoy?
+Como estão os anúncios?|How are the ads doing?|¿Cómo van los anuncios?
+Como pagaram|How they paid|Cómo pagaron
+Compareceu|Attended|Asistió
+comparecimento no mês|attendance this month|asistencia en el mes
+Competência|Period|Período
+Concessionária|Utility|Distribuidora
+Concessionárias|Utilities|Distribuidoras
+Condicional|On approval|=
+Condomínio Vila das Flores|Vila das Flores Condo|Condominio Vila das Flores
+Conferido|Checked|Revisado
+conferir|check|revisar
+Conferir e enviar|Check and send|Revisar y enviar
+Configurações|Settings|Configuración
+Confirmado|Confirmed|=
+Consultas|Appointments|=
+Consultas agendadas|Appointments booked|=
+consultas em Dez/#|appointments in Dec #|consultas en Dic/#
+Consumo|Usage|=
+Conta|Account|Cuenta
+Contas|Accounts|Cuentas
+contatos|contacts|contactos
+Contatos por canal|Contacts by channel|Contactos por canal
+Contatos recebidos|Contacts received|Contactos recibidos
+Contestação|Answer to complaint|Contestación
+Conteúdos|Content|Contenidos
+contratados|contracted|=
+Controle|Control|=
+conversão em # meses|conversion over # months|conversión en # meses
+Conversas|Conversations|Conversaciones
+Copiar|Copy|=
+Copiar resumo|Copy summary|Copiar resumen
+Cozinha|Kitchen|Cocina
+Cozinha e bar|Kitchen and bar|Cocina y bar
+Crediário a receber|Store credit to receive|Crédito por cobrar
+Crédito|Credit|=
+criando…|creating…|creando…
+CRM / Funil|CRM / Funnel|CRM / Embudo
+CSLL|=|=
+CTR|=|=
+CRM|=|=
+Custo do estoque|Stock cost|Costo del stock
+Custo por clique|Cost per click|Costo por clic
+Custo por lead|Cost per lead|Costo por lead
+Custos|Costs|Costos
+DAS do Simples|Simples DAS|DAS del Simples
+Data|Date|Fecha
+Datas de outubro|October dates|Fechas de octubre
+dd/mm/aaaa|mm/dd/yyyy|=
+de|of|=
+de # cadastrados|of # registered|de # registrados
+de # leads|of # leads|=
+de conversão|conversion|de conversión
+De onde vêm|Where they come from|De dónde vienen
+De onde vieram os contatos?|Where did the contacts come from?|¿De dónde vinieron los contactos?
+de pagamento pendente|in pending payments|de pago pendiente
+Débito|Debit|=
+dentro da validade|still valid|vigentes
+Depois da sessão|After the session|Después de la sesión
+Dermatologista perto de mim|Dermatologist near me|Dermatólogo cerca de mí
+Descontos|Discounts|Descuentos
+Descrição|Description|Descripción
+Desenho da cabine primária|Primary switchroom drawing|Plano de la cabina primaria
+Despesa|Expense|Gasto
+Despesas|Expenses|Gastos
+Deve estar na gaveta|Should be in the drawer|Debe estar en el cajón
+Dezembro|December|Diciembre
+Dezembro #|December #|Diciembre #
+Dezembro até hoje|December to date|Diciembre hasta hoy
+dia|day|día
+Dia|Day|Día
+Dia inteiro|All day|Todo el día
+Dia todo|All day|Todo el día
+Diferença|Difference|Diferencia
+Dinheiro|Cash|Efectivo
+Dinheiro na gaveta|Cash in the drawer|Efectivo en el cajón
+Distribuição|Filed|Distribución
+Distribuição por Imposto|Distribution by tax|Distribución por impuesto
+do faturamento|of revenue|de la facturación
+do total|of the total|del total
+Do WhatsApp hoje|From WhatsApp today|De WhatsApp hoy
+doc(s) em atraso|late document(s)|doc(s) atrasado(s)
+Docs|=|=
+Docs recorrentes|Recurring docs|Docs recurrentes
+documento|document|=
+Documentos|Documents|=
+Documentos (nov/#)|Documents (Nov/#)|Documentos (nov/#)
+Documentos em Atraso|Late documents|Documentos atrasados
+Documentos Entregues (Novembro/#)|Documents delivered (November #)|Documentos entregados (Noviembre/#)
+Documentos recebidos|Documents received|Documentos recibidos
+dos recebidos|of those received|de los recibidos
+Dr. Marcos|=|=
+Dra. Carla Lima|Dr. Carla Lima|=
+Dra. Helena|Dr. Helena|=
+Dra. Paula|Dr. Paula|=
+Drive|=|=
+E amanhã?|And tomorrow?|¿Y mañana?
+E este mês?|And this month?|¿Y este mes?
+e mais|and|y además
+E no mês passado?|And last month?|¿Y el mes pasado?
+Edifício Aurora|Aurora Building|Edificio Aurora
+Elétrica|Electrical|Eléctrica
+Eletricista|Electrician|Electricista
+Eletricista montador|Assembly electrician|Electricista montador
+Eletricista de média tensão|Medium-voltage electrician|Electricista de media tensión
+em|in|en
+em # dia|in # day|en # día
+em # dias|in # days|en # días
+em # empresas.|across # companies.|en # empresas.
+em andamento|in progress|en curso
+Em andamento|In progress|En curso
+Em atraso|Late|Atrasado
+em dia|on time|al día
+Em dia|On time|Al día
+Em preparo|Preparing|En preparación
+emitido em|issued on|emitido el
+Empresa|Company|=
+Encarregado de obra|Site foreman|Encargado de obra
+Encerrados|Closed|Cerrados
+Entrada de energia # kW|Power intake # kW|Acometida # kW
+Entradas|Income|Ingresos
+Entradas e saídas|Income and expenses|Ingresos y egresos
+Entradas:|Income:|Ingresos:
+Entregue|Delivered|Entregado
+Enviar pedido|Send order|=
+Equipe|Team|Equipo
+Equipe completa na recepção|Full team at the front desk|Equipo completo en recepción
+Equipe hoje|Team today|Equipo hoy
+Equipe na recepção|Team at the front desk|Equipo en recepción
+Equipe no campo|Team in the field|Equipo en campo
+Escolha o dia|Pick your day|Elige el día
+Escreva uma resposta|Write a reply|Escribe una respuesta
+Escritório|Office|Oficina
+Escritório (#)|Office (#)|Oficina (#)
+Escritório hoje|Firm today|Estudio hoy
+Escritório hoje (#)|Firm today (#)|Estudio hoy (#)
+esperando conferência|awaiting review|esperando revisión
+esta semana|this week|=
+Esta semana|This week|=
+Este ano|This year|Este año
+Este mês|This month|Este mes
+Este trimestre|This quarter|=
+Estoque|Stock|Stock
+Estoque a preço de venda|Stock at retail price|Stock a precio de venta
+Estoque baixo|Low stock|Stock bajo
+Estrutura|Facilities|Estructura
+Etiquetas|Labels|=
+Evolução de clientes ativos|Active clients over time|Evolución de clientes activos
+Evolução de pacientes ativos|Active patients over time|Evolución de pacientes activos
+Execução|Execution|Ejecución
+extrato|statement|extracto
+extrato-bancário.pdf|bank-statement.pdf|extracto-bancario.pdf
+Faça um relatório do mês|Make a report for the month|Haz un informe del mes
+faltam R$ # de R$ #|$# to go of $#|faltan $# de $#
+Família|Family|Familia
+Fase|Stage|=
+Faturado|Billed|Facturado
+faturado em Dez/#|billed in Dec #|facturado en Dic/#
+Faturamento|Revenue|Facturación
+Faturamento neste mês|Revenue this month|Facturación de este mes
+Faturamento Total|Total revenue|Facturación total
+Faturas|Invoices|Facturas
+fazendo|doing|en curso
+Fechado|Closed|Cerrado
+fechados|closed|cerrados
+Fechados|Closed|Cerrados
+fechados de|closed of|cerrados de
+fechados em Dez/#|closed in Dec #|cerrados en Dic/#
+Fechar o caixa|Close the register|Cerrar la caja
+Fechou|Closed|Cerró
+Feita em camadas|Made in layers|Hecha en capas
+Férias coletivas|Collective vacation|Vacaciones colectivas
+Filé à parmegiana|Beef parmigiana|Bife a la parmesana
+Filé na grelha com salada|Grilled fillet with salad|Filete a la parrilla con ensalada
+Filtros|Filters|=
+Financeiro|Finances|Finanzas
+Fixar sempre humano|Always keep human|Fijar siempre humano
+folha|payroll|nómina
+folha-de-ponto.pdf|timesheet.pdf|planilla-horaria.pdf
+Forma|Method|Forma
+Fornecedores|Suppliers|Proveedores
+Foto|Photo|=
+fotos|photos|=
+Fotos|Photos|=
+Frango grelhado|Grilled chicken|Pollo a la parrilla
+Fui demitido. E agora?|I was let go. Now what?|Me despidieron. ¿Y ahora?
+Funil de hoje|Today's funnel|Embudo de hoy
+Funil de vendas|Sales funnel|Embudo de ventas
+Areia: #|Sand: #|Arena: #
+Branco: #|White: #|Blanco: #
+Verde: #|Green: #|=
+Preto: #|Black: #|Negro: #
+G|L|L
+M|=|=
+P|S|S
+Único|One size|=
+GANHO|WON|GANADO
+Garçom|Waiter|Mesero
+Google|=|=
+GOOGLE|=|=
+Google Ads|=|=
+Meta Ads|=|=
+Guarda compartilhada|Shared custody|Custodia compartida
+Guarda e alimentos|Custody and support|Custodia y alimentos
+guia|form|guía
+Guias de pagamento|Payment forms|Guías de pago
+há # h|# h ago|hace # h
+há #d|#d ago|hace #d
+há #h|#h ago|hace #h
+há #m|#m ago|hace #m
+hoje|today|hoy
+Hoje|Today|Hoy
+hoje ×|today ×|hoy ×
+Hoje,|Today,|Hoy,
+hoje, R$ # previstos:|today, $# expected:|hoy, $# previstos:
+Honorários|Fees|Honorarios
+Hora|Time|=
+Horário|Time|Horario
+Horário de atendimento|Opening hours|Horario de atención
+Horário de Natal|Christmas hours|Horario de Navidad
+Horários de janeiro|January times|Horarios de enero
+Horários de sábado|Saturday times|Horarios del sábado
+Horas extras|Overtime|=
+IA|AI|IA
+IA atendendo|AI replying|IA atendiendo
+Ideias com a IA|Ideas with AI|Ideas con la IA
+iFood|=|=
+Imposto|Tax|Impuesto
+Impostos|Taxes|Impuestos
+Impostos (filtro atual)|Taxes (current filter)|Impuestos (filtro actual)
+Impostos Apurados|Taxes calculated|Impuestos calculados
+Impostos dos clientes|Client taxes|Impuestos de los clientes
+Impostos por Período|Taxes by period|Impuestos por período
+Imprimir|Print|=
+Imprimir / PDF|Print / PDF|=
+Imprimir pedidos|Print orders|=
+Inativos|Inactive|Inactivos
+Indenização|Compensation|Indemnización
+Indicação|Referral|Recomendación
+INDICAÇÃO|REFERRAL|RECOMENDACIÓN
+Início|Home|Inicio
+Inspeção mensal da cabine|Monthly switchroom inspection|Inspección mensual de la cabina
+Inspeção|Inspection|Inspección
+INSS da folha|Payroll INSS|INSS de la nómina
+INSS Patr.|=|=
+Instagram|=|=
+INSTAGRAM|=|=
+WhatsApp|=|=
+WHATSAPP|=|=
+Instalações elétricas|Electrical installations|Instalaciones eléctricas
+instalações em manutenção|installations under maintenance|instalaciones en mantenimiento
+Instrução|Evidence|Prueba
+Intimações|Court notices|Notificaciones
+Inventário|Probate|Sucesión
+Inventário em # passos|Probate in # steps|Sucesión en # pasos
+Investimento|Spend|Inversión
+Investimento por dia|Spend per day|Inversión por día
+Itens cancelados|Canceled items|Ítems cancelados
+já entregues|already delivered|ya entregados
+Já publicadas|Already published|Ya publicadas
+Janeiro: agenda aberta|January: now booking|Enero: agenda abierta
+Juizado Especial Federal|Federal Small Claims Court|Juzgado Especial Federal
+Juntada de documentos|Filing of documents|Presentación de documentos
+Lançar|Add|Registrar
+Lançar imposto|Add tax|Registrar impuesto
+Lasanha da casa|House lasagna|Lasaña de la casa
+Laser: # dúvidas|Laser: # questions|Láser: # dudas
+Laudo com aviso|Report with reminder|Informe con aviso
+Laudos|Reports|Informes
+Laudos a vencer|Reports expiring|Informes por vencer
+Laudos emitidos|Reports issued|Informes emitidos
+lead|=|=
+leads|=|=
+Leads|=|=
+leads por canal|leads by channel|=
+leads por etapa do funil|leads by funnel stage|leads por etapa del embudo
+Leads recebidos|Leads received|Leads recibidos
+Limpeza de pele, primeira visita|Facial cleansing, first visit|Limpieza facial, primera visita
+Linha própria|Own line|Línea propia
+Locais|Sites|Lugares
+Local|Site|Lugar
+Login|=|=
+Lucro bruto|Gross profit|Ganancia bruta
+Lucro bruto do mês|Gross profit this month|Ganancia bruta del mes
+Lucro Presumido|=|=
+Macacão longo|Long jumpsuit|Enterizo largo
+Maior valor|Highest value|Mayor valor
+Mais vendidos do mês|Best sellers this month|Más vendidos del mes
+Malha de aterramento|Grounding grid|Malla de puesta a tierra
+Manifestação sobre laudo|Response to expert report|Respuesta al peritaje
+Manutenção|Maintenance|Mantenimiento
+Manutenção (#)|Maintenance (#)|Mantenimiento (#)
+Marcadas|Booked|Agendadas
+Marcar pago|Mark as paid|Marcar pagado
+Marketing|=|=
+Materiais|Supplies|Materiales
+Me dá # dicas|Give me # tips|Dame # consejos
+Média tensão|Medium voltage|Media tensión
+MEI: de olho no limite|MEI: watch the limit|MEI: ojo con el límite
+Mês|Month|Mes
+Mês a mês|Month by month|Mes a mes
+Mês passado|Last month|Mes pasado
+Mês passado até hoje|Last month to date|Mes pasado hasta hoy
+mesa|table|=
+Mesa #|Table #|=
+Mesa # pediu a conta|Table # asked for the bill|Mesa # pidió la cuenta
+Mesa na varanda|Table on the porch|Mesa en la terraza
+Mesas|Tables|=
+Mesas atendidas|Tables served|=
+Meta do dia|Daily goal|Meta del día
+Metas financeiras|Financial goals|Metas financieras
+Métricas|Metrics|=
+Minha conta|My account|Mi cuenta
+Minha loja|My store|Mi tienda
+Modo escuro|Dark mode|Modo oscuro
+Montagem dos postes da rua #|Pole installation on street #|Montaje de los postes de la calle #
+Morno|Warm|Tibio
+Quente|Hot|Caliente
+Frio|Cold|Frío
+Movimentos da gaveta|Drawer movements|Movimientos del cajón
+Município|City|Municipio
+Na concessionária|At the utility|En la distribuidora
+na fila|in the queue|en la fila
+Nada agendado em|Nothing scheduled in|Nada agendado en
+nada atrasado|nothing late|nada atrasado
+Nada esperando o garçom.|Nothing waiting for the waiter.|Nada esperando al mesero.
+Não compareceu|No-show|No asistió
+Não lidas|Unread|No leídas
+nenhum|none|ninguno
+Nenhum|None|Ninguno
+Nenhuma conta cadastrada.|No accounts registered.|Ninguna cuenta registrada.
+nesta etapa|at this stage|en esta etapa
+neste mês|this month|este mes
+NF|Invoice|Factura
+nf-#-dezembro.pdf|invoice-#-december.pdf|factura-#-diciembre.pdf
+Nhoque ao sugo|Gnocchi al sugo|Ñoquis al sugo
+no funil agora|in the funnel now|en el embudo ahora
+no mês|this month|en el mes
+no prazo|on time|a tiempo
+no ritmo de hoje: R$ #|at today's pace: $#|al ritmo de hoy: $#
+no sistema|in the system|en el sistema
+Nº, cliente ou vendedora|No., client or salesperson|N.º, cliente o vendedora
+nos próximos # dias|in the next # days|en los próximos # días
+nos últimos # dias|in the last # days|en los últimos # días
+nos últimos # meses|in the last # months|en los últimos # meses
+Nota fiscal (XML)|Invoice (XML)|Factura (XML)
+notas|invoices|facturas
+notas-fiscais.pdf|invoices.pdf|facturas.pdf
+Nova conversa|New chat|Nueva conversación
+Nova meta|New goal|Nueva meta
+Nova tarefa para hoje|New task for today|Nueva tarea para hoy
+Nova transação|New transaction|Nueva transacción
+Novo|New|Nuevo
+Novo cliente|New client|Nuevo cliente
+Novo laudo|New report|Nuevo informe
+Novo lead|New lead|Nuevo lead
+Novo processo|New case|Nuevo proceso
+Novo produto|New product|Nuevo producto
+novos neste mês|new this month|nuevos este mes
+o mês e as contas|the month and the bills|el mes y las cuentas
+O prazo da ação|The deadline to file|El plazo de la acción
+O que a vistoria confere|What the inspection checks|Qué revisa la inspección
+O que comer antes do exame|What to eat before the exam|Qué comer antes del examen
+O que conferir|What to check|Qué revisar
+O que é a certidão|What the certificate is|Qué es el certificado
+O que está acabando no estoque?|What is running low in stock?|¿Qué se está acabando en el stock?
+O que levar|What to bring|Qué llevar
+O que mais saiu nesta semana|Top sellers this week|Lo más pedido esta semana
+O que mais vende|What sells the most|Lo que más se vende
+O que mais vendeu esta semana?|What sold the most this week?|¿Qué se vendió más esta semana?
+O que tenho a pagar?|What do I have to pay?|¿Qué tengo por pagar?
+O que tenho na agenda hoje?|What is on my calendar today?|¿Qué tengo en la agenda hoy?
+O que você precisa hoje, Helena?|What do you need today, Helena?|¿Qué necesitas hoy, Helena?
+O que você precisa hoje, Lívia?|What do you need today, Lívia?|¿Qué necesitas hoy, Lívia?
+O que você precisa hoje, Lúcia?|What do you need today, Lúcia?|¿Qué necesitas hoy, Lúcia?
+O que você precisa hoje, Marina?|What do you need today, Marina?|¿Qué necesitas hoy, Marina?
+O que você precisa hoje, Renato?|What do you need today, Renato?|¿Qué necesitas hoy, Renato?
+O que você precisa hoje, Rita?|What do you need today, Rita?|¿Qué necesitas hoy, Rita?
+O que você precisa hoje, Sofia?|What do you need today, Sofia?|¿Qué necesitas hoy, Sofia?
+O salão pronto|The ballroom is ready|El salón listo
+Grupo gerador # kVA|Generator set # kVA|Grupo electrógeno # kVA
+Subestação # kVA|Substation # kVA|Subestación # kVA
+Troca do quadro geral|Main panel replacement|Cambio del tablero general
+Usina solar # kWp|Solar plant # kWp|Planta solar # kWp
+Projeto elétrico do galpão #|Electrical design for warehouse #|Proyecto eléctrico de la nave #
+Rede do loteamento, etapa #|Subdivision grid, phase #|Red del loteo, etapa #
+OB-#-#|=|=
+Obra|Project|=
+Obra (#)|Project (#)|=
+Obra com o prazo vencido|Project past its deadline|Obra con el plazo vencido
+Obras|Projects|=
+Obras abertas|Open projects|=
+obras em andamento|projects in progress|obras en curso
+Obras por etapa|Projects by stage|=
+Ocultar valores|Hide amounts|=
+Ontem|Yesterday|Ayer
+Operação|Operations|Operación
+oportunidade de renovação|renewal opportunity|oportunidad de renovación
+Origem|Source|Origen
+Outro|Other|Otro
+Pacientes|Patients|=
+Pagamento|Payment|Pago
+Pagamentos hoje|Payments today|Pagos hoy
+Pago|Paid|Pagado
+Pago em|Paid on|Pagado el
+Pagos|Paid|Pagados
+Para fazer agora|To do now|Para hacer ahora
+Para fechar o ano|To close the year|Para cerrar el año
+Para mim (Rafael)|For me (Rafael)|Para mí (Rafael)
+Para quem é este pedido?|Who is this order for?|¿Para quién es este pedido?
+para servir|to serve|para servir
+Parcelas|Installments|Cuotas
+Passou do limite?|Over the limit?|¿Pasaste el límite?
+Peças|Items|Prendas
+Peças em estoque|Items in stock|Prendas en stock
+Peças vendidas|Items sold|Prendas vendidas
+Pede atenção|Needs attention|Pide atención
+Pedindo como|Ordering as|Pidiendo como
+Pedir a conta|Ask for the bill|Pedir la cuenta
+Peeling de inverno|Winter peel|Peeling de invierno
+Pend.|=|=
+Pendências & Liberações|Pending & approvals|Pendientes y aprobaciones
+pendente|pending|pendiente
+Pendente|Pending|Pendiente
+Pendentes|Pending|Pendientes
+Perdido|Lost|=
+PERDIDO|LOST|=
+Pergunta da semana|Question of the week|Pregunta de la semana
+Perguntas da semana|Questions of the week|Preguntas de la semana
+Pergunte qualquer coisa|Ask anything|Pregunta lo que quieras
+Período|Period|=
+Pesquisar|Search|Buscar
+Pessoa|Person|Persona
+Pessoa Física|Individual|Persona física
+Pessoa Jurídica|Company|Persona jurídica
+pessoas|people|personas
+Pessoas|People|Personas
+Pessoas atendidas|People served|Personas atendidas
+Petição inicial|Initial petition|Demanda inicial
+Petit gâteau|=|=
+Picanha na chapa|Grilled picanha|Picaña a la plancha
+PIS e COFINS|PIS and COFINS|PIS y COFINS
+PIS|=|=
+COFINS|=|=
+IRPJ|=|=
+ISS|=|=
+Pix|=|=
+Planilha|Spreadsheet|Planilla
+Planilhas em Excel|Excel spreadsheets|Planillas de Excel
+por canal|by channel|=
+por categoria|by category|por categoría
+Por garçom|By waiter|Por mesero
+por lead|per lead|=
+por Lúcia|by Lúcia|=
+por mês|per month|por mes
+por status|by status|por estado
+Porções|Sides|Porciones
+Pratos do dia|Dishes of the day|Platos del día
+Pratos mais vendidos hoje|Best-selling dishes today|Platos más vendidos hoy
+Pratos para dois|Dishes for two|Platos para dos
+Prazo da obra|Project deadline|Plazo de la obra
+Prazos dos processos|Case deadlines|Plazos de los procesos
+Prazos nesta semana|Deadlines this week|Plazos de esta semana
+precisam de cobrança|need a payment reminder|necesitan cobro
+precisam de retorno:|need a reply:|necesitan respuesta:
+Preço|Price|Precio
+preparo médio|average prep time|preparación media
+Presentes até R$ #|Gifts under $#|Regalos hasta $#
+Previdenciário|Social security|Previsional
+Previsão|Forecast|Previsión
+Primeira consulta|First visit|Primera consulta
+Processo|Case|Proceso
+processos|cases|procesos
+Processos|Cases|Procesos
+Processos ativos|Active cases|Procesos activos
+Processos por data|Cases by date|Procesos por fecha
+Procurar produto|Search product|Buscar producto
+Produto|Product|Producto
+Produtos|Products|Productos
+Profissionais|Professionals|Profesionales
+Projetista|Designer|Proyectista
+Projeto|Design|Proyecto
+Projeto (#)|Design (#)|Proyecto (#)
+Projetos|Designs|Proyectos
+Pronto|Ready|Listo
+Prontos para servir|Ready to serve|Listos para servir
+Prontuário NR-#|NR-# file|Expediente NR-#
+Proposta|Proposal|Propuesta
+Proposta enviada|Proposal sent|Propuesta enviada
+Proteção e seletividade|Protection and coordination|Protección y selectividad
+protocolos abertos|open requests|trámites abiertos
+protocolos sem resposta|unanswered requests|trámites sin respuesta
+Prove na loja|Try it in store|Pruébalo en la tienda
+Próximo ano|Next year|Próximo año
+Próximo mês|Next month|Próximo mes
+Próximo prazo|Next deadline|Próximo plazo
+próximos # dias|next # days|próximos # días
+Próximos # dias|Next # days|Próximos # días
+Próximos # meses|Next # months|=
+Próximos pagamentos|Upcoming payments|Próximos pagos
+Próximos prazos|Upcoming deadlines|Próximos plazos
+Publicado|Published|=
+Pudim|Caramel flan|Flan
+Quadro antigo: # sinais|Old panel: # signs|Tablero viejo: # señales
+Quais certidões estão vencidas?|Which certificates have expired?|¿Qué certificados están vencidos?
+Quais impostos estão em aberto?|Which taxes are unpaid?|¿Qué impuestos están pendientes?
+Quais laudos estão para vencer?|Which reports are about to expire?|¿Qué informes están por vencer?
+Quais obras estão atrasadas?|Which projects are late?|¿Qué obras están atrasadas?
+Quais prazos tenho esta semana?|What deadlines do I have this week?|¿Qué plazos tengo esta semana?
+Quais prazos tenho este mês?|What deadlines do I have this month?|¿Qué plazos tengo este mes?
+Quais visitas tenho esta semana?|What visits do I have this week?|¿Qué visitas tengo esta semana?
+Quais orçamentos estão sem resposta?|Which quotes are still unanswered?|¿Qué presupuestos están sin respuesta?
+Qualificado IA|Qualified by AI|Calificado IA
+Qualificado pela IA|Qualified by AI|Calificado por la IA
+Quando|When|Cuándo
+Quantas faltas no mês?|How many no-shows this month?|¿Cuántas ausencias en el mes?
+Quantas faltas tive este mês?|How many no-shows did I have this month?|¿Cuántas ausencias tuve este mes?
+Quanto faturei este mês?|How much did I bill this month?|¿Cuánto facturé este mes?
+Quanto vendi este mês?|How much did I sell this month?|¿Cuánto vendí este mes?
+Quanto vendi hoje?|How much did I sell today?|¿Cuánto vendí hoy?
+Quantos clientes inativos?|How many inactive clients?|¿Cuántos clientes inactivos?
+Quantos leads entraram este mês?|How many leads came in this month?|¿Cuántos leads entraron este mes?
+que entraram|that came in|que entraron
+Quem está com parcela atrasada?|Who has a late installment?|¿Quién tiene una cuota atrasada?
+Quem eu preciso responder hoje?|Who do I need to reply to today?|¿A quién debo responder hoy?
+Quem eu preciso responder?|Who do I need to reply to?|¿A quién debo responder?
+Quem mais paga|Who pays the most|Quién paga más
+Quem vem amanhã?|Who is coming tomorrow?|¿Quién viene mañana?
+Quem vem hoje?|Who is coming today?|¿Quién viene hoy?
+Quer dicas para melhorar?|Want tips to improve?|¿Quieres consejos para mejorar?
+Quinta #h#|Thursday #:#|Jueves #:#
+R$ # já recebidos|$# already received|$# ya cobrados
+R$ # por pessoa|$# per person|$# por persona
+Reabrir|Reopen|=
+Realizadas|Done|=
+Reativação|Reactivation|Reactivación
+Recebido|Received|Recibido
+recebido de clientes|received from clients|recibido de clientes
+Recebido em dinheiro|Received in cash|Recibido en efectivo
+Recebido por forma de pagamento|Received by payment method|Recibido por forma de pago
+recebidos|received|recibidos
+Recebidos|Received|Recibidos
+Recebidos (# dias)|Received (# days)|Recibidos (# días)
+recebidos dos clientes|received from clients|recibidos de los clientes
+recebidos em Dez/#|received in Dec #|recibidos en Dic/#
+Receita por|Revenue by|Ingresos por
+Recurso ordinário|Ordinary appeal|Recurso ordinario
+Reforma tributária|Tax reform|Reforma tributaria
+Refrigerante lata|Canned soda|Refresco en lata
+Regime|Tax regime|Régimen
+Rejeitados|Rejected|Rechazados
+Rejeitar|Reject|Rechazar
+Relatório|Report|Informe
+Relatórios|Reports|Informes
+Réplica|Reply|=
+Reserve a sua mesa|Book your table|Reserva tu mesa
+Responsável|Person in charge|Responsable
+Resposta da Concessionária Leste|Response from East Utility|Respuesta de la Distribuidora Este
+Resultado do ano|Result for the year|Resultado del año
+Resultado:|Result:|=
+Resumo|Summary|Resumen
+Resumo de hoje|Today's summary|Resumen de hoy
+Reuniões|Meetings|Reuniones
+Saia plissada|Pleated skirt|Falda plisada
+Saídas|Expenses|Egresos
+Saídas da gaveta|Drawer withdrawals|Salidas del cajón
+Saídas:|Expenses:|Egresos:
+Sair da conta|Sign out|Cerrar sesión
+Saiu para a mesa|Went to the table|Salió a la mesa
+Sala nova pronta|New room ready|Sala nueva lista
+Saldo atual|Current balance|Saldo actual
+Saldos por conta|Balances by account|Saldos por cuenta
+Sangria|Cash withdrawal|Retiro
+sangrias R$ #|withdrawals $#|retiros $#
+despesas R$ #|expenses $#|gastos $#
+Selecione…|Select…|Selecciona…
+Sem #|Wk #|Sem #
+sem base no mês passado|no data last month|sin base el mes pasado
+Sem dados neste mês.|No data this month.|Sin datos este mes.
+sem decisões ainda|no decisions yet|sin decisiones aún
+Sem diferença|No difference|Sin diferencia
+Semana|Week|=
+Sentença|Ruling|Sentencia
+serviço|job|servicio
+Serviço|Service|Servicio
+serviços|jobs|servicios
+Serviços|Services|Servicios
+Serviços de hoje|Today's jobs|Servicios de hoy
+Seu para-raios está em dia?|Is your lightning rod up to date?|¿Tu pararrayos está al día?
+Seu pedido|Your order|Tu pedido
+Seus clientes|Your clients|Tus clientes
+Short jeans|Denim shorts|Short de jean
+Simples / DAS|=|=
+Simples Nacional|=|=
+Simples/DAS|=|=
+Sinal|Deposit|Seña
+Site|Website|Sitio web
+SITE|WEBSITE|SITIO WEB
+Situação Receita|Tax office status|Situación fiscal
+Só pendentes|Pending only|Solo pendientes
+Só você vê as suas conversas.|Only you see your conversations.|Solo tú ves tus conversaciones.
+Sobremesas|Desserts|Postres
+soma das guias filtradas|sum of the filtered forms|suma de las guías filtradas
+SPDA (para-raios)|Lightning protection|Protección contra rayos
+Status|=|Estado
+Subestação em # segundos|Substation in # seconds|Subestación en # segundos
+Suco de laranja|Orange juice|Jugo de naranja
+Suprimento|Cash added|Ingreso de efectivo
+Tag|=|=
+Talharim ao molho branco|Tagliatelle in white sauce|Tallarines en salsa blanca
+Tamanho, coleção e fornecedor|Size, collection and supplier|Talle, colección y proveedor
+Tamanhos / cores|Sizes / colors|Talles / colores
+Tarde, depois das #h|Afternoon, after #:00|Tarde, después de las #
+Tarefas|Tasks|Tareas
+Tarefas de hoje|Today's tasks|Tareas de hoy
+Taxa de conversão|Conversion rate|Tasa de conversión
+Taxa de êxito|Success rate|Tasa de éxito
+Taxa de serviço|Service charge|Servicio
+Taxa de serviço (#%)|Service charge (#%)|Servicio (#%)
+Técnica de segurança|Safety technician|Técnica de seguridad
+Telefone|Phone|Teléfono
+Tem algum alerta?|Any alerts?|¿Hay alguna alerta?
+terça passada|last Tuesday|martes pasado
+Terça-feira, # de dezembro|Tuesday, December #|Martes, # de diciembre
+Terça, # de dezembro|Tuesday, December #|Martes, # de diciembre
+Quarta-feira, # de dezembro|Wednesday, December #|Miércoles, # de diciembre
+Quarta, # de dezembro|Wednesday, December #|Miércoles, # de diciembre
+Termografia|Thermography|Termografía
+Teste do gerador em carga|Generator load test|Prueba del generador con carga
+Ticket médio|Average ticket|Ticket promedio
+Ticket médio do mês|Average ticket this month|Ticket promedio del mes
+ticket médio no mês|average ticket this month|ticket promedio del mes
+Tilápia com legumes|Tilapia with vegetables|Tilapia con verduras
+Tipo|Type|=
+Tipo de ação × valor da ação|Case type × case value|Tipo de acción × valor
+tipo de evento|event type|=
+Tipos|Types|=
+Todas|All|=
+Todas as áreas|All areas|Todas las áreas
+Todas as categorias|All categories|Todas las categorías
+todas as competências|all periods|todos los períodos
+Todas as contas|All accounts|Todas las cuentas
+Todas as empresas|All companies|Todas las empresas
+Todos|All|=
+Todos os advogados|All lawyers|Todos los abogados
+Todos os clientes|All clients|Todos los clientes
+Todos os impostos|All taxes|Todos los impuestos
+Todos os períodos|All periods|Todos los períodos
+Todos os regimes|All regimes|Todos los regímenes
+Todos os status|All statuses|Todos los estados
+Todos os tipos|All types|Todos los tipos
+Total|=|=
+Total Apurado por Imposto|Total calculated by tax|Total calculado por impuesto
+Total até agora|Total so far|Total hasta ahora
+Total das mesas|Total for the tables|Total de las mesas
+Total de documentos|Total documents|=
+Total do pedido|Order total|Total del pedido
+Total:|=|=
+Tráfego pago|Paid ads|Anuncios pagos
+Transações recentes|Recent transactions|Transacciones recientes
+Três mitos sobre o peeling|Three myths about peels|Tres mitos sobre el peeling
+Três peças novas|Three new pieces|Tres prendas nuevas
+tributo|tax|=
+tributos|taxes|=
+Troca do disjuntor da cabine|Switchroom breaker replacement|Cambio del interruptor de la cabina
+Troca do disjuntor do elevador|Elevator breaker replacement|Cambio del interruptor del ascensor
+Trocar|Switch|Cambiar
+Tudo|All|Todo
+tudo aceito|all accepted|todo aceptado
+Tudo pronto|All ready|Todo listo
+Turno|Shift|=
+Últimos # dias|Last # days|Últimos # días
+Últimos # meses|Last # months|=
+vale até|valid until|vale hasta
+Vale-refeição|Meal voucher|Vale de comida
+Validado|Validated|=
+Validados|Validated|=
+Validar|Validate|=
+Valor|Amount|=
+Venc.|Due|=
+vence #|expires #|=
+Vence em # dias|Expires in # days|Vence en # días
+Vencem em # dias|Expire in # days|Vencen en # días
+Vencendo ≤|Expiring ≤|Por vencer ≤
+Vencendo/vencidas|Expiring/expired|Por vencer/vencidos
+venceu|expired|venció
+Vencida|Expired|Vencido
+Vencidos|Expired|=
+Vencimento|Due date|Vencimiento
+Vencimentos do mês|Due this month|Vencimientos del mes
+Venda|Sale|Venta
+Vendas|Sales|Ventas
+Vendas brutas (sem taxa)|Gross sales (no service)|Ventas brutas (sin servicio)
+Vendas de hoje|Today's sales|Ventas de hoy
+Vendas do mês|Sales this month|Ventas del mes
+vendas e equipe|sales and team|ventas y equipo
+Vendas e pagamentos do caixa|Register sales and payments|Ventas y pagos de la caja
+Vendas por categoria|Sales by category|Ventas por categoría
+Vendas por hora|Sales by hour|Ventas por hora
+Vendas: Dezembro até hoje|Sales: December to date|Ventas: diciembre hasta hoy
+Vendedora|Salesperson|=
+Vender|Sell|=
+vendido|sold|=
+Vendido|Sold|=
+Vendido hoje|Sold today|Vendido hoy
+Ver a semana|See the week|Ver la semana
+Ver mais|See more|Ver más
+Ver pedido|View order|=
+Verbas rescisórias|Severance pay|Liquidación laboral
+Vestido midi verde|Green midi dress|=
+Vigente|Valid|=
+Vigentes|Valid|=
+Visão geral|Overview|Resumen general
+Visão Geral|Overview|Resumen general
+Visita|Visit|=
+Visita agendada|Visit booked|=
+Visita de sábado|Saturday visit|Visita del sábado
+Visitas|Visits|=
+Visitas agendadas|Visits booked|=
+Visitas marcadas pela IA|Visits booked by AI|Visitas agendadas por la IA
+Vistoria|Inspection|Inspección
+Vistoria (#)|Inspection (#)|Inspección (#)
+Vistoria técnica|Technical inspection|Inspección técnica
+Vitrine de dezembro|December window|Vitrina de diciembre
+vs # dias antes|vs # days before|vs # días antes
+vs mês passado|vs last month|vs mes pasado
+vs mesmo período do mês passado|vs same period last month|vs mismo período del mes pasado
+vs terça passada|vs last Tuesday|vs martes pasado
+WhatsApp / IA|WhatsApp / AI|=
+WhatsApp IA|WhatsApp AI|=
+— = não consultada|— = not checked|— = no consultado
+, # vencem em até # dias e # pendentes.|, # expire within # days and # pending.|, # vencen en # días y # pendientes.
+: Novo, chegou hoje|: New, arrived today|: Nuevo, llegó hoy
+próximo passo: Confirmar horário|next step: Confirm the time|próximo paso: Confirmar horario
+próximo passo: Enviar valores|next step: Send prices|próximo paso: Enviar precios
+Cadastro, documentos e guias de cada empresa|Records, documents and forms for each company|Datos, documentos y guías de cada empresa
+Lançamentos e guias de cada empresa|Entries and forms for each company|Registros y guías de cada empresa
+O que os clientes mandaram, conferido pela IA|What clients sent, checked by AI|Lo que enviaron los clientes, revisado por la IA
+Validade e pendências de cada empresa|Validity and pending items for each company|Vigencia y pendientes de cada empresa
+(# Simples Nacional, # Lucro Presumido) e # inativos.|(# Simples Nacional, # Lucro Presumido) and # inactive.|(# Simples Nacional, # Lucro Presumido) y # inactivos.
+(+#% em relação ao mesmo período de novembro)|(+#% vs the same period in November)|(+#% frente al mismo período de noviembre)
+(igual ao mesmo período de novembro)|(same as the same period in November)|(igual al mismo período de noviembre)
+Dr. Marcos (realizado)|Dr. Marcos (done)|=
+Dr. Marcos (confirmado)|Dr. Marcos (confirmed)|=
+Dra. Paula (realizado)|Dr. Paula (done)|=
+Dra. Paula (confirmado)|Dr. Paula (confirmed)|=
+Dra. Helena (confirmado)|Dr. Helena (confirmed)|=
+Dra. Helena (realizado)|Dr. Helena (done)|=
+# neste mês, contando a agenda e o CRM|# this month, counting the calendar and the CRM|# este mes, contando la agenda y el CRM
+# obras em andamento: # dentro do cronograma e # em atraso.|# projects in progress: # on schedule and # late.|# obras en curso: # dentro del cronograma y # atrasadas.
+, # em atraso|, # late|, # atrasados
+Abra cada cliente, confira os valores e envie por e-mail para a VCA.|Open each client, check the amounts and send them by email.|Abre cada cliente, revisa los valores y envíalos por correo.
+acumulado|cumulative|acumulado
+este mês × mês passado|this month × last month|este mes × mes pasado
+Ainda estão abertas # mesas (#, #, #, #, #, #, #, #).|# tables are still open (#, #, #, #, #, #, #, #).|Todavía hay # mesas abiertas (#, #, #, #, #, #, #, #).
+Ainda estão abertas # mesas (#, #, #, #, #, #, #).|# tables are still open (#, #, #, #, #, #, #).|Todavía hay # mesas abiertas (#, #, #, #, #, #, #).
+Alguma observação? Ex.: sem cebola|Any notes? E.g. no onions|¿Alguna nota? Ej.: sin cebolla
+amanhã: Audiência de instrução|tomorrow: Evidentiary hearing|mañana: Audiencia de prueba
+Gustavo Xavier (Cível)|Gustavo Xavier (Civil)|=
+Aprovação de projeto|Design approval|Aprobación de proyecto
+As respostas usam só os dados do seu sistema. Confira os números importantes.|Answers use only the data in your system. Double-check important numbers.|Las respuestas usan solo los datos de tu sistema. Verifica los números importantes.
+As suas conversas ficam guardadas aqui.|Your conversations are saved here.|Tus conversaciones quedan guardadas aquí.
+Avaliação marcada na agenda: quinta, #h#|Assessment added to the calendar: Thursday, #:#|Evaluación agendada: jueves, #:#
+Buscar cliente, nº do processo ou vara|Search client, case no. or court|Buscar cliente, n.º de proceso o juzgado
+Buscar clientes, contatos, atendimentos...|Search clients, contacts, appointments...|Buscar clientes, contactos, atenciones...
+Buscar clientes, documentos, obrigações...|Search clients, documents, obligations...|Buscar clientes, documentos, obligaciones...
+Buscar clientes, eventos, orçamentos...|Search clients, events, quotes...|Buscar clientes, eventos, presupuestos...
+Buscar pacientes, leads, consultas...|Search patients, leads, appointments...|=
+Buscar por nome, CNPJ, EMP, responsável…|Search by name, tax ID, person in charge…|Buscar por nombre, CNPJ, responsable…
+Cada pessoa da mesa pode pedir pelo próprio celular, com o mesmo QR Code. Quem está sem celular, adicione aqui.|Everyone at the table can order from their own phone, with the same QR code. Add anyone without a phone here.|Cada persona de la mesa puede pedir desde su celular, con el mismo código QR. Agrega aquí a quien no tenga celular.
+Clínica Bella Vita, olá! Aqui é a assistente virtual. A limpeza de pele dura cerca de # hora e começa com uma avaliação rápida da sua pele. É a sua primeira vez?|Bella Vita Clinic, hello! This is the virtual assistant. A facial cleansing takes about # hour and starts with a quick look at your skin. Is it your first time?|Clínica Bella Vita, ¡hola! Soy la asistente virtual. La limpieza facial dura cerca de # hora y empieza con una evaluación rápida de tu piel. ¿Es tu primera vez?
+Clique numa célula para marcar Entregue (com vencimento) ou Pendente.|Click a cell to mark it Delivered (with due date) or Pending.|Haz clic en una celda para marcar Entregado (con vencimiento) o Pendiente.
+Com arroz e batata. Serve duas pessoas|With rice and potatoes. Serves two|Con arroz y papas. Para dos personas
+Combinado, Camila. Me passa o seu nome completo para eu confirmar?|Great, Camila. Could you send me your full name so I can confirm?|Perfecto, Camila. ¿Me pasas tu nombre completo para confirmar?
+Concessionária Leste: exigência para responder|East Utility: request to answer|Distribuidora Este: requerimiento por responder
+Concessionária Leste|East Utility|Distribuidora Este
+Confira e envie. A cozinha recebe na hora.|Check and send. The kitchen gets it right away.|Revisa y envía. La cocina lo recibe al instante.
+Corretiva|Corrective|Correctiva
+Quadro geral e gerador|Main panel and generator|Tablero general y generador
+De onde vieram os contatos de dezembro:|Where December's contacts came from:|De dónde vinieron los contactos de diciembre:
+Documentos de novembro/#: # atrasados e # pendentes.|November # documents: # late and # pending.|Documentos de noviembre/#: # atrasados y # pendientes.
+Documentos de novembro/#:|November # documents:|Documentos de noviembre/#:
+É sim. Tenho bastante cravo no nariz|Yes, it is. I have a lot of blackheads on my nose|Sí. Tengo muchos puntos negros en la nariz
+em # vendas (+#% em relação ao mesmo período de novembro); ticket médio de|in # sales (+#% vs the same period in November); average ticket of|en # ventas (+#% frente al mismo período de noviembre); ticket promedio de
+Entendi. A avaliação mostra o melhor protocolo para o seu caso e a limpeza já pode ser feita no mesmo dia. O valor é R$ #. Prefere manhã ou tarde?|Got it. The assessment shows the best protocol for you, and the cleansing can be done the same day. The price is $#. Do you prefer morning or afternoon?|Entiendo. La evaluación muestra el mejor protocolo para tu caso y la limpieza puede hacerse el mismo día. El valor es $#. ¿Prefieres mañana o tarde?
+Filé de tilápia e legumes na manteiga|Tilapia fillet and buttered vegetables|Filete de tilapia y verduras a la mantequilla
+fundo de troco R$ #|cash float $#|fondo de caja $#
+toque para acertar|tap to adjust|toca para ajustar
+hoje: Contestação|today: Answer to complaint|hoy: Contestación
+Renata Lacerda (Trabalhista)|Renata Lacerda (Labor)|Renata Lacerda (Laboral)
+Lançamento dos cabos de média tensão|Medium-voltage cable laying|Tendido de los cables de media tensión
+lançou errado? troque a forma, reabra ou exclua antes de fechar|wrong entry? change the method, reopen or delete it before closing|¿te equivocaste? cambia la forma, reabre o elimina antes de cerrar
+Laudo de prontuário NR-# vence em # dias|NR-# report expires in # days|El informe NR-# vence en # días
+Laudo de SPDA (para-raios) vence em # dias|Lightning protection report expires in # days|El informe de pararrayos vence en # días
+Laudo de termografia vence em # dias|Thermography report expires in # days|El informe de termografía vence en # días
+Massa aberta na casa, molho de tomate e queijo gratinado|House-made pasta, tomato sauce and browned cheese|Masa de la casa, salsa de tomate y queso gratinado
+Mesa # está há # min sem pedir: ofereça uma sobremesa ou bebida|Table # hasn't ordered for # min: offer a dessert or a drink|La mesa # lleva # min sin pedir: ofrece un postre o una bebida
+Mesa #: # prato pronto para servir|Table #: # dish ready to serve|Mesa #: # plato listo para servir
+Nenhuma guia lançada vence nos próximos # dias.|No tax forms are due in the next # days.|Ninguna guía registrada vence en los próximos # días.
+Nenhuma meta ainda. Ex.: faturar R$ # por mês ou gastar no máximo R$ #.|No goals yet. E.g. bill $# a month or spend at most $#.|Ninguna meta todavía. Ej.: facturar $# al mes o gastar como máximo $#.
+No fechamento você confere cada forma de pagamento com o valor esperado.|At closing you check each payment method against the expected amount.|Al cerrar revisas cada forma de pago con el valor esperado.
+O anúncio da limpeza de pele trouxe metade dos contatos da semana, com o menor custo. Vale passar para ele parte da verba do anúncio de peeling.|The facial cleansing ad brought in half of the week's contacts at the lowest cost. It's worth moving part of the peel ad budget to it.|El anuncio de limpieza facial trajo la mitad de los contactos de la semana, con el menor costo. Conviene pasarle parte del presupuesto del anuncio de peeling.
+O canal que mais traz contato merece mais investimento de tempo e de anúncio.|The channel that brings the most contacts deserves more time and ad budget.|El canal que más contactos trae merece más tiempo e inversión en anuncios.
+O melhor dia foi sábado, #, com R$ #. A média por dia com venda é de R$ #.|The best day was Saturday, #, with $#. The average per selling day is $#.|El mejor día fue el sábado #, con $#. El promedio por día con ventas es de $#.
+o que entrou (pago) mês a mês, últimos # meses|what came in (paid) month by month, last # months|lo que entró (pagado) mes a mes, últimos # meses
+O que foi feito hoje e o que chegou hoje pelo WhatsApp|What was done today and what arrived on WhatsApp today|Lo que se hizo hoy y lo que llegó hoy por WhatsApp
+O que for pago depois do fechamento entra no próximo caixa.|Anything paid after closing goes into the next register.|Lo que se pague después del cierre entra en la próxima caja.
+Obras, concessionárias, laudos e manutenção em um só lugar.|Projects, utilities, reports and maintenance in one place.|Obras, distribuidoras, informes y mantenimiento en un solo lugar.
+Oi, vi vocês no Instagram. Como funciona a limpeza de pele?|Hi, I saw you on Instagram. How does the facial cleansing work?|Hola, los vi en Instagram. ¿Cómo funciona la limpieza facial?
+Onde mais saiu dinheiro: Estrutura (R$ #), Materiais (R$ #) e Marketing (R$ #).|Where most money went: Facilities ($#), Supplies ($#) and Marketing ($#).|Dónde salió más dinero: Estructura ($#), Materiales ($#) y Marketing ($#).
+para revisar — aprove (Validar) para lançar os dados nas Competências financeiras.|to review: approve (Validate) to post the data to the financial periods.|para revisar: aprueba (Validar) para registrar los datos en los períodos financieros.
+Pedido enviado. A cozinha já recebeu.|Order sent. The kitchen already has it.|Pedido enviado. La cocina ya lo recibió.
+Pergunte sobre as obras, a manutenção, os laudos e a equipe, peça dicas e crie tarefas.|Ask about projects, maintenance, reports and the team, get tips and create tasks.|Pregunta por las obras, el mantenimiento, los informes y el equipo, pide consejos y crea tareas.
+Pergunte sobre as vendas, o cardápio, o estoque e as contas e crie tarefas.|Ask about sales, the menu, stock and bills, and create tasks.|Pregunta por las ventas, el menú, el stock y las cuentas y crea tareas.
+Pergunte sobre as vendas, o estoque, o crediário e as contas e crie tarefas.|Ask about sales, stock, store credit and bills, and create tasks.|Pregunta por las ventas, el stock, el crédito y las cuentas y crea tareas.
+Pergunte sobre certidões, impostos, empresas e faturamento, peça dicas e crie tarefas.|Ask about certificates, taxes, companies and revenue, get tips and create tasks.|Pregunta por certificados, impuestos, empresas y facturación, pide consejos y crea tareas.
+Pergunte sobre o seu negócio, peça dicas, crie tarefas e cadastre contatos.|Ask about your business, get tips, create tasks and add contacts.|Pregunta por tu negocio, pide consejos, crea tareas y registra contactos.
+Preditiva|Predictive|Predictiva
+Preventiva|Preventive|=
+Gerador e nobreak|Generator and UPS|Generador y UPS
+Subestação principal|Main substation|Subestación principal
+Pronto, sua avaliação está marcada para quinta às #h#. Eu te lembro um dia antes. Até lá!|Done, your assessment is booked for Thursday at #:#. I'll remind you the day before. See you then!|Listo, tu evaluación quedó agendada para el jueves a las #:#. Te aviso un día antes. ¡Nos vemos!
+quinta, #: Réplica|Thursday, #: Reply|jueves, #: Réplica
+Ana Freire (Família)|Ana Freire (Family)|Ana Freire (Familia)
+realizadas, marcadas e canceladas por mês|done, booked and canceled per month|realizadas, agendadas y canceladas por mes
+recebidos e fechados por mês, últimos # meses|received and closed per month, last # months|recibidos y cerrados por mes, últimos # meses
+Reservado para sábado às #h. Mandei aqui os cuidados para antes da aplicação. Qualquer dúvida, é só chamar.|Booked for Saturday at #:00. I've sent the care instructions for before the session. Any questions, just message us.|Reservado para el sábado a las #. Te envié los cuidados previos a la aplicación. Cualquier duda, escríbenos.
+Responder rápido aumenta muito a chance de fechar.|Replying fast greatly increases the chance of closing.|Responder rápido aumenta mucho la posibilidad de cerrar.
+sexta, #: Manifestação sobre laudo|Friday, #: Response to expert report|viernes, #: Respuesta al peritaje
+Igor Peixoto (Previdenciário)|Igor Peixoto (Social security)|Igor Peixoto (Previsional)
+sexta, #: Recurso ordinário|Friday, #: Ordinary appeal|viernes, #: Recurso ordinario
+Natália Rezende (Trabalhista)|Natália Rezende (Labor)|Natália Rezende (Laboral)
+Tenho quinta às #h# ou sexta às #h. Qual fica melhor?|I have Thursday at #:# or Friday at #:00. Which works better?|Tengo el jueves a las #:# o el viernes a las #. ¿Cuál te queda mejor?
+Termografia dos painéis das docas|Dock panel thermography|Termografía de los tableros de los muelles
+toque para ver o fechamento e as vendas|tap to see the closing and the sales|toca para ver el cierre y las ventas
+total pago por cliente nos últimos # meses|total paid per client in the last # months|total pagado por cliente en los últimos # meses
+total pago por serviço nos últimos # meses|total paid per service in the last # months|total pagado por servicio en los últimos # meses
+Último faturamento lançado: dezembro/#,|Latest revenue posted: December #,|Última facturación registrada: diciembre/#,
+Vestido midi verde M · Areia, Saia plissada M · Preto, Saia plissada G · Areia|Green midi dress M · Sand, Pleated skirt M · Black, Pleated skirt L · Sand|Vestido midi verde M · Arena, Falda plisada M · Negro, Falda plisada L · Arena
+Vistoria de segurança do canteiro|Site safety inspection|Inspección de seguridad de la obra
+Moreira &|=|=
+Financeiro do escritório|Firm finances|Finanzas del estudio
+Papelaria Ponto e Vírgula|Ponto e Vírgula Stationery|=
+Centro Médico Vida Plena|Vida Plena Medical Center|=
+Saldo total|Total balance|=
+Ver todas|See all|=
+Nenhuma conta cadastrada ainda.|No accounts registered yet.|Ninguna cuenta registrada todavía.
+Ex.: Meta Ads 300 hoje|E.g. Meta Ads 300 today|Ej.: Meta Ads 300 hoy
+Projetos e tarefas|Projects and tasks|Proyectos y tareas
+Advogados|Lawyers|Abogados
+Modelo|Model|=
+Contabilidade|Accounting|Contabilidad
+Obrigações|Obligations|Obligaciones
+Transações|Transactions|Transacciones
+Categorias|Categories|Categorías
+Eventos|Events|=
+há # min|# min ago|hace # min
+Drenagem linfática · Isabela Prado|Lymphatic drainage · Isabela Prado|Drenaje linfático · Isabela Prado

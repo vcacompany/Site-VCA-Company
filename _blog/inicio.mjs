@@ -107,6 +107,7 @@ function fontesDoFilme(id) {
   em4k.add(id); return { ...normal, k: { w: f.w, h: f.h, q: f.fps, f: [...(c ? [{ u: endMidia(k, "webm"), t: `video/webm; codecs="${c}"`, b: Math.round(fs.statSync(w).size * 8 / f.dur) }] : []), { u: endMidia(k, "mp4"), t: `video/mp4; codecs="${f.codec}"`, b: f.bps }] } };
 }
 export function filme(id, T, { cedo = false, gira = false, nome } = {}) {
+  if (T.cod !== "pt" && ["", "-alto"].every((a) => ["mp4", "webm", "webp"].every((e) => fs.existsSync(arqMidia(`${id}-${T.cod}${a}`, e))))) id += "-" + T.cod;   // o filme na língua da página
   const alto = id + "-alto", cel = ' media="(max-width: 720px)"', fontes = [fontesDoFilme(id), fontesDoFilme(alto)];
   return `<div class="filme${gira ? " gira" : ""}${cedo ? " cedo" : ""}" data-pausar="${esc(T.geral.pausar)}" data-tocar="${esc(T.geral.tocar)}"><div class="filme-q">
     <picture><source${cel} srcset="${endMidia(alto, "webp")}" width="1080" height="1350"><img src="${endMidia(id, "webp")}" alt="${esc(nome)}" width="1920" height="1080"${cedo ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>
