@@ -40,7 +40,7 @@ html[data-theme="light"] .vc {
 .vc-m { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; animation: vc-msg .34s cubic-bezier(.2, .7, .2, 1); }
 @keyframes vc-msg { from { opacity: 0; transform: translateY(8px); } }
 .vc-m.junto { margin-top: -10px; }
-.vc-m > .bon { grid-row: 1 / span 2; } .vc-m > .bon > span { clip-path: circle(50%); } .vc-m > .bon img { width: 136%; height: auto; left: -16%; top: -4%; } .vc-m > :not(.bon) { grid-column: 2; }
+.vc-m > .bon { grid-row: 1 / span 2; } .vc-m > :not(.bon) { grid-column: 2; }
 .vc-m > p { padding-top: 12px; font-size: 18px; line-height: 1.5; overflow-wrap: anywhere; } .vc-m.junto > p { padding-top: 0; }
 .vc-m time { font-size: 13px; color: var(--fg2); }
 .vc-m .bt, .vc-cartao .bt { margin-top: 6px; justify-self: start; }

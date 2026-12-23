@@ -420,11 +420,11 @@ html:not([data-theme="light"]) .pe-fim { color: #CDBB8C; }
 /* ---------- botão da conversa ---------- */
 .assistente { position: fixed; right: 26px; bottom: 26px; z-index: 900; display: inline-flex; align-items: center; height: 56px; padding: 0 24px 0 70px; border-radius: 999px; background: var(--cartao); color: var(--fg); font-size: 15px; font-weight: 500; text-decoration: none; box-shadow: var(--sombra-c); transition: opacity .2s ease; }
 .assistente .bon { position: absolute; left: 0; bottom: 0; }
-/* o boneco em busto: o círculo fica atrás, a cabeça e a mão passam por cima dele e o corpo é cortado na curva de baixo */
+/* o boneco em busto, inteiro dentro do círculo (botão e conversa) */
 .bon { position: relative; flex: none; display: block; width: 56px; height: 56px; }
 .bon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(180deg, #FFF8E8, #F0DCA6); }
-.bon > span { position: absolute; inset: 0; clip-path: path("M-30 -40H86V28H56A28 28 0 0 1 1.17 36H-30Z"); }
-.bon img { position: absolute; left: -20px; top: -23px; width: 96px; height: 120px; max-width: none; opacity: 0; }
+.bon > span { position: absolute; inset: 0; clip-path: circle(50%); }
+.bon img { position: absolute; left: -16%; top: -4%; width: 136%; height: auto; max-width: none; opacity: 0; }
 /* a pose que entra aparece por cima e só depois a outra some: nunca fica transparente no meio da troca */
 .bon img:not(.pisca) { transform-origin: 50% 80%; transition: opacity .16s linear .16s; }
 .bon img.on { z-index: 1; opacity: 1; transition: opacity .16s linear; }
