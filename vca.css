@@ -359,15 +359,16 @@ html:not([data-theme="light"]) .marca img[src*="tiktok"] { padding: 2px; border-
 .fim { display: grid; justify-items: center; padding: 72px 24px 64px; text-align: center; }
 .fim .h2 { max-width: 14em; font-size: clamp(34px, 4.2vw, 54px); }
 .fim .bt { margin-top: 34px; }
-/* no início, a foto de meio corpo ao lado do convite, com a cabeça um pouco para fora do quadro */
+/* no início, o boneco de meio corpo ao lado do convite, com a cabeça um pouco para fora do quadro */
 .fim-b { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: end; justify-items: start; margin-top: 70px; padding: 0 22px 0 72px; border-radius: 40px; background: linear-gradient(115deg, #FFFDF7 0%, #FCF4DE 52%, #F3E2B4 100%); text-align: left; }
 html:not([data-theme="light"]) .fim-b { background: linear-gradient(115deg, #14120D 0%, #1C1810 52%, #2E2614 100%); }
 .fim-txt { align-self: center; padding: 72px 0; } .fim-b .sub { max-width: 27em; margin-inline: 0; } html[data-theme="light"] .fim-b .sub { color: #5B5240; }
 /* a foto nasce da borda de baixo do cartão (o corte deixa a cabeça passar por cima) */
-.fim-foto { position: relative; justify-self: center; display: block; width: min(392px, 100%); margin-top: -64px; clip-path: inset(-20% -20% 0 -20%); }
+.fim-foto { position: relative; justify-self: center; display: block; width: min(400px, 100%); margin-top: -64px; clip-path: inset(-20% -20% 0 -20%); }
 .fim-foto::before { content: ""; position: absolute; inset: 8% -6% 0; background: radial-gradient(closest-side, rgba(255, 252, 242, .9), rgba(255, 252, 242, 0)); }
 html:not([data-theme="light"]) .fim-foto::before { background: radial-gradient(closest-side, rgba(226, 203, 146, .34), rgba(226, 203, 146, 0)); }
 .fim-foto img { position: relative; display: block; width: 100%; height: auto; } html.js .fim-foto img.rv { transform: translateY(40px); } html.js .fim-foto img.rv.viu { transform: none; }
+.fim-foto canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .fim-foto.anda canvas { opacity: 1; } html.js .fim-foto.anda img.rv { opacity: 0; transition: none; }
 
 /* ---------- rodapé: do branco ao dourado claro ---------- */
 .pe { position: relative; margin-top: 40px; padding: 64px 0 34px; background: linear-gradient(180deg, var(--bg) 0%, #FFFDF8 34%, #FDF8EA 70%, #FAF1D9 100%); }
@@ -397,14 +398,24 @@ html:not([data-theme="light"]) .pe-fim { color: #CDBB8C; }
 
 /* ---------- botão da conversa ---------- */
 .assistente { position: fixed; right: 26px; bottom: 26px; z-index: 900; display: inline-flex; align-items: center; height: 56px; padding: 0 24px 0 70px; border-radius: 999px; background: var(--cartao); color: var(--fg); font-size: 15px; font-weight: 500; text-decoration: none; box-shadow: var(--sombra-c); transition: opacity .2s ease; }
-.assistente .ft { position: absolute; left: 0; bottom: 0; }
-/* a foto de quem atende, redonda, como a de um contato no WhatsApp */
-.ft { flex: none; display: block; width: 56px; height: 56px; border-radius: 50%; overflow: hidden; background: var(--cartao); }
-.ft img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.assistente .bon { position: absolute; left: 0; bottom: 0; }
+/* o boneco em busto: o círculo fica atrás, a cabeça e a mão passam por cima dele e o corpo é cortado na curva de baixo */
+.bon { position: relative; flex: none; display: block; width: 56px; height: 56px; }
+.bon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(180deg, #FFF8E8, #F0DCA6); }
+.bon > span { position: absolute; inset: 0; clip-path: path("M-30 -40H86V28H56A28 28 0 0 1 0 28H-30Z"); }
+.bon img { position: absolute; left: -20px; top: -23px; width: 96px; height: 120px; max-width: none; opacity: 0; }
+/* a pose que entra aparece por cima e só depois a outra some: nunca fica transparente no meio da troca */
+.bon img:not(.pisca) { transform-origin: 50% 80%; transition: opacity .16s linear .16s; }
+.bon img.on, .bon.acena img.ola { z-index: 1; opacity: 1; transition: opacity .16s linear; }
+.bon.acena img.on { z-index: 0; opacity: 0; transition: opacity .16s linear .16s; }
+.bon.acena img.ola { animation: bon-acena 1.9s ease-in-out .15s; }
+@keyframes bon-acena { 0%, 100% { transform: none; } 20%, 60% { transform: rotate(-2.5deg); } 40%, 80% { transform: rotate(2deg); } }
+.bon .pisca { z-index: 2; } .bon.vivo:not(.acena) .pisca { animation: bon-pisca 5.6s linear infinite; }
+@keyframes bon-pisca { 0%, 93.9% { opacity: 0; } 94%, 96.4% { opacity: 1; } 96.5%, 100% { opacity: 0; } }
 .vca-bola { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: 0 1px 7px rgba(63, 52, 32, .16); }
 .vca-bola img { width: 64%; height: auto; }
 html.conversa .assistente { opacity: 0; pointer-events: none; }
-/* com a foto grande na tela, o botão se recolhe: nunca aparecem as duas */
+/* com o boneco grande na tela, o botão se recolhe: nunca aparecem os dois */
 .assistente.recolhe { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s .2s; }
 
 /* ---------- páginas internas ---------- */
@@ -537,7 +548,7 @@ html.js .rv.viu { opacity: 1; transform: none; }
   .posts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 320px); gap: 14px; margin-inline: -20px; padding: 6px 20px 34px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
   .posts::-webkit-scrollbar { display: none; } .pt-c { scroll-snap-align: start; } .pt-c b { font-size: 19px; }
   .fim { padding: 72px 0 40px; } .fim .bt { width: 100%; max-width: 340px; }
-  .fim-b { grid-template-columns: minmax(0, 1fr); justify-items: center; margin-top: 0; padding: 0 22px; border-radius: 30px; text-align: center; } .fim-txt { padding: 48px 0 30px; } .fim-foto { width: min(310px, 92%); margin-top: 0; } .fim-txt { width: 100%; } .fim-b .h2 { font-size: clamp(28px, 9vw, 34px); }
+  .fim-b { grid-template-columns: minmax(0, 1fr); justify-items: center; margin-top: 0; padding: 0 22px; border-radius: 30px; text-align: center; } .fim-txt { padding: 48px 0 30px; } .fim-foto { width: min(320px, 94%); margin-top: 0; } .fim-txt { width: 100%; } .fim-b .h2 { font-size: clamp(28px, 9vw, 34px); }
   .pe { padding-top: 48px; } .pe-marca > img { height: 46px; } .pe-vca { margin-block: 44px; } .pe-vca li { font-size: 10px; letter-spacing: .2em; text-indent: .2em; }
   .pe-g { grid-template-columns: 1fr 1fr; gap: 36px 24px; } .pe-fim { flex-direction: column; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .assistente { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); padding-right: 20px; } .vca-bola { width: 38px; height: 38px; }

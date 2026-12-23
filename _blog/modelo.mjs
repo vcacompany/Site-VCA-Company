@@ -86,13 +86,15 @@ export function img(src, alt, { classe = "", cedo = false, escala = 1 } = {}) {
 /* o logo em um círculo branco: quem assina os artigos */
 export const BOLA = '<span class="vca-bola"><img src="/imagens/logo-vca.webp" alt="" width="99" height="34"></span>';
 
-/* ---------- quem atende ----------
-   A foto de perfil do João, redonda, no botão "Fale com a VCA" e ao lado das falas da conversa (pedido de 20/12/2026: "quero minha
-   foto normal, como se fosse o WhatsApp"). O boneco em 3D saiu do site; as imagens dele seguem em /imagens/mascote. */
-const FOTO = () => comVersao("/imagens/equipe/joao.webp");
-const fotoBotao = () => `<span class="ft"><img src="${FOTO()}" alt="" width="56" height="56" decoding="async"></span>`;
-/* o João em foto, no convite do fim do início (pedido de 19/12/2026): camisa preta com o logo no peito e braços cruzados; sorrindo desde 20/12/2026 */
-const fotoEspecialista = (T) => `<span class="fim-foto">${img("/imagens/equipe/especialista.webp", T.geral.especialistaFoto, { classe: "rv" })}</span>`;
+/* ---------- o boneco: o mascote da VCA, parecido com o João ----------
+   Em 22/12/2026 ele trocou as fotos por um boneco 3D carismático ("igual outras marcas que usam"). As poses estão em /imagens/mascote
+   (ver _blog/gravador/ferramentas/mascote.cjs). Na página ele já vem sorrindo e parado; o vca.js busca as outras duas depois que a
+   página abre, e aí ele pisca de vez em quando e acena. As da conversa vão no /chat/<língua>.json. */
+export const POSES = ["ola", "feliz", "piscando", "pensando", "falando", "apontando"];
+const pose = (k) => comVersao(`/imagens/mascote/${k}-p.webp`);
+const boneco = () => `<span class="bon" data-ola="${pose("ola")}" data-pisca="${pose("piscando")}"><span><img class="on" src="${pose("feliz")}" alt="" width="240" height="300" decoding="async"></span></span>`;
+/* o boneco grande, de braços cruzados, no convite do fim do início */
+const fotoEspecialista = (T) => `<span class="fim-foto" data-filme="${comVersao("/imagens/mascote/convite.mp4")}">${img("/imagens/mascote/convite.webp", T.geral.especialistaFoto, { classe: "rv" })}</span>`;
 
 /* ---------- botões ----------
    O botão principal abre a conversa com o assistente. Sem JavaScript, é um link para o WhatsApp da VCA. */
@@ -206,7 +208,7 @@ export function rodape(T, { conversa = true, nicho = "" } = {}) {
         <div class="pe-fim"><span>© ${new Date().getFullYear()} VCA Company. ${esc(R.direitos)}.</span><span>CNPJ: 65.431.552/0001-08</span><span>Caraguatatuba, SP</span></div>
     </div>
 </footer>${conversa ? `
-${btConversa(T, T.geral.falarCom, { classe: "assistente", nicho, antes: fotoBotao() })}` : ""}
+${btConversa(T, T.geral.falarCom, { classe: "assistente", nicho, antes: boneco() })}` : ""}
 </body>
 </html>
 `;
@@ -424,7 +426,7 @@ ${secFinal(T)}`;
 export function arquivoChat(T) {
   const A = T.automacoes;
   return JSON.stringify({
-    lang: T.lang, cod: T.cod, automacoes: rota(T, "automacoes"), link: waDe(T), insta_logo: MARCAS.instagram.img, foto: FOTO(), ...T.chat,
+    lang: T.lang, cod: T.cod, automacoes: rota(T, "automacoes"), link: waDe(T), insta_logo: MARCAS.instagram.img, bonecos: Object.fromEntries(POSES.map((k) => [k, pose(k)])), ...T.chat,
     nomes: Object.fromEntries(IDS.map((id) => [id, A.falada.replace("{nome}", A.lista[id].nome.toLowerCase())])),
     planos: Object.fromEntries(T.planos.lista.map((p) => [p.id, p.nome])),
   });

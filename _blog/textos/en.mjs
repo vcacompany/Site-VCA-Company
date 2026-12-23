@@ -8,7 +8,7 @@ export default {
   geral: {
     pular: "Skip to content", inicio: "Home", voceEsta: "You are here", abrirMenu: "Open menu", fecharMenu: "Close menu",
     tema: "Switch between light and dark", lingua: "Choose the language", login: "Login", breve: "Coming soon", exemplo: "Example",
-    falar: "Talk to us", especialista: "Talk to a specialist", falarCom: "Talk to VCA", especialistaFoto: "VCA Company specialist with arms crossed, wearing the company's black T-shirt", verAutomacao: "See how it works", verTodas: "See all",
+    falar: "Talk to us", especialista: "Talk to a specialist", falarCom: "Talk to VCA", especialistaFoto: "VCA Company mascot, a cartoon character with curly hair and a white t-shirt, arms crossed", verAutomacao: "See how it works", verTodas: "See all",
     anterior: "Previous", proximo: "Next", ferramentas: "Tools", telaReal: "Real VCA system screen, with a sample company and sample data. The interface is in Portuguese.",
     whatsapp: "I'd rather use WhatsApp", soPt: "in Portuguese", pausar: "Pause the video", tocar: "Play the video",
   },

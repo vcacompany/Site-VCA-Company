@@ -282,11 +282,62 @@
   if (!('IntersectionObserver' in w) || parado) rvs.forEach(function (e) { e.classList.add('viu'); });
   else { var olho = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('viu'); olho.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' }); rvs.forEach(function (e) { olho.observe(e); }); }
 
-  /* ---------- o botão da conversa se recolhe quando o convite grande está na tela ---------- */
+  /* ---------- o boneco: pisca de vez em quando e acena quando a pessoa chega ou passa o mouse ----------
+     As duas poses extras só são buscadas depois que a página abre. Com movimento reduzido ou economia de dados, ele fica parado. */
+  function vive(b, chega) {
+    var quadro = um('span', b), hora = 0, faltam = 2;
+    ['pisca', 'ola'].forEach(function (k) { var i = new Image(), pronta = function () { if (!--faltam) { b.classList.add('vivo'); if (chega) chega(acena); } }; i.alt = ''; i.className = k; i.decoding = 'async'; i.width = um('img', b).width; i.height = um('img', b).height; i.src = b.getAttribute('data-' + k); quadro.appendChild(i); i.decode ? i.decode().then(pronta, function () { }) : (i.onload = pronta); });
+    function acena() { if (faltam > 0 || b.classList.contains('acena')) return; b.classList.add('acena'); clearTimeout(hora); hora = setTimeout(function () { b.classList.remove('acena'); }, 2400); }
+    return acena;
+  }
   (function () {
     var bt = um('.assistente'), convite = um('.fim-b');
     if (bt && convite && 'IntersectionObserver' in w) new IntersectionObserver(function (l) { bt.classList.toggle('recolhe', l[l.length - 1].isIntersecting); }, { threshold: .4 }).observe(convite);
   })();
+  if (!parado && !economia) w.addEventListener('load', function () {
+    var bt = um('.assistente');
+    if (bt) {
+      var acena = vive(um('.bon', bt), function (acena) { if (!guarda.ler('vca_acenou', sessionStorage)) { guarda.por('vca_acenou', '1', sessionStorage); setTimeout(acena, 700); } });
+      bt.addEventListener('mouseenter', acena); bt.addEventListener('focus', acena);
+    }
+  });
+
+  /* ---------- o boneco da chamada final se mexe ----------
+     O vídeo tem a cor na metade de cima e o recorte na de baixo; a placa de vídeo junta os dois e o fundo fica transparente em qualquer
+     navegador. Só baixa perto da tela e para quando sai dela. Com movimento reduzido, economia de dados ou erro, fica a imagem parada. */
+  if (!parado && !economia && 'IntersectionObserver' in w) todos('.fim-foto[data-filme]').forEach(function (f) {
+    var foto = um('img', f), v = null, desenha = null, perto = false, girando = false;
+    function prepara() {
+      var c = document.createElement('canvas'); c.width = 600; c.height = 866; /* o tamanho vem antes: a área de desenho nasce com ele */
+      var g = c.getContext('webgl', { premultipliedAlpha: true, alpha: true }); if (!g) return false;
+      c.setAttribute('aria-hidden', 'true');
+      function peca(tipo, t) { var s = g.createShader(tipo); g.shaderSource(s, t); g.compileShader(s); return s; }
+      var p = g.createProgram();
+      g.attachShader(p, peca(g.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+      g.attachShader(p, peca(g.FRAGMENT_SHADER, 'precision mediump float;varying vec2 u;uniform sampler2D t;void main(){float y=clamp(u.y,.002,.998)*.5;float a=texture2D(t,vec2(u.x,y+.5)).r;a=clamp((a-.06)/.88,0.,1.);gl_FragColor=vec4(texture2D(t,vec2(u.x,y)).rgb*a,a);}'));
+      g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) return false; g.useProgram(p);
+      g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+      g.enableVertexAttribArray(0); g.bindAttribLocation(p, 0, 'p'); g.vertexAttribPointer(g.getAttribLocation(p, 'p'), 2, g.FLOAT, false, 0, 0);
+      g.bindTexture(g.TEXTURE_2D, g.createTexture());
+      [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]].forEach(function (k) { g.texParameteri(g.TEXTURE_2D, k[0], k[1]); });
+      c.addEventListener('webglcontextlost', function () { desenha = null; f.classList.remove('anda'); });
+      desenha = function () { g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, v); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); };
+      v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = f.getAttribute('data-filme'); f.appendChild(c); return true;
+    }
+    function passo() {
+      if (!perto || !desenha) { girando = false; return; }
+      if (v.readyState > 1) { try { desenha(); } catch (e) { desenha = null; f.classList.remove('anda'); return; } if (foto.classList.contains('viu')) f.classList.add('anda'); }
+      v.requestVideoFrameCallback ? v.requestVideoFrameCallback(passo) : requestAnimationFrame(passo);
+    }
+    new IntersectionObserver(function (l) {
+      perto = l[l.length - 1].isIntersecting;
+      if (perto && !v && !prepara()) { this.disconnect(); return; }
+      if (!v) return;
+      if (!perto) { v.pause(); return; }
+      var t = v.play(); if (t && t.catch) t.catch(function () { });
+      if (!girando) { girando = true; passo(); }
+    }, { rootMargin: '200px 0px' }).observe(f);
+  });
 
   /* ---------- a conversa com o assistente ----------
      Abre por qualquer [data-conversa], por link para #agendar e por /?nicho=clinica#agendar (endereço usado em anúncios e e-mails).
