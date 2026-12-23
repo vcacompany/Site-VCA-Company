@@ -73,7 +73,7 @@ export function tamanhoImg(src) {
 /* as telas do painel são refeitas com o mesmo nome: a versão no endereço evita que quem já visitou veja a antiga (o navegador guarda por 7 dias) */
 const versoes = new Map();
 export function comVersao(src) {
-  if (!/^\/imagens\/(painel|nichos|mascote|equipe)\//.test(src)) return src;
+  if (!/^\/(videos|imagens\/(painel|nichos|mascote|equipe))\//.test(src)) return src;
   if (!versoes.has(src)) versoes.set(src, createHash("md5").update(fs.readFileSync(new URL(src.slice(1), RAIZ))).digest("hex").slice(0, 8));
   return `${src}?v=${versoes.get(src)}`;
 }
@@ -332,7 +332,6 @@ export function paginaInicio(T, posts) {
     <div class="triangulo" aria-hidden="true"><div class="triangulo-c"><svg viewBox="0 0 400 400"><path class="tri-linha" d="M200 50 50 320H350Z"/><path class="tri-luz" d="M200 50 50 320H350Z"/></svg>${["cima", "esq", "dir"].map((v, i) => `<div class="vertice v-${v}"><i></i><span>${esc(M.passos[i][0])}</span></div>`).join("")}</div></div>
 </div></section>
 
-${secVideo(T)}
 
 <section class="sec" id="problemas"><div class="cx"><div class="sec-cab centro"><h2 class="h2"${ed(T, "problemas.titulo", B.titulo)}>${esc(B.titulo)}</h2><p class="sub"${ed(T, "problemas.texto", B.texto)}>${esc(B.texto)}</p></div>
 <ul class="pbs">${B.itens.map((x) => problema(T, x)).join("\n")}</ul>
@@ -428,14 +427,13 @@ ${secFinal(T)}`;
 const INST_TEM = fs.existsSync(new URL("../videos/vca-institucional-2026-1440.mp4", import.meta.url));   // sem os arquivos na pasta, fica o vídeo de novembro só na Sobre nós
 const INST = INST_TEM ? ["-1440", "", "-720"].map((x) => comVersao(`/videos/vca-institucional-2026${x}.mp4`)) : Array(3).fill("/videos/vca-institucional.mp4"), INST_CAPA = INST_TEM ? comVersao("/videos/vca-institucional-2026.webp") : "/videos/vca-institucional-capa.webp";
 const videoVca = (T) => `<div class="sb-video"><video preload="none" playsinline poster="${INST_CAPA}" width="1920" height="1080" data-v="${INST.join("|")}" aria-label="${esc(T.sobre.videoTitulo)}"></video><button type="button"><span>${ic("toca")}${esc(T.sobre.assistir)}</span></button></div>${T.sobre.idiomaVideo ? `<p class="tela-nota">${esc(T.sobre.idiomaVideo)}</p>` : ""}`;
-const secVideo = (T) => !INST_TEM ? "" : `<section class="sec" id="video"><div class="cx sb"><div class="sec-cab centro"><h2 class="h2">${esc(T.sobre.videoTitulo)}</h2><p class="sub">${esc(T.sobre.videoTexto)}</p></div>${videoVca(T)}</div></section>`;
 
 /* ---------- sobre nós: só o título, o vídeo e três frases ---------- */
 export function paginaSobre(T) {
   const S = T.sobre, url = rota(T, "sobre");
   const ld = [
     jsonLd({ "@context": "https://schema.org", "@type": "AboutPage", name: T.seo.sobre[0], url: absoluto(url), description: T.seo.sobre[1], inLanguage: T.lang, about: { "@id": SITE + "/#organizacao" } }), migalhas(T, [[T.menu.sobre, url]]),
-    jsonLd({ "@context": "https://schema.org", "@type": "VideoObject", name: "VCA Company: sua empresa em outro nível de operação", description: "Como a VCA junta atendimento, agenda, vendas, financeiro e marketing em um sistema feito para a sua empresa, com automação, inteligência artificial e as ferramentas que você já usa.", thumbnailUrl: SITE + "/videos/vca-institucional-2026.webp", contentUrl: SITE + "/videos/vca-institucional-2026.mp4", uploadDate: "2026-12-23", duration: "PT1M51S", inLanguage: "pt-BR", publisher: { "@id": SITE + "/#organizacao" } }),
+    jsonLd({ "@context": "https://schema.org", "@type": "VideoObject", name: "VCA Company: sua empresa em outro nível de operação", description: "Como a VCA junta atendimento, agenda, vendas, financeiro e marketing em um sistema feito para a sua empresa, com automação, inteligência artificial e as ferramentas que você já usa.", thumbnailUrl: SITE + "/videos/vca-institucional-2026.webp", contentUrl: SITE + "/videos/vca-institucional-2026.mp4", uploadDate: "2026-12-23", duration: "PT1M41S", inLanguage: "pt-BR", publisher: { "@id": SITE + "/#organizacao" } }),
   ];
   const corpo = `<section class="pag"><div class="cx"><div class="pag-cab"><p class="mono"${ed(T, "sobre.selo", S.selo)}>${esc(S.selo)}</p><h1 class="h1"><span${ed(T, "sobre.titulo", S.titulo)}>${esc(S.titulo)}</span> <span${ed(T, "sobre.destaque", S.destaque)}>${esc(S.destaque)}</span></h1></div>
 <div class="sb"><h2 class="sb-tit">${esc(S.videoTitulo)}</h2>${videoVca(T)}</div>
