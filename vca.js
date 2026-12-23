@@ -155,9 +155,9 @@
     if (vezDe && m && m !== vezDe && vezDe.parte >= .35 && m.parte < vezDe.parte + .15) m = vezDe;
     if (m === vezDe) return; var antes = vezDe; vezDe = m; if (antes) antes.vai(false); if (m) m.vai(true);
   }
-  /* quem baixou a versão de 4K e está perdendo quadros passa para a de 1080, no mesmo ponto */
+  /* quem baixou a versão de 4K (ou de 1440, no vídeo do topo) e está perdendo quadros passa para a de 1080, no mesmo ponto */
   function vigia(v, menores) {
-    var q0 = v.getVideoPlaybackQuality && v.getVideoPlaybackQuality(); if (!q0 || !v.videoWidth || v.videoWidth < 3000) return;
+    var q0 = v.getVideoPlaybackQuality && v.getVideoPlaybackQuality(); if (!q0 || !v.videoWidth || v.videoWidth < 2200) return;
     setTimeout(function () {
       var q = v.getVideoPlaybackQuality(), n = q.totalVideoFrames - q0.totalVideoFrames; if (v.paused || n < 40 || (q.droppedVideoFrames - q0.droppedVideoFrames) / n < .1) return;
       var t = v.currentTime; v.textContent = ''; menores.forEach(function (x) { var s = d.createElement('source'); s.src = x.u; s.type = x.t; v.appendChild(s); });
@@ -165,7 +165,10 @@
     }, 2500);
   }
   todos('.filme').forEach(function (f) {
-    var eu = { parte: 0, vai: function (s) { vendo = s; toca(); } }; filmes.push(eu);
+    var som = um('.filme-som', f), comSom = false, volta = false, eu = { parte: 0, vai: function (s) {
+      vendo = s; if (!comSom) return toca();
+      if (d.fullscreenElement) return; if (!s) { volta = !v.paused; v.pause(); } else if (volta) { var p = v.play(); if (p) p.catch(function () { }); }   // com som: sai da tela, para; volta, continua
+    } }; filmes.push(eu);
     var v = um('video', f), b = um('.filme-pausa', f), vendo = false, quer = !parado && !economia, posta = null;
     function estado() { b.classList.toggle('parado', !quer); b.setAttribute('aria-label', f.getAttribute(quer ? 'data-pausar' : 'data-tocar')); }
     function prepara() {
@@ -174,15 +177,30 @@
     }
     /* enquanto a página assenta, o vídeo já vai baixando; começa assim que dá para tocar (o resto segue baixando), ou em mais 2 s no máximo */
     function folga() { v.preload = 'auto'; return assenta().then(function () { return v.readyState > 2 ? 0 : new Promise(function (k) { v.addEventListener('canplay', k, { once: true }); setTimeout(k, 2000); }); }); }
-    function toca() { if (vendo && quer) prepara().then(folga).then(function () { if (!vendo || !quer) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
+    function toca() { if (comSom) return; if (vendo && quer) prepara().then(folga).then(function () { if (!vendo || !quer || comSom) return; var p = v.play(); if (p) p.catch(function () { }); }); else v.pause(); }
     v.addEventListener('playing', function () { f.classList.add('tocou'); });
     v.addEventListener('playing', function () { vigia(v, JSON.parse(v.getAttribute('data-fontes'))[w.matchMedia && matchMedia('(max-width: 720px)').matches ? 1 : 0].n); }, { once: true });   // até aqui quem aparece é o cartaz, igual ao primeiro quadro
     b.addEventListener('click', function () { quer = !quer; estado(); if (quer) vendo = true; toca(); });
     /* sem botão à vista: se o aparelho não deixou tocar sozinho (bateria fraca, economia de dados), um toque no filme começa. Nunca pausa */
     f.addEventListener('click', function (e) {
-      if (!v.paused || b.contains(e.target)) return;
+      if (som || !v.paused || b.contains(e.target)) return;
       quer = vendo = true; estado(); if (!posta) return toca();
       var p = v.play(); if (p) p.catch(function () { });
+    });
+    /* o vídeo do topo pula o começo preto enquanto toca mudo; o botão liga o som e volta para o primeiro segundo. No fim, segue mudo */
+    if (v.hasAttribute('data-inicio')) v.addEventListener('loadedmetadata', function () { if (!comSom) v.currentTime = +v.getAttribute('data-inicio'); }, { once: true });
+    if (som) f.addEventListener('click', function (e) {   // vale o clique em qualquer parte do vídeo
+      if (comSom || b.contains(e.target)) return;
+      function liga() {
+        v.muted = false; v.loop = false; v.controls = true; v.removeAttribute('aria-hidden'); v.removeAttribute('tabindex'); try { v.currentTime = 0; } catch (e) { }
+        f.classList.add('com-som'); var p = v.play(); if (p) p.catch(function () { }); v.focus({ preventScroll: true });
+        f.scrollIntoView({ block: 'center', behavior: parado ? 'auto' : 'smooth' });
+      }
+      comSom = quer = vendo = true; estado(); if (um('source', v)) liga(); else prepara().then(liga);
+    });
+    if (som) v.addEventListener('ended', function () {
+      if (!comSom) return; comSom = false; v.controls = false; v.muted = true; v.loop = true; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1; f.classList.remove('com-som');
+      if (d.fullscreenElement) d.exitFullscreen(); toca();
     });
     estado();
     if (!('IntersectionObserver' in w)) return;
@@ -210,7 +228,12 @@
     w.addEventListener('scroll', pede, { passive: true }); w.addEventListener('resize', pede); mexe();
   })();
 
-  /* ---------- o vídeo da VCA, no início e na Sobre nós ----------
+  /* enquanto a pessoa assiste a um vídeo com som, o botão da conversa sai da frente dos controles */
+  todos('.inst video, .sb-video video').forEach(function (v) {
+    ['playing', 'pause', 'ended', 'volumechange'].forEach(function (k) { v.addEventListener(k, function () { d.documentElement.classList.toggle('assistindo', !v.paused && v.controls); }); });
+  });
+
+  /* ---------- o vídeo da VCA na Sobre nós ----------
      Só baixa quando a pessoa clica, e toca com som. A versão sai do tamanho em que ele aparece: 1440 linhas em tela grande ou nítida,
      1080 no comum e 720 no celular, em conexão lenta ou com economia de dados. */
   todos('.sb-video').forEach(function (sb) {

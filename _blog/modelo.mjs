@@ -322,7 +322,7 @@ export function paginaInicio(T, posts) {
         <p class="sub"${ed(T, "hero.subtitulo", H.subtitulo)}>${esc(H.subtitulo)}</p>
         <div class="hero-bts">${btGrande(T, H.botao, { k: "hero.botao" })}<a class="seta" href="${rota(T, "automacoes")}"><span${ed(T, "hero.botao2", H.botao2)}>${esc(H.botao2)}</span>${ic("seta")}</a></div>
     </div>
-    ${filme("geral", T, { cedo: true, gira: true, nome: V.alt })}
+    ${T.cod === "pt" && INST_TEM ? filmeInst(T) : filme("geral", T, { cedo: true, gira: true, nome: V.alt })}
     <p class="tela-nota"${ed(T, "videos.texto", V.texto)}>${esc(V.texto)}</p>
 </section>
 
@@ -427,6 +427,16 @@ ${secFinal(T)}`;
 const INST_TEM = fs.existsSync(new URL("../videos/vca-institucional-2026-1440.mp4", import.meta.url));   // sem os arquivos na pasta, fica o vídeo de novembro só na Sobre nós
 const INST = INST_TEM ? ["-1440", "", "-720"].map((x) => comVersao(`/videos/vca-institucional-2026${x}.mp4`)) : Array(3).fill("/videos/vca-institucional.mp4"), INST_CAPA = INST_TEM ? comVersao("/videos/vca-institucional-2026.webp") : "/videos/vca-institucional-capa.webp";
 const videoVca = (T) => `<div class="sb-video"><video preload="none" playsinline poster="${INST_CAPA}" width="1920" height="1080" data-v="${INST.join("|")}" aria-label="${esc(T.sobre.videoTitulo)}"></video><button type="button"><span>${ic("toca")}${esc(T.sobre.assistir)}</span></button></div>${T.sobre.idiomaVideo ? `<p class="tela-nota">${esc(T.sobre.idiomaVideo)}</p>` : ""}`;
+
+/* no topo do início em português (23/12, pedido do João): toca sozinho e mudo; o botão recomeça com som. Em inglês e espanhol segue o filme
+   traduzido, porque a fala é em português */
+const filmeInst = (T) => { const f = (i, t = "video/mp4") => ({ u: INST[i], t }), fontes = [{ n: [f(1)], k: { w: 2560, h: 1440, q: 60, f: [{ ...f(0, 'video/mp4; codecs="avc1.640033"'), b: 4500000 }] } }, { n: [f(2)] }];
+  return `<div class="filme gira cedo inst" data-pausar="${esc(T.geral.pausar)}" data-tocar="${esc(T.geral.tocar)}"><div class="filme-q"><div class="inst-tela">
+    <img src="${comVersao("/videos/vca-institucional-2026-topo.webp")}" alt="${esc(T.sobre.videoTitulo)}" width="1920" height="1080" fetchpriority="high" decoding="async">
+    <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" aria-label="${esc(T.sobre.videoTitulo)}" data-inicio="0.5" data-fontes="${esc(JSON.stringify(fontes))}"></video>
+    <button type="button" class="filme-pausa" aria-label="${esc(T.geral.pausar)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="i-pausa" d="M9 5v14M15 5v14"/><path class="i-toca" d="M8 5v14l11-7z"/></svg></button></div>
+    <button type="button" class="filme-som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15 9.2a4 4 0 0 1 0 5.6M17.8 6.5a8 8 0 0 1 0 11"/></svg><span>${esc(T.sobre.comSom)}</span></button>
+</div></div>`; };
 
 /* ---------- sobre nós: só o título, o vídeo e três frases ---------- */
 export function paginaSobre(T) {

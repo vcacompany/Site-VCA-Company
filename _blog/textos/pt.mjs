@@ -233,7 +233,7 @@ export default {
 
   sobre: {
     titulo: "Tecnologia para a sua empresa atender e vender", destaque: "no automático.", selo: "Quem somos",
-    videoTitulo: "Conheça a VCA em menos de dois minutos", videoTexto: "O que a gente faz, para quem, e como a sua empresa passa a funcionar em um lugar só.", assistir: "Assistir ao vídeo", idiomaVideo: "",
+    videoTitulo: "Conheça a VCA em menos de dois minutos", videoTexto: "O que a gente faz, para quem, e como a sua empresa passa a funcionar em um lugar só.", assistir: "Assistir ao vídeo", comSom: "Assistir com som", idiomaVideo: "",
     fatos: ["A VCA Company fica em Caraguatatuba, no Litoral Norte de São Paulo, e atende empresas de todo o Brasil.", "Montamos sistemas sob medida, com CRM, agenda, financeiro e inteligência artificial no WhatsApp.", "Todo projeto começa com um diagnóstico gratuito, porque o sistema tem de se adaptar à empresa."],
   },
 

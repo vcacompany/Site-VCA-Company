@@ -165,6 +165,12 @@ html[data-theme="light"] .i-sol, html:not([data-theme="light"]) .i-lua { display
 .filme-pausa .i-toca, .filme-pausa.parado .i-pausa { display: none; }
 .filme-pausa.parado .i-toca { display: inline; }
 .sol .filme-q { border-radius: 20px; }
+/* o vídeo da VCA no topo: a tela dentro e o botão do som no canto de cima, longe do botão da conversa (no celular, só o ícone) */
+.inst .filme-q { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; border-radius: 0; }
+.inst-tela { position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #0C0A08; box-shadow: 0 40px 90px -50px rgba(120, 88, 20, .5); }
+.inst { cursor: pointer; } .filme-som { position: absolute; right: 20px; top: 16px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 46px; padding: 0 20px; border-radius: 12px; background: var(--bt); color: var(--bt-txt); font-weight: 500; transition: filter .2s ease; }
+.filme-som:hover { filter: brightness(.965); } .filme-som svg { width: 20px; height: 20px; }
+.com-som .filme-som { display: none; }
 .tela-nota { margin-top: 22px; padding-inline: 20px; text-align: center; text-wrap: balance; font-size: 14px; color: var(--fg2); }
 
 /* ---------- o método VCA: o triângulo ---------- */
@@ -427,7 +433,7 @@ html:not([data-theme="light"]) .pe-fim { color: #CDBB8C; }
 @keyframes bon-pisca { 0%, 93.9% { opacity: 0; } 94%, 96.4% { opacity: 1; } 96.5%, 100% { opacity: 0; } }
 .vca-bola { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: 0 1px 7px rgba(63, 52, 32, .16); }
 .vca-bola img { width: 64%; height: auto; }
-html.conversa .assistente { opacity: 0; pointer-events: none; }
+html:is(.conversa, .assistindo) .assistente { opacity: 0; pointer-events: none; }
 /* com o boneco grande na tela, o botão se recolhe: nunca aparecem os dois */
 .assistente.recolhe { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, visibility 0s .2s; }
 
@@ -537,7 +543,7 @@ html.js .rv.viu { opacity: 1; transform: none; }
   .sec-cab:not(.centro) { align-items: flex-start; flex-direction: column; gap: 22px; }
   .hero { padding-top: calc(var(--topo) + 36px); } .hero .h1 { font-size: min(42px, 10.8vw); } .pag-cab .h1 { font-size: min(40px, 10.2vw); } .h2 { font-size: 32px; }
   .hero-bts .bt-g { width: 100%; } .hero { padding-bottom: 20px; } .hero-txt { padding-bottom: 44px; }
-  .filme { width: calc(100% - 40px); } .filme-q { aspect-ratio: 4 / 5; border-radius: 22px; }
+  .filme { width: calc(100% - 40px); } .filme-q { aspect-ratio: 4 / 5; border-radius: 22px; } .inst-tela { border-radius: 20px; } .filme-som { right: 10px; top: 10px; width: 40px; height: 40px; padding: 0; border-radius: 50%; } .filme-som::after { content: ""; position: absolute; inset: -6px; } .filme-som span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .fila ul { gap: 40px; padding-right: 40px; } .fila li { gap: 11px; font-size: 16px; } .fila .marca, .fila .marca :is(img, svg) { width: 30px; height: 30px; }
   .triangulo-c { max-width: 290px; } .vertice { gap: 10px; } .vertice i { width: 12px; height: 12px; } .vertice span { padding: 6px 7px 6px 10px; font-size: 9px; letter-spacing: .28em; }
   .metodo-lista li { padding-left: 38px; } .metodo-lista p { font-size: 16px; }
