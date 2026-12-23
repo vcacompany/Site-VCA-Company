@@ -315,7 +315,7 @@
   if (!parado && !economia && 'IntersectionObserver' in w) todos('.fim-foto[data-filme]').forEach(function (f) {
     var foto = um('img', f), v = null, desenha = null, perto = false, girando = false;
     function prepara() {
-      var c = document.createElement('canvas'); c.width = 600; c.height = 866; /* o tamanho vem antes: a área de desenho nasce com ele */
+      var c = document.createElement('canvas'); c.width = 552; c.height = 770; /* o tamanho vem antes: a área de desenho nasce com ele */
       var g = c.getContext('webgl', { premultipliedAlpha: true, alpha: true }); if (!g) return false;
       c.setAttribute('aria-hidden', 'true');
       function peca(tipo, t) { var s = g.createShader(tipo); g.shaderSource(s, t); g.compileShader(s); return s; }

@@ -381,7 +381,7 @@ html:not([data-theme="light"]) .fim-b { background: linear-gradient(115deg, #141
 .fim-foto::before { content: ""; position: absolute; inset: 8% -6% 0; background: radial-gradient(closest-side, rgba(255, 252, 242, .9), rgba(255, 252, 242, 0)); }
 html:not([data-theme="light"]) .fim-foto::before { background: radial-gradient(closest-side, rgba(226, 203, 146, .34), rgba(226, 203, 146, 0)); }
 .fim-foto img { position: relative; display: block; width: 100%; height: auto; } html.js .fim-foto img.rv { transform: translateY(40px); } html.js .fim-foto img.rv.viu { transform: none; }
-.fim-foto canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .fim-foto.anda canvas { opacity: 1; } html.js .fim-foto.anda img.rv { opacity: 0; transition: none; }
+.fim-foto canvas { position: absolute; left: -4.46%; top: 0; width: 103.6%; height: 100%; /* o vídeo é um pouco mais largo que a foto: a mão cabe inteira no aceno */ opacity: 0; } .fim-foto.anda canvas { opacity: 1; } html.js .fim-foto.anda img.rv { opacity: 0; transition: none; }
 
 /* ---------- rodapé: do branco ao dourado claro ---------- */
 .pe { position: relative; margin-top: 40px; padding: 64px 0 34px; background: linear-gradient(180deg, var(--bg) 0%, #FFFDF8 34%, #FDF8EA 70%, #FAF1D9 100%); }
