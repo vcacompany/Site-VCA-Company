@@ -329,7 +329,7 @@ export function paginaInicio(T, posts) {
 <section class="sec palco" id="metodo"><canvas class="pontos" aria-hidden="true"></canvas><div class="cx trindade">
     <div><h2 class="h2">${esc(M.titulo)} <span>${esc(M.destaque)}</span></h2><p class="sub">${esc(M.texto)}</p>
         <ol class="metodo-lista">${M.passos.map(([t, p]) => `<li><h3>${esc(t)}</h3><p>${esc(p)}</p></li>`).join("")}</ol></div>
-    <div class="triangulo" aria-hidden="true"><div class="triangulo-c"><svg viewBox="0 0 400 400"><path class="tri-linha" d="M200 50 50 320H350Z"/><path class="tri-luz" d="M200 50 50 320H350Z"/></svg>${["cima", "esq", "dir"].map((v, i) => `<div class="vertice v-${v}"><i></i><span>${esc(M.passos[i][0])}</span></div>`).join("")}</div></div>
+    <div class="triangulo" aria-hidden="true"><div class="triangulo-c"><svg viewBox="0 0 400 400"><defs><linearGradient id="tri-ouro" gradientUnits="userSpaceOnUse" x1="50" x2="350" y1="0" y2="0"><stop stop-color="#D3AE58"/><stop offset=".5" stop-color="#DDC07C"/><stop offset="1" stop-color="#E2CB92"/></linearGradient></defs><path class="tri-linha" d="M200 50 50 320H350Z"/><path class="tri-luz" stroke="url(#tri-ouro)" d="M200 50 50 320H350Z"/></svg>${["cima", "esq", "dir"].map((v, i) => `<div class="vertice v-${v}"><i></i><span>${esc(M.passos[i][0])}</span></div>`).join("")}</div></div>
 </div></section>
 
 

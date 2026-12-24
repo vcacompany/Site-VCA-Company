@@ -190,17 +190,18 @@ html[data-theme="light"] .i-sol, html:not([data-theme="light"]) .i-lua { display
 .triangulo-c { position: relative; width: 100%; max-width: 450px; aspect-ratio: 1; }
 .triangulo svg { width: 100%; height: 100%; overflow: visible; }
 .triangulo path { fill: none; }
-.tri-linha { stroke: rgba(202, 158, 53, .22); stroke-width: 2; }
-.tri-luz { stroke: #CA9E35; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; filter: drop-shadow(0 0 8px #CA9E35); animation: desenha 4s linear infinite; }
+.tri-linha { stroke: rgba(226, 203, 146, .45); stroke-width: 2; stroke-linejoin: round; }
+.tri-luz { stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; filter: drop-shadow(0 0 6px rgba(226, 203, 146, .6)); animation: desenha 4s linear infinite; }
 @keyframes desenha { 0% { stroke-dashoffset: 1000; } 50% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1000; } }
-.vertice { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 16px; transform: translateX(-50%); }
-.vertice i { width: 16px; height: 16px; border-radius: 50%; background: #CA9E35; box-shadow: 0 0 20px #CA9E35; }
-.vertice span { padding: 8px 12px 8px 16px; border: 1px solid rgba(202, 158, 53, .3); background: color-mix(in srgb, var(--cartao) 88%, transparent); font-size: 11px; font-weight: 700; letter-spacing: .4em; text-transform: uppercase; color: #CA9E35; box-shadow: 0 5px 20px rgba(15, 17, 21, .1); }
-html[data-theme="light"] .vertice span { color: #A87920; }
-.v-cima { top: 10%; left: 50%; } .v-esq { bottom: 10%; left: 12.5%; } .v-dir { bottom: 10%; left: 87.5%; }
+/* o centro de cada bolinha fica no canto exato do triângulo (os mesmos pontos do desenho: 200 50, 50 320 e 350 320, em 400); as etiquetas, sempre do lado de fora */
+.vertice { --b: 16px; position: absolute; display: flex; flex-direction: column; align-items: center; gap: 14px; transform: translate(-50%, calc(var(--b) / -2)); }
+.vertice i { flex: none; width: var(--b); height: var(--b); border-radius: 50%; background: linear-gradient(135deg, #D7B666, #EBDCB4); }
+.vertice span { padding: 8px 12px 8px 16px; border-radius: 8px; background: var(--cartao); font-size: 11px; font-weight: 700; letter-spacing: .4em; text-transform: uppercase; color: #E2CB92; box-shadow: var(--sombra-c); }
+html[data-theme="light"] .vertice span { color: #A87920; box-shadow: 0 6px 22px -4px rgba(120, 88, 20, .16); }
+.v-cima { bottom: 87.5%; left: 50%; flex-direction: column-reverse; transform: translate(-50%, calc(var(--b) / 2)); } .v-esq { top: 80%; left: 12.5%; } .v-dir { top: 80%; left: 87.5%; }
 /* o brilho do vértice acende quando a linha passa por ele */
 .vertice i { animation: acende 4s ease-in-out infinite; } .v-esq i { animation-delay: .65s; } .v-dir i { animation-delay: 1.3s; }
-@keyframes acende { 0%, 34%, 100% { box-shadow: 0 0 18px rgba(202, 158, 53, .7); transform: none; } 12% { box-shadow: 0 0 0 8px rgba(202, 158, 53, .16), 0 0 30px #CA9E35; transform: scale(1.15); } }
+@keyframes acende { 0%, 34%, 100% { box-shadow: 0 0 14px rgba(226, 203, 146, .7); transform: none; } 12% { box-shadow: 0 0 0 8px rgba(226, 203, 146, .2), 0 0 24px rgba(226, 203, 146, .8); transform: scale(1.12); } }
 
 /* ---------- os problemas: três por linha, cada um com a sua cena ---------- */
 .pbs { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 32px; }
@@ -588,7 +589,7 @@ html.js .rv.viu { opacity: 1; transform: none; }
   .hero-bts .bt-g { width: 100%; } .hero { padding-bottom: 20px; } .hero-txt { padding-bottom: 44px; }
   .filme { width: calc(100% - 40px); } .filme-q { aspect-ratio: 4 / 5; border-radius: 22px; } .inst-tela { border-radius: 20px; } .filme-som { right: 10px; top: 10px; width: 40px; height: 40px; padding: 0; border-radius: 50%; } .filme-som::after { content: ""; position: absolute; inset: -6px; } .filme-som span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .fila ul { gap: 40px; padding-right: 40px; } .fila li { gap: 11px; font-size: 16px; } .fila .marca, .fila .marca :is(img, svg) { width: 30px; height: 30px; }
-  .triangulo-c { max-width: 290px; } .vertice { gap: 10px; } .vertice i { width: 12px; height: 12px; } .vertice span { padding: 6px 7px 6px 10px; font-size: 9px; letter-spacing: .28em; }
+  .triangulo-c { max-width: 290px; } .vertice { --b: 12px; gap: 10px; } .vertice span { padding: 6px 7px 6px 10px; font-size: 9px; letter-spacing: .28em; }
   .metodo-lista li { padding-left: 38px; } .metodo-lista p { font-size: 16px; }
   .pbs { grid-template-columns: minmax(0, 1fr); gap: 44px; } .pb-cena { height: 214px; } .pb h3 { margin-top: 20px; } .pbs-fim { margin-top: 44px; } .pbs-fim .bt { width: 100%; }
   .au-linhas li { grid-template-columns: 34px 1fr; gap: 8px 14px; padding: 24px 0; } .au-linhas li:hover { padding-inline: 0; } .au-linhas p { grid-column: 2; } .au-linhas .vai { display: none; } .au-linhas .ic { font-size: 26px; }
