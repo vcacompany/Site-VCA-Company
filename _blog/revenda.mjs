@@ -11,7 +11,7 @@
 const WA = "https://wa.me/5512974030135?text=";
 export const REVENDA = {
   slug: "revendedores",
-  video: { src: "/videos/vca-partners.mp4?v=4", capa: "/videos/vca-partners-capa.webp?v=3", titulo: "Como funciona o VCA Partners", descricao: "Como funciona o programa de parceiros comerciais da VCA: 20% de comissão todos os meses sobre os clientes que você fecha, enquanto eles permanecerem ativos. Painel próprio, treinamento e sem metas por mês.", data: "2026-11-03", duracao: "PT50S" },
+  video: { src: "/videos/vca-partners.mp4?v=4", capa: "/videos/vca-partners-capa.webp?v=3", titulo: "Como funciona o VCA Partners", descricao: "Como funciona o programa de parceiros comerciais da VCA: 20% de comissão todos os meses sobre os clientes que você fecha, enquanto eles permanecerem ativos. Painel próprio, treinamento e sem metas por mês.", data: "2026-11-03", duracao: "PT50S", segundos: 49.8 },
   titulo_seo: "Parceiros VCA: 20% de comissão recorrente",
   descricao: "Seja parceiro comercial da VCA: prospecte e feche empresas e ganhe 20% da mensalidade de cada cliente ativo, todo mês. Cadastro grátis, contrato e painel próprio.",
   h1: ["Venda sistemas com IA", "e ganhe 20% todo mês"],

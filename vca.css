@@ -312,10 +312,10 @@ html:not([data-theme="light"]) .marca img[src*="tiktok"] { padding: 2px; border-
 .dep button { position: absolute; inset: 0; display: grid; place-items: center; }
 .dep button span { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--bt); color: var(--bt-txt); font-size: 24px; transition: transform .2s ease; }
 .dep button:hover span { transform: scale(1.07); }
-.dep-video { width: min(420px, calc(100vw - 32px)); max-height: 88vh; padding: 0; border: 0; border-radius: 24px; background: #000; overflow: hidden; }
+.dep-video { width: min(420px, calc(100vw - 32px)); max-height: 88vh; margin: auto; padding: 10px 10px 8px; border: 0; border-radius: 24px; background: var(--cartao); color: var(--fg); overflow: hidden; }
 .dep-video::backdrop { background: rgba(20, 16, 6, .72); }
-.dep-video video { width: 100%; max-height: 88vh; }
-.dep-video button { position: absolute; right: 12px; top: 12px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; font-size: 18px; }
+.dep-video .jg-q { aspect-ratio: auto; height: min(calc(88vh - 90px), 160vw); border-radius: 16px; }
+.dep-video > button { position: absolute; right: 12px; top: 12px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgba(0, 0, 0, .6); color: #fff; font-size: 18px; }
 
 /* ---------- segurança: o escudo e a lista ---------- */
 .seg { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 88px; }
@@ -496,16 +496,60 @@ html:is(.conversa, .assistindo) .assistente { opacity: 0; pointer-events: none; 
 .outro-nicho { margin-top: 48px; padding: 56px 32px; border: 1px solid var(--linha2); border-radius: 20px; background: var(--suave); text-align: center; }
 .outro-nicho h2 { font-size: 30px; letter-spacing: var(--ap-g); line-height: 1.05; } .outro-nicho p { margin: 12px auto 26px; max-width: 34em; color: var(--fg2); }
 
+/* ---------- o player de todo vídeo com som: o mesmo do curso no painel (vca.js, função jogador) ----------
+   Controles embaixo do vídeo, em fundo limpo. Por cima dele, só em tela cheia. */
+.jg-q { position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #fff; }
+.jg:not(.cheia) > .jg-q, .com-som .jg:not(.cheia) > .inst-tela { isolation: isolate; -webkit-mask-image: linear-gradient(#000, #000); mask-image: linear-gradient(#000, #000); }   /* o canto continua redondo com o vídeo rodando */
+.jg-q video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.jg.comecou video { cursor: pointer; }
+.jg-ctl { padding: 12px 6px 0; color: var(--fg2); text-align: left; cursor: default; }
+.jg-ctl input { -webkit-appearance: none; appearance: none; display: block; height: 16px; margin: 0; background: transparent; cursor: pointer; --trilha: var(--linha2); }
+.jg-ctl input[hidden] { display: none; }
+.jg-pos { width: 100%; }
+.jg-vol { flex: none; width: 76px; }
+.jg-ctl input::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #D3AE58, #E2CB92) 0 0 / var(--p, 0%) 100% no-repeat, var(--trilha); }
+.jg-ctl input::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #D3AE58, #E2CB92) 0 0 / var(--p, 0%) 100% no-repeat, var(--trilha); }
+.jg-ctl input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: #D3AE58; box-shadow: 0 0 0 3px rgba(202, 158, 53, .18); }
+.jg-ctl input::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 50%; background: #D3AE58; box-shadow: 0 0 0 3px rgba(202, 158, 53, .18); }
+.jg-lin { display: flex; align-items: center; gap: 4px; margin-top: 6px; }
+.jg-lin button { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: inherit; transition: background-color .2s ease; }
+.jg svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .jg-lin button:hover { background: var(--suave2); color: var(--fg); } .jg-grande:hover { transform: scale(1.06); } }
+.jg-tempo { margin-left: 8px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.jg-lin .jg-tela { margin-left: auto; }
+.jg .i-pausa, .jg .i-mudo, .jg .i-sai, .tocando .jg-ctl .i-toca, .mudo .i-som, .cheia .jg-ctl .i-cheia { display: none; }
+.tocando .jg-ctl .i-pausa, .mudo .i-mudo, .cheia .jg-ctl .i-sai { display: block; }
+.jg-grande { position: absolute; left: 50%; top: 50%; display: none; place-items: center; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: rgba(255, 255, 255, .94); color: #86651A; box-shadow: 0 12px 32px -10px rgba(16, 24, 40, .35); transition: transform .15s ease; }
+.jg-grande svg { width: 30px; height: 30px; margin-left: 4px; fill: currentColor; }
+.jg.comecou:not(.tocando) .jg-grande { display: grid; }
+.jg-comeca { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 9%; }
+.jg-comeca span { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 12px; background: var(--bt); color: var(--bt-txt); font-weight: 500; transition: filter .2s ease; }
+.jg-comeca:hover span { filter: brightness(.965); }
+.jg-comeca svg { width: 1em; height: 1em; }
+.jg.comecou .jg-comeca, .jg-sair { display: none; }
+/* em tela cheia: os mesmos controles em uma barra limpa por cima do vídeo, sem faixa escura; ela some com o mouse parado */
+.jg.cheia { width: 100%; max-width: none; margin: 0; background: #000; }
+.jg.cheia .jg-q, .jg.cheia .inst-tela { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; background: #000; }
+.jg.cheia video { object-fit: contain; }
+.jg.cheia .jg-ctl { position: absolute; inset: auto 24px 20px; z-index: 2; max-width: 1120px; margin-inline: auto; padding: 12px 18px 8px; border-radius: 18px; background: color-mix(in srgb, var(--cartao) 94%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.jg.cheia .jg-lin button { width: 40px; height: 40px; }
+.jg.cheia .jg-tempo { font-size: 14px; }
+.jg.cheia .jg-sair { position: absolute; right: 16px; top: 16px; z-index: 3; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; background: color-mix(in srgb, var(--cartao) 94%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--fg); font-size: 14px; font-weight: 500; }
+.jg.cheia :is(.jg-ctl, .jg-sair) { transition: opacity .35s ease; }
+.jg.cheia.quieto.tocando { cursor: none; } .jg.cheia.quieto.tocando video { cursor: none; }
+.jg.cheia.quieto.tocando :is(.jg-ctl, .jg-sair) { opacity: 0; pointer-events: none; }
+/* o vídeo e os controles cabem juntos na tela, embaixo do topo do site */
+.com-som .filme-q, .sb-video, .rv-video { --cabe: max(300px, calc((100vh - var(--topo) - 116px) * 16 / 9)); --cabe: max(300px, calc((100svh - var(--topo) - 116px) * 16 / 9)); margin-inline: auto; }
+.inst.com-som .filme-q:not(.cheia) { max-width: var(--cabe); }
+.inst:not(.com-som) :is(.jg-ctl, .jg-grande), .com-som .filme-pausa { display: none; }
+.com-som .jg-ctl { animation: jg-entra .4s ease both; } .com-som { cursor: default; } .com-som .inst-tela { box-shadow: none; }
+@keyframes jg-entra { from { opacity: 0; } }
+
 /* sobre nós */
 .sb { max-width: 1120px; margin: 0 auto; text-align: center; }
 .sb-tit { font-size: 19px; font-weight: 500; letter-spacing: var(--ap-p); }
-.sb-video { position: relative; margin: 16px auto 0; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 90px -50px rgba(120, 88, 20, .5); }
-.sec-cab + .sb-video { margin-top: 0; }
-.sb-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #fff; }
-.sb-video button { position: absolute; inset: 0; display: grid; place-items: end center; padding-bottom: 9%; }
-.sb-video button span { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 12px; background: var(--bt); color: var(--bt-txt); font-weight: 500; transition: filter .2s ease; }
-.sb-video button:hover span { filter: brightness(.965); }
-.sb-video.tocando button { display: none; }
+.sb-video { margin-top: 18px; } .sb-video:not(.cheia) { max-width: var(--cabe); }
+.sb-video:not(.jg)::after, .rv-video:not(.jg)::after { content: ""; display: block; height: 70px; }   /* o lugar dos controles, até o script chegar */
 .sb-fatos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 72px 0 8px; }
 .sb-fatos p { padding-left: 24px; border-left: 1px solid var(--ouro-linha); font-size: 17px; line-height: 1.5; }
 
@@ -558,7 +602,9 @@ html.js .rv.viu { opacity: 1; transform: none; }
   .ap-quem { grid-template-columns: 1fr; gap: 44px; } .au-outras { grid-template-columns: 1fr; }
   .sol { padding: 52px 0; gap: 30px; }
   .pag { padding-top: calc(var(--topo) + 36px); } .pag-cab { padding-bottom: 40px; } .pag-cab .bt { width: 100%; max-width: 340px; }
-  .sb-fatos { grid-template-columns: 1fr; gap: 26px; margin-top: 48px; } .sb-video { border-radius: 20px; } .sb-video button { padding-bottom: 6%; } .sb-video button span { height: 46px; padding: 0 20px; }
+  .sb-fatos { grid-template-columns: 1fr; gap: 26px; margin-top: 48px; } .jg-q { border-radius: 20px; } .jg-comeca { padding-bottom: 6%; } .jg-comeca span { height: 46px; padding: 0 20px; }
+  .jg-lin button { width: 40px; height: 40px; } .jg-vol { width: 56px; } .jg-grande { width: 56px; height: 56px; margin: -28px 0 0 -28px; } .jg-grande svg { width: 24px; height: 24px; }
+  .jg.cheia .jg-ctl { inset: auto 12px 14px; padding: 10px 12px 6px; } .jg.cheia .jg-sair { width: 40px; padding: 0; justify-content: center; } .jg-sair span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* no celular os três ficam na mesma linha e passam para o lado, todos do mesmo tamanho */
   .posts { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 320px); gap: 14px; margin-inline: -20px; padding: 6px 20px 34px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
   .posts::-webkit-scrollbar { display: none; } .pt-c { scroll-snap-align: start; } .pt-c b { font-size: 19px; }

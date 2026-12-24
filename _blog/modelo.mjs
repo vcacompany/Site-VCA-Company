@@ -426,7 +426,7 @@ ${secFinal(T)}`;
    Feito em Desktop/VCA Company/videos/vca-institucional-2026. São três tamanhos, e o vca.js escolhe um no clique: 1440, 1080 e 720. */
 const INST_TEM = fs.existsSync(new URL("../videos/vca-institucional-2026-1440.mp4", import.meta.url));   // sem os arquivos na pasta, fica o vídeo de novembro só na Sobre nós
 const INST = INST_TEM ? ["-1440", "", "-720"].map((x) => comVersao(`/videos/vca-institucional-2026${x}.mp4`)) : Array(3).fill("/videos/vca-institucional.mp4"), INST_CAPA = INST_TEM ? comVersao("/videos/vca-institucional-2026.webp") : "/videos/vca-institucional-capa.webp";
-const videoVca = (T) => `<div class="sb-video"><video preload="none" playsinline poster="${INST_CAPA}" width="1920" height="1080" data-v="${INST.join("|")}" aria-label="${esc(T.sobre.videoTitulo)}"></video><button type="button"><span>${ic("toca")}${esc(T.sobre.assistir)}</span></button></div>${T.sobre.idiomaVideo ? `<p class="tela-nota">${esc(T.sobre.idiomaVideo)}</p>` : ""}`;
+const videoVca = (T) => `<div class="sb-video"><div class="jg-q"><video preload="none" playsinline poster="${INST_CAPA}" width="1920" height="1080" data-dur="${INST_TEM ? 100 : ""}" data-v="${INST.join("|")}" aria-label="${esc(T.sobre.videoTitulo)}"></video><button type="button" class="jg-comeca"><span>${ic("toca")}${esc(T.sobre.assistir)}</span></button></div></div>${T.sobre.idiomaVideo ? `<p class="tela-nota">${esc(T.sobre.idiomaVideo)}</p>` : ""}`;
 
 /* no topo do início em português (23/12, pedido do João): toca sozinho e mudo; o botão recomeça com som. Em inglês e espanhol segue o filme
    traduzido, porque a fala é em português */

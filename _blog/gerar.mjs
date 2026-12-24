@@ -316,14 +316,6 @@ ${secFinal(pt, { nicho: n.id })}`,
 /* ---------- revenda, termos e privacidade (02/11/2026; desenho novo em 19/12/2026) ----------
    Textos em _blog/revenda.mjs e _blog/legais.mjs. A página de revenda só tem link no rodapé. */
 const linkWa = (href, txt, cls, cta) => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener" data-cta="${cta}">${txt}</a>`;
-const CONTROLES = `<div class="rv-ctl">
-        <button type="button" class="rv-ctl-bt" data-acao="tocar" aria-label="Tocar"><svg class="i-tocar f" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><svg class="i-pausa f" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 4h4v16h-4zM13.500 4h4v16h-4z"/></svg></button>
-        <input type="range" class="rv-ctl-pos" min="0" max="1000" step="1" value="0" aria-label="Posição do vídeo">
-        <span class="rv-ctl-tempo">0:00</span>
-        <button type="button" class="rv-ctl-bt" data-acao="som" aria-label="Tirar o som"><svg class="i-som" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.700a.7.7 0 0 0-1.200-.5L6.400 7.600A1.400 1.400 0 0 1 5.400 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.400a1.400 1.400 0 0 1 1 .4l3.400 3.400a.7.7 0 0 0 1.200-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.400 18.400a9 9 0 0 0 0-12.800"/></svg><svg class="i-mudo" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.700a.7.7 0 0 0-1.200-.5L6.400 7.600A1.400 1.400 0 0 1 5.400 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.400a1.400 1.400 0 0 1 1 .4l3.400 3.400a.7.7 0 0 0 1.200-.5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg></button>
-        <input type="range" class="rv-ctl-vol" min="0" max="1" step="0.05" value="1" aria-label="Volume">
-        <button type="button" class="rv-ctl-bt" data-acao="tela" aria-label="Tela cheia"><svg class="i-cheia" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg><svg class="i-sair" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></svg></button>
-    </div>`;
 function paginaRevenda() {
   const R = REVENDA, url = "/" + R.slug;
   const papel = (k) => { const P = R.papeis[k]; return `<div class="rv-papel ${k}"><p class="mono">${esc(P.rotulo)}</p><h3>${esc(P.tit)}</h3><ul>${P.itens.map(([t, d]) => `<li>${ic("certo")}<span><b>${esc(t)}:</b> ${esc(d)}</span></li>`).join("")}</ul></div>`; };
@@ -346,11 +338,7 @@ function paginaRevenda() {
 <div class="rv-papeis">${papel("voce")}${papel("vca")}</div></div></section>
 
 <section class="sec" id="como-funciona"><div class="cx"><div class="sec-cab centro"><h2 class="h2">Do cadastro à primeira comissão</h2></div>
-<figure class="rv-video">
-    <video playsinline preload="none" poster="${R.video.capa}" width="1920" height="1080" aria-label="${esc(R.video.titulo)}"><source src="${R.video.src}" type="video/mp4"></video>
-    <button type="button" class="bt bt-p rv-play">${ic("toca")}Assistir ao vídeo</button>
-    ${CONTROLES}
-</figure>
+<figure class="rv-video"><div class="jg-q"><video playsinline preload="none" poster="${R.video.capa}" width="1920" height="1080" data-dur="${R.video.segundos}" aria-label="${esc(R.video.titulo)}"><source src="${R.video.src}" type="video/mp4"></video><button type="button" class="jg-comeca"><span>${ic("toca")}Assistir ao vídeo</span></button></div></figure>
 ${passos(R.passos)}</div></section>
 
 ${secFaq(pt, "Perguntas sobre a revenda", R.faq)}
