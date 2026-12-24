@@ -518,6 +518,11 @@ html:is(.conversa, .assistindo) .assistente { opacity: 0; pointer-events: none; 
 .jg-lin button { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; color: inherit; transition: background-color .2s ease; }
 .jg svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (hover: hover) { .jg-lin button:hover { background: var(--suave2); color: var(--fg); } .jg-grande:hover { transform: scale(1.06); } }
+/* quem usa o teclado vê onde está pelo fundo suave, sem o quadrado dourado em volta */
+.jg :is(button, input):focus-visible { outline: none; }
+.jg-lin button:focus-visible { background: var(--suave2); color: var(--fg); } .jg-grande:focus-visible { transform: scale(1.06); } .jg-comeca:focus-visible span { filter: brightness(.965); }
+.jg-ctl input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(202, 158, 53, .28); }
+.jg-ctl input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 6px rgba(202, 158, 53, .28); }
 .jg-tempo { margin-left: 8px; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
 .jg-lin .jg-tela { margin-left: auto; }
 .jg .i-pausa, .jg .i-mudo, .jg .i-sai, .tocando .jg-ctl .i-toca, .mudo .i-som, .cheia .jg-ctl .i-cheia { display: none; }
